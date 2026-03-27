@@ -1,0 +1,27 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Node Pool
+    node:
+        label:
+            static: Node Pool
+            template: ${name}
+        display_type: default
+variables:
+    management:
+        attributes:
+            auto_repair:
+                label: Auto Repair
+                options:
+                    - true
+                    - false
+                type: select
+                ui_control: select
+            auto_upgrade:
+                label: Auto Upgrade
+                options:
+                    - true
+                    - false
+                type: select
+                ui_control: select
+        description: Node management configuration, wherein auto-repair and auto-upgrade is configured.

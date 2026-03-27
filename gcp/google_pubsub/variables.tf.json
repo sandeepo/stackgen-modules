@@ -1,0 +1,52 @@
+{
+    "variable": {
+        "name": [
+            {
+                "type": "string",
+                "description": "Name of the topic."
+            }
+        ],
+        "ack_deadline_seconds": [
+            {
+                "type": "number",
+                "description": "This value is the maximum time after a subscriber receives a message before the subscriber should acknowledge the message. After message delivery but before the ack deadline expires and before the message is acknowledged, it is an outstanding message and will not be delivered again during that time (on a best-effort basis). The minimum custom deadline you can specify is 10 seconds. The maximum custom deadline you can specify is 600 seconds (10 minutes). If the subscriber never acknowledges the message, the Pub/Sub system will eventually redeliver the message.",
+                "default": 10,
+                "nullable": true,
+                "validation": [
+                    {
+                        "condition": "${var.ack_deadline_seconds >= 10 && var.ack_deadline_seconds <= 600}",
+                        "error_message": "The ACK deadline must be between 10 and 600."
+                    }
+                ]
+            }
+        ],
+        "message_retention_duration": [
+            {
+                "type": "number",
+                "description": "How long to retain unacknowledged messages in the subscription's backlog, from the moment a message is published. Defaults to 7 days. Cannot be more than 31 days (2678400) or less than 10 minutes (600). A duration in seconds with up to nine fractional digits.",
+                "default": 604800,
+                "nullable": true,
+                "validation": [
+                    {
+                        "condition": "${var.message_retention_duration >= 600 && var.message_retention_duration <= 2678400}",
+                        "error_message": "The Message Retention Duration must be between 600 and 2678400."
+                    }
+                ]
+            }
+        ],
+        "push_endpoint": [
+            {
+                "type": "string",
+                "description": "A URL locating the endpoint to which messages should be pushed. For example, a Webhook endpoint might use \"https://example.com/push\".",
+                "nullable": true
+            }
+        ],
+        "iam_roles": [
+            {
+                "type": "list(object({role: string, member: string}))",
+                "description": "Defines a binding to be included for this resource.",
+                "nullable": true
+            }
+        ]
+    }
+}

@@ -1,0 +1,79 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: SQS
+    node:
+        label:
+            static: SQS
+            template: ${name}
+        display_type: default
+variables:
+    content_based_deduplication:
+        description: Enables content-based deduplication for FIFO queues.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    deduplication_scope:
+        description: Specifies whether message deduplication occurs at the message group or queue level.
+        options:
+            - messageGroup
+            - queue
+        type: string
+        ui_control: select
+    fifo_queue:
+        description: Boolean designating a FIFO queue. If not set, it defaults to false making it standard.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    fifo_throughput_limit:
+        description: Specifies whether the FIFO queue throughput quota applies to the entire queue or per message group.
+        options:
+            - perQueue
+            - perMessageGroupId
+        type: string
+        ui_control: select
+    setup_dead_letter_queue:
+        description: Whether to setup a dead letter queue for the SQS queue.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    use_custom_kms_key_for_encryption:
+        description: Whether to use a custom KMS key for encryption
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+variable_groups:
+    - label: Queue Attributes
+      variables:
+        - name
+        - fifo_queue
+        - fifo_throughput_limit
+        - delay_seconds
+        - content_based_deduplication
+        - deduplication_scope
+    - label: Message Attributes
+      variables:
+        - max_message_size
+        - message_retention_seconds
+        - receive_wait_time_seconds
+        - visibility_timeout_seconds
+    - label: Dead Letter Queue
+      variables:
+        - setup_dead_letter_queue
+        - ddl_queue_name
+    - label: Redrive Policy
+      variables:
+        - redrive_max_receive_count
+        - redrive_permission
+    - label: Encryption
+      variables:
+        - use_custom_kms_key_for_encryption
+        - kms_data_key_reuse_period_seconds

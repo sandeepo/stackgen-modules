@@ -1,0 +1,12 @@
+{
+    "output": {
+        "arn": {
+            "description": "The value of the arn output",
+            "value": "${aws_security_group.this.arn}"
+        },
+        "security_group_id": {
+            "description": "The value of the security_group_id output",
+            "value": "${aws_security_group.this.id}"
+        }
+    }
+}

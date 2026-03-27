@@ -1,0 +1,37 @@
+{
+    "Name": "aws_bedrock",
+    "Policy": {
+      "Version": "2012-10-17",
+      "Statement": [
+          {
+              "Sid": "AmazonBedrockReadOnly",
+              "Effect": "Allow",
+              "Action": [
+                  "bedrock:GetFoundationModel",
+                  "bedrock:ListFoundationModels",
+                  "bedrock:ListTagsForResource",
+                  "bedrock:GetFoundationModelAvailability",
+                  "bedrock:GetModelInvocationLoggingConfiguration",
+                  "bedrock:GetProvisionedModelThroughput",
+                  "bedrock:ListProvisionedModelThroughputs",
+                  "bedrock:GetModelCustomizationJob",
+                  "bedrock:ListModelCustomizationJobs",
+                  "bedrock:ListCustomModels",
+                  "bedrock:GetCustomModel",
+                  "bedrock:GetModelInvocationJob",
+                  "bedrock:ListModelInvocationJobs",
+                  "bedrock:GetGuardrail",
+                  "bedrock:ListGuardrails",
+                  "bedrock:GetEvaluationJob",
+                  "bedrock:ListEvaluationJobs",
+                  "bedrock:GetInferenceProfile",
+                  "bedrock:ListInferenceProfiles"
+              ],
+              "Resource":[
+                "${module.module_name.arn}"
+              ]
+          }
+      ]
+  }
+  }
+  

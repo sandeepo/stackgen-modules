@@ -1,0 +1,108 @@
+{
+    "variable": {
+        "ami": [
+            {
+                "type": "string",
+                "description": "ID of the AMI to use.",
+                "nullable": true
+            }
+        ],
+        "instance_type": [
+            {
+                "type": "string",
+                "description": "Type of instance to use.",
+                "nullable": true
+            }
+        ],
+        "security_groups":[
+            {
+              "description": "List of security groups to associate with the ECS instances.",
+              "nullable": false,
+              "type": "list(string)"
+            }
+        ],
+        "key_name": [
+            {
+                "type": "string",
+                "description": "Name of the SSH key to use.",
+                "nullable": true
+
+            }
+        ],
+        "min_size": [
+            {
+                "type": "number",
+                "description": "Minimum number of instances in the autoscaling group.",
+                "nullable": false
+            }
+        ],
+        "max_size": [
+            {
+                "type": "number",
+                "description": "Maximum number of instances in the autoscaling group.",
+                "nullable": false
+            }
+        ],
+        "desired_capacity": [
+            {
+                "type": "number",
+                "description": "Desired number of instances in the autoscaling group.",
+                "nullable": false
+            }
+        ],
+        "vpc_zone_identifier": [
+            {
+                "type": "list(string)",
+                "description": "List of VPC zone identifiers.",
+                "nullable": true
+            }
+        ],
+        "target_group_arns":[
+            {
+                "type": "list(string)",
+                "description": "List of target group ARNs to attach to the Auto Scaling Group.",
+                "nullable": true
+            }
+        ],
+        "enable_public_ip":[
+            {
+                "type": "bool",
+                "default": false,
+                "nullable": true
+
+            }
+        ],
+        "health_check_type": [
+        {
+            "type" : "string",
+            "default" : "EC2",
+            "nullable": true
+        }
+        ],
+        "health_check_grace_period": [
+            {
+                "type": "number",
+                "default": 300,
+                "description": "The grace period for health check when using ELB as the health check type.",
+                "nullable": true
+            }
+        ],
+        "launch_template_version":[
+
+            {
+                "description" : "The version of the launch template to use.",
+                "type"       : "string",
+                "default"     : "$Latest",
+                "nullable": true 
+
+            }
+        ],
+        "tags": [
+            {
+                "type": "list(object({key: string,value: string, propagate_at_launch: bool}))",
+                "description": "Extra tags to attach to the autoscaling group.",
+                "nullable": true
+            }
+        ]
+    }
+}

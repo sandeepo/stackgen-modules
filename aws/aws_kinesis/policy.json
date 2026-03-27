@@ -1,0 +1,38 @@
+{
+    "name": "aws_kinesis",
+    "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+            {
+                "Sid": "Default",
+                "Effect": "Allow",
+                "Action": [
+                    "kinesis:DescribeStream",
+                    "kinesis:ListStreams",
+                    "kinesis:GetRecords",
+                    "kinesis:GetShardIterator",
+                    "kinesis:DescribeStreamConsumer",
+                    "kinesis:ListStreamConsumers",
+                    "kinesis:RegisterStreamConsumer",
+                    "kinesis:DeregisterStreamConsumer",
+                    "kinesis:SubscribeToShard"
+                ],
+                "Resource": [
+                    "${module.module_name.arn}"
+                ]
+            },
+            {
+                "Sid": "AllowKmsAccess",
+                "Effect": "Allow",
+                "Action": [
+                    "kms:Decrypt",
+                    "kms:Encrypt",
+                    "kms:GenerateDataKey"
+                ],
+                "Resource": [
+                    "*"
+                ]
+            }
+        ]
+    }
+}

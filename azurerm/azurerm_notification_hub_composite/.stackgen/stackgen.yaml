@@ -1,0 +1,25 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Notification Hub
+    node:
+        label:
+            static: Notification Hub
+            template: ${name}
+        display_type: default
+variables:
+    namespace_type:
+        description: The type of the azure notification hub namespace
+        options:
+            - Messaging
+            - NotificationHub
+        type: string
+        ui_control: select
+    sku_name:
+        description: The sku of the azure notification hub namespace
+        options:
+            - Free
+            - Basic
+            - Standard
+        type: string
+        ui_control: select

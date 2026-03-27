@@ -1,0 +1,68 @@
+[
+    {
+        "name": "Reader",
+        "resource_type": "aws_secretsmanager",
+        "description": "Read secret, it's versions and values",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "secretsmanager:DescribeSecret",
+                        "secretsmanager:GetSecretValue",
+                        "secretsmanager:ListSecrets",
+                        "secretsmanager:ListSecretVersionIds",
+                        "secretsmanager:GetSecretValue"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Writer",
+        "resource_type": "aws_secretsmanager",
+        "description": "Create/Delete/Update a secret",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "secretsmanager:CreateSecret",
+                        "secretsmanager:PutSecretValue",
+                        "secretsmanager:UpdateSecret",
+                        "secretsmanager:DeleteSecret",
+                        "secretsmanager:CancelRotateSecret",
+                        "secretsmanager:RotateSecret"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Admin",
+        "resource_type": "aws_secretsmanager",
+        "description": "Allows all actions",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "secretsmanager:*"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    }
+]

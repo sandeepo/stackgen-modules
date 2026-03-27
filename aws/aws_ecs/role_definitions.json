@@ -1,0 +1,84 @@
+[
+    {
+        "name": "Reader",
+        "resource_type": "aws_ecs",
+        "description": "Read clusters, task definitions, services, tasks, containerInstances and attributes",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "ecs:DescribeCluster",
+                        "ecs:ListClusters",
+                        "ecs:DescribeTaskDefinition",
+                        "ecs:ListTaskDefinitions",
+                        "ecs:DescribeServices",
+                        "ecs:ListServices",
+                        "ecs:DescribeTasks",
+                        "ecs:ListTasks",
+                        "ecs:DescribeContainerInstances",
+                        "ecs:ListContainerInstances",
+                        "ecs:ListAttributes"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Writer",
+        "resource_type": "aws_ecs",
+        "description": "Create/Delete/Update clusters, task definitions, services, container instances, attributes, cluster capacity providers and operations on tasks",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "ecs:CreateCluster",
+                        "ecs:DeleteCluster",
+                        "ecs:RegisterTaskDefinition",
+                        "ecs:DeregisterTaskDefinition",
+                        "ecs:CreateService",
+                        "ecs:UpdateService",
+                        "ecs:DeleteService",
+                        "ecs:RunTask",
+                        "ecs:StartTask",
+                        "ecs:StopTask",
+                        "ecs:UpdateContainerInstanceState",
+                        "ecs:RegisterContainerInstance",
+                        "ecs:DeregisterContainerInstance",
+                        "ecs:PutAttributes",
+                        "ecs:DeleteAttributes",
+                        "ecs:PutClusterCapacityProviders"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Admin",
+        "resource_type": "aws_ecs",
+        "description": "All actions allowed",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "ecs:*"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    }
+]

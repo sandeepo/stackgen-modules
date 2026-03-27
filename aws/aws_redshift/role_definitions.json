@@ -1,0 +1,68 @@
+[
+    {
+        "name": "Reader",
+        "resource_type": "aws_redshift",
+        "description": "Read clusters, snapshots and events",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "redshift:DescribeClusters",
+                        "redshift:ListClusters",
+                        "redshift:DescribeClusterSnapshots",
+                        "redshift:ListClusterSnapshots",
+                        "redshift:DescribeEvents"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Writer",
+        "resource_type": "aws_redshift",
+        "description": "Create/Delete/Update clusters and snapshots",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "redshift:CreateCluster",
+                        "redshift:DeleteCluster",
+                        "redshift:ModifyCluster",
+                        "redshift:RebootCluster",
+                        "redshift:CreateClusterSnapshot",
+                        "redshift:DeleteClusterSnapshot"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Admin",
+        "resource_type": "aws_redshift",
+        "description": "Allows all actions",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "redshift:*"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    }
+]

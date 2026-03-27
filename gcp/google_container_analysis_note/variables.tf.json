@@ -1,0 +1,23 @@
+{
+    "variable": {
+        "name": [
+            {
+                "type": "string",
+                "description": "The resource of the note."
+            }
+        ],
+        "human_readable_name": [
+            {
+                "type": "string",
+                "description": "The human readable name of this Attestation Authority, for example \"qa\"."
+            }
+        ],
+        "iam_roles": [
+            {
+                "type": "list(object({role: string, member: string}))",
+                "description": "Defines a binding to be included for this resource.",
+                "nullable": true
+            }
+        ]
+    }
+}

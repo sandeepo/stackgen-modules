@@ -1,0 +1,12 @@
+{
+    "output": {
+        "arn": {
+            "description": "The value of the broker_arn output",
+            "value": "${aws_mq_broker.this.arn}"
+        },
+        "config_arn": {
+            "description": "The value of the config_arn output",
+            "value": "${aws_mq_configuration.this.arn}"
+        }
+    }
+}

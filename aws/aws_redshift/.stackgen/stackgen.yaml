@@ -1,0 +1,182 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Redshift
+    node:
+        label:
+            static: Redshift
+            template: ${cluster_identifier}
+        display_type: default
+variables:
+    add_authentication_profile:
+        description: Whether to add authentication profile for redshift.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    allow_version_upgrade:
+        description: If true , major version upgrades can be applied during the maintenance window to the Amazon Redshift engine that is running on the cluster.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    apply_immediately:
+        description: Specifies whether any cluster modifications are applied immediately, or during the next maintenance window.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    cluster_type:
+        description: The cluster type to use
+        options:
+            - single-node
+            - multi-node
+        type: string
+        ui_control: select
+    enable_availability_zone_relocation:
+        description: The cluster can be relocated to another availabity zone, either automatically by AWS or when requested. Available for use on clusters from the RA3 instance family.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enable_encryption:
+        description: Whether to encrypt data in the cluster at rest.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enable_logging:
+        description: Enables logging information such as queries and connection attempts, for the specified Amazon Redshift cluster.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enhanced_vpc_routing:
+        description: Enhanced VPC routing is enabled.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    feature_type_to_limit:
+        description: The Amazon Redshift feature that you want to limit.
+        options:
+            - spectrum
+            - concurrency-scaling
+            - cross-region-datasharing
+        type: string
+        ui_control: select
+    limit_type:
+        description: 'The type of limit. Depending on the feature type, this can be based on a time duration or data size. If FeatureType is spectrum, then LimitType must be data-scanned. If FeatureType is concurrency-scaling, then LimitType must be time. If FeatureType is cross-region-datasharing, then LimitType must be data-scanned. '
+        options:
+            - time
+            - data-scanned
+        type: string
+        ui_control: select
+    maintenance_track_name:
+        description: The name of the maintenance track for the restored cluster. When you take a snapshot, the snapshot inherits the MaintenanceTrack value from the cluster.
+        options:
+            - current
+            - trailing
+        type: string
+        ui_control: select
+    node_type:
+        description: The node type to be provisioned for the cluster.
+        options:
+            - ra3.xlplus
+            - ra3.4xlarge
+            - ra3.16xlarge
+            - dc2.large
+            - dc2.8xlarge
+        type: string
+        ui_control: select
+    publicly_accessible:
+        description: Whether the cluster is publicly accessible.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    secret_encryption_use_custom_kms_key:
+        description: Whether to use a custom KMS key for encryption of secret
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    skip_final_snapshot:
+        description: Determines whether a final snapshot of the cluster is created before Amazon Redshift deletes the cluster. If true , a final cluster snapshot is not created. If false , a final cluster snapshot is created before the cluster is deleted.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    usage_breach_action:
+        description: The action that Amazon Redshift takes when the limit is reached.
+        options:
+            - log
+            - emit-metric
+            - disable
+        type: string
+        ui_control: select
+    usage_period:
+        description: The time period that the amount applies to. A weekly period begins on Sunday.
+        options:
+            - daily
+            - weekly
+            - monthly
+        type: string
+        ui_control: select
+variable_groups:
+    - label: Required
+      variables:
+        - cluster_identifier
+        - node_type
+        - database_name
+        - cluster_type
+        - master_username
+        - enable_availability_zone_relocation
+        - automated_snapshot_retention_period
+        - port
+        - cluster_version
+        - allow_version_upgrade
+        - apply_immediately
+        - number_of_nodes
+        - enable_encryption
+        - enhanced_vpc_routing
+        - skip_final_snapshot
+        - enable_logging
+        - maintenance_track_name
+        - manual_snapshot_retention_period
+        - snapshot_identifier
+        - add_authentication_profile
+        - usage_limit_amount
+        - feature_type_to_limit
+        - limit_type
+        - usage_period
+        - usage_breach_action
+        - resources_policy_actions
+        - secret_encryption_use_custom_kms_key
+    - label: Optional
+      variables:
+        - vpc_security_group_ids
+        - availability_zone
+        - preferred_maintenance_window
+        - elastic_ip
+        - final_snapshot_identifier
+        - iam_roles
+        - authentication_profile_name
+        - authentication_profile_content
+        - snapshot_schedule_identifier
+        - snapshot_schedule_definitions
+        - cluster_subnet_group_name
+        - subnet_ids
+        - publicly_accessible
+        - region
+        - tags

@@ -1,0 +1,9 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Data Migration Service
+    node:
+        label:
+            static: Data Migration Service
+            template: ${name}
+        display_type: default

@@ -1,0 +1,26 @@
+[
+    {
+        "value": "roles/bigtable.reader",
+        "label": "BigTable Reader"
+    },
+    {
+        "value": "roles/bigtable.viewer",
+        "label": "BigTable Viewer"
+    },
+    {
+        "value": "roles/bigtable.writer",
+        "label": "BigTable Writer"
+    },
+    {
+        "value": "roles/bigtable.admin",
+        "label": "BigTable Admin"
+    },
+    {
+        "value": "roles/bigtable.user",
+        "label": "BigTable User"
+    },
+    {
+        "value": "roles/bigtable.appProfileUser",
+        "label": "BigTable App Profile User"
+    }
+]

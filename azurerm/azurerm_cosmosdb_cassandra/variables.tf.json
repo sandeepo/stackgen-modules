@@ -1,0 +1,136 @@
+{
+  "variable": {
+    "backup": [
+      {
+        "description": "Backup configuration for the CosmosDB account",
+        "type": "list(object({ type: string, interval_in_minutes: number, retention_in_hours: number }))",
+        "nullable": true
+      }
+    ],
+    "capabilities": [
+      {
+        "type": "list(string)",
+        "description": "List of CosmosDB capabilities to enable",
+        "nullable": true
+      }
+    ],
+    "cassandra_keyspace_name": [
+      {
+        "type": "string",
+        "description": "The name of the Cassandra Keyspace",
+        "nullable": false
+      }
+    ],
+    "cassandra_table_name": [
+      {
+        "type": "string",
+        "description": "The name of the Cassandra Table",
+        "nullable": false
+      }
+    ],
+    "consistency_level": [
+      {
+        "type": "string",
+        "description": "Consistency level to use for the database. Select from the dropdown, decreasing from strongest to weakest",
+        "nullable": false
+      }
+    ],
+    "enable_automatic_failover": [
+      {
+        "type": "bool",
+        "description": "Enable automatic failover",
+        "default": false,
+        "nullable": true
+      }
+    ],
+    "failover_region": [
+      {
+        "type": "string",
+        "description": "Specify another region to failover to",
+        "nullable": true,
+        "default": ""
+      }
+    ],
+    "max_throughput": [
+      {
+        "type": "number",
+        "description": "Throughput for the database. Value between [1000, 1000000]. Must be set in increments of 1000.",
+        "nullable": true,
+        "default": 1000
+      }
+    ],
+    "columns": [
+      {
+        "type": "list(object({ name: string, type: string }))",
+        "description": "List of columns for the container. Each column will have a name and a type.",
+        "nullable": false
+      }
+    ],
+    "partition_key": [
+      {
+        "type": "list(string)",
+        "description": "Partition key(s) for the cluster. Must be a subset of the columns.",
+        "nullable": false
+      }
+    ],
+    "cluster_key": [
+      {
+        "type": "list(object({ name: string, order_by: string }))",
+        "description": "Cluster key to use within the partition",
+        "nullable": true
+      }
+    ],
+    "user_managed_identities": [
+      {
+        "type": "list(string)",
+        "description": "List of user managed identities to assign to the database",
+        "nullable": true,
+        "default": []
+      }
+    ],
+    "public_network_access_enabled": [
+      {
+        "type": "bool",
+        "description": "Enable public network access. Disabling it will allow database access only via private endpoints.",
+        "default": true,
+        "nullable": true
+      }
+    ],
+    "allowed_subnet_ids": [
+      {
+        "type": "list(string)",
+        "description": "List of subnet resource ids to allow access to the database. `public_network_access_enabled` must be set to true to allow traffic from these subnets.",
+        "nullable": true,
+        "default": []
+      }
+    ],
+    "allowed_ip_ranges": [
+      {
+        "type": "list(string)",
+        "description": "IP addresses/ranges allowed to access the database. `public_network_access_enabled` must be set to true to use this field.",
+        "nullable": true,
+        "default": []
+      }
+    ],
+    "log_analytics_workspace_id": [
+      {
+        "description": "The ID of the Log Analytics Workspace to send audit logs and metrics.",
+        "type": "string",
+        "default": "",
+        "nullable": true
+      }
+    ],
+    "resource_group_name": [
+      {
+        "type": "string",
+        "description": "Name of the resource group that this resource will be created in."
+      }
+    ],
+    "location": [
+      {
+        "type": "string",
+        "description": "Location that this resource will be created in. (e.g. eastus2, southeastasia)"
+      }
+    ]
+  }
+}

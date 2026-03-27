@@ -1,0 +1,12 @@
+{
+    "output": {
+        "cdn_endpoint_id": {
+            "description": "The value of the cdn_endpoint_id output",
+            "value": "${azurerm_cdn_endpoint.cdn_endpoint[*].id}"
+        },
+        "cdn_profile_id": {
+            "description": "The value of the cdn_profile_id output",
+            "value": "${azurerm_cdn_profile.cdn_profile.id}"
+        }
+    }
+}

@@ -1,0 +1,12 @@
+{
+    "output": {
+        "id": {
+            "description": "The ServiceBus Queue Resource ID.",
+            "value": "${azurerm_servicebus_queue.this.id}"
+        },
+        "servicebus_namespace_id": {
+            "description": "The ID of the ServiceBus Namespace associated with this Queue.",
+            "value": "${azurerm_servicebus_queue.this.namespace_id}"
+        }
+    }
+}

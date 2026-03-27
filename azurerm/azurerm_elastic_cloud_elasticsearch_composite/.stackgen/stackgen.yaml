@@ -1,0 +1,9 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Elastic Cloud Elasticsearch
+    node:
+        label:
+            static: Elastic Cloud Elasticsearch
+            template: ${name}
+        display_type: default

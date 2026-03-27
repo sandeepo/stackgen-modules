@@ -1,0 +1,18 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Storage Container
+    node:
+        label:
+            static: Storage Container
+            template: ${container_name}
+        display_type: default
+variables:
+    container_access_type:
+        description: The access type for the container (private, blob, container)
+        options:
+            - blob
+            - container
+            - private
+        type: string
+        ui_control: select

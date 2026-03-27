@@ -1,0 +1,158 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Load Balancer
+    node:
+        label:
+            static: Load Balancer
+            template: ${name}
+        display_type: default
+variables:
+    access_logs:
+        attributes:
+            bucket:
+                label: Bucket
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+            enabled:
+                label: Enabled
+                options:
+                    - "true"
+                    - "false"
+                type: bool
+                ui_control: select
+                validation:
+                    dataType: bool
+                    required: false
+        description: Configuration block for access logs
+    connection_logs:
+        attributes:
+            bucket:
+                label: Bucket
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+            enabled:
+                label: Enabled
+                options:
+                    - "true"
+                    - "false"
+                type: bool
+                ui_control: select
+                validation:
+                    dataType: bool
+                    required: false
+            prefix:
+                label: Prefix
+                type: string
+                validation:
+                    dataType: string
+                    required: false
+        description: Configuration block for connection logs
+    enable_cross_zone_load_balancing:
+        description: If true, cross-zone load balancing will be enabled
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enable_deletion_protection:
+        description: If true, deletion of the load balancer will be disabled
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enable_http2:
+        description: If true, the LB will support HTTP/2
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    internal:
+        description: Whether the ALB should be internal
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    listener_protocol:
+        description: Protocol for connections from clients to the load balancer. For Application Load Balancers, valid values are HTTP and HTTPS, with a default of HTTP. For Network Load Balancers, valid values are TCP, TLS, UDP, and TCP_UDP. Not valid to use UDP or TCP_UDP if dual-stack mode is enabled.
+        options:
+            - HTTP
+            - HTTPS
+            - TCP
+            - TLS
+            - UDP
+            - TCP_UDP
+        type: string
+        ui_control: select
+    load_balancer_type:
+        description: The type of load balancer to create. Possible values are application or network
+        options:
+            - application
+            - network
+            - gateway
+        type: string
+        ui_control: select
+    target_group_protocol:
+        description: Protocol to use for routing traffic to the targets. Should be one of GENEVE, HTTP, HTTPS, TCP, TCP_UDP, TLS, or UDP. Required when target_type is instance, ip, or alb. Does not apply when target_type is lambda.
+        options:
+            - GENEVE
+            - HTTP
+            - HTTPS
+            - TCP
+            - TLS
+            - UDP
+            - TCP_UDP
+        type: string
+        ui_control: select
+    target_group_protocol_version:
+        description: Only applicable when protocol is HTTP or HTTPS. The protocol version. Specify GRPC to send requests to targets using gRPC. Specify HTTP2 to send requests to targets using HTTP/2. The default is HTTP1
+        options:
+            - HTTP1
+            - HTTP2
+            - GRPC
+        type: string
+        ui_control: select
+    target_type:
+        description: The type of target to listen on for the target group. Possible values are instance, ip, alb, or lambda.
+        options:
+            - instance
+            - ip
+            - alb
+            - lambda
+        type: string
+        ui_control: select
+variable_groups:
+    - label: Load Balancer Configuration
+      variables:
+        - name
+        - internal
+        - load_balancer_type
+        - security_groups
+        - subnets
+        - enable_deletion_protection
+        - enable_cross_zone_load_balancing
+        - enable_http2
+        - access_logs
+        - connection_logs
+        - tags
+    - label: Listener Configuration
+      variables:
+        - listener_port
+        - listener_protocol
+    - label: Target Group Configuration
+      variables:
+        - target_group_name
+        - target_group_port
+        - target_group_protocol
+        - target_group_protocol_version
+        - target_type
+        - vpc_id
+        - target_id
+        - availability_zone

@@ -1,0 +1,23 @@
+{
+    "variable": {
+        "name": [
+            {
+                "type": "string",
+                "description": "The resource name for the KeyRing."
+            }
+        ],
+        "location": [
+            {
+                "type": "string",
+                "description": "The location for the KeyRing."
+            }
+        ],
+        "iam_roles": [
+            {
+                "type": "list(object({role: string, member: string}))",
+                "description": "Defines a binding to be included for this resource.",
+                "nullable": true
+            }
+        ]
+    }
+}

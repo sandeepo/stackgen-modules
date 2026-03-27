@@ -1,0 +1,20 @@
+{
+    "output": {
+        "id": {
+            "description": "The value of the lb_id output",
+            "value": "${azurerm_lb.lb.id}"
+        },
+        "lb_backend_address_pool_id": {
+            "description": "The value of the lb_backend_address_pool_id output",
+            "value": "${azurerm_lb_backend_address_pool.pool.id}"
+        },
+        "lb_outbound_rule_id": {
+            "description": "The value of the lb_outbound_rule_id output",
+            "value": "${var.enable_outbound_rules ? azurerm_lb_outbound_rule.rule[0].id : null}"
+        },
+        "public_ip_id": {
+            "description": "The value of the public_ip_id output",
+            "value": "${azurerm_public_ip.public_ip[0].id}"
+        }
+    }
+}

@@ -1,0 +1,44 @@
+{
+  "variable": {
+    "automation_account_name": [
+      {
+        "type": "string",
+        "description": "The name of the automation account in which the automation config is created",
+        "nullable": false
+      }
+    ],
+    "automation_account_sku": [
+      {
+        "type": "string",
+        "description": "The SKU of the automation account in which the automation config is created",
+        "nullable": false
+      }
+    ],
+    "name": [
+      {
+        "type": "string",
+        "description": "The name of the automation config",
+        "nullable": false
+      }
+    ],
+    "content_embedded": [
+      {
+        "type": "string",
+        "description": "The PowerShell DSC Configuration script.",
+        "nullable": false
+      }
+    ],
+    "resource_group_name": [
+      {
+        "type": "string",
+        "description": "Name of the resource group that this resource will be created in."
+      }
+    ],
+    "location": [
+      {
+        "type": "string",
+        "description": "Location that this resource will be created in. (e.g. eastus2, southeastasia)"
+      }
+    ]
+  }
+}

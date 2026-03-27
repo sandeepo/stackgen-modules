@@ -1,0 +1,26 @@
+[
+    {
+        "value": "roles/binaryauthorization.attestorViewer",
+        "label": "Binary Authorization Attestor Viewer"
+    },
+    {
+        "value": "roles/binaryauthorization.attestorAdmin",
+        "label": "Binary Authorization Attestor Admin"
+    },
+    {
+        "value": "roles/binaryauthorization.policyAdmin",
+        "label": "Binary Authorization Policy Admin"
+    },
+    {
+        "value": "roles/binaryauthorization.policyViewer",
+        "label": "Binary Authorization Policy Viewer"
+    },
+    {
+        "value": "roles/container.Admin",
+        "label": "Container Admin"
+    },
+    {
+        "value": "roles/container.clusterViewer",
+        "label": "Container Cluster Viewer"
+    }
+]

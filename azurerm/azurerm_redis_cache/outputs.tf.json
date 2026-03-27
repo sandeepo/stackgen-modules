@@ -1,0 +1,16 @@
+{
+    "output": {
+        "id": {
+            "description": "The value of the id output",
+            "value": "${azurerm_redis_cache.this.id}"
+        },
+        "name": {
+            "description": "The value of the name output",
+            "value": "${azurerm_redis_cache.this.name}"
+        },
+        "redis_firewall_rule_id": {
+            "description": "The value of the redis_firewall_rule_id output",
+            "value": "${azurerm_redis_firewall_rule.this.id}"
+        }
+    }
+}

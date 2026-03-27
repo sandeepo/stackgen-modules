@@ -1,0 +1,87 @@
+{
+    "variable": {
+        "name": [
+            {
+                "description": "Name of the Storage Bucket",
+                "type": "string"
+            }
+        ],
+        "location": [
+            {
+                "description": "The GCS location.",
+                "type": "string"
+            }
+        ],
+        "force_destroy": [
+            {
+                "default": false,
+                "description": "Whether to allow the bucket and all objects to be deleted on destroy",
+                "type": "bool"
+            }
+        ],
+        "uniform_bucket_level_access": [
+            {
+                "default": false,
+                "description": "Whether to enable uniform bucket-level access",
+                "type": "bool"
+            }
+        ],
+        "index_page": [
+            {
+                "description": "The index page (eg. index.html) for the bucket",
+                "type": "string"
+            }
+        ],
+        "error_page": [
+            {
+                "description": "The error page (eg. error.html) for the bucket",
+                "type": "string"
+            }
+        ],
+        "cors_origin":[
+            {
+                "description": "The list of origins that will be allowed to do CORS requests",
+                "type": "list(string)"
+            }
+        ],
+        "cors_method":[
+            {
+                "description": "The list of HTTP methods that will be allowed to do CORS requests",
+                "type": "list(string)"
+            }
+        ],
+        "cors_response_header":[
+            {
+                "description": "The list of HTTP headers other than the simple response headers that the client browser will be allowed to access on the requested resource",
+                "type": "list(string)"
+            }
+        ],
+        "cors_max_age_seconds":[
+            {
+                "description": "The value, in seconds, to return in the Access-Control-Max-Age header used in preflight responses",
+                "type": "number"
+            }
+        ],
+        "iam_roles": [
+            {
+                "type": "list(object({role: string, member: string}))",
+                "description": "Defines a binding to be included for this resource.",
+                "nullable": true
+            }
+        ],
+        "enable_versioning":[
+            {
+                "description": "Enable versioning for the bucket",
+                "type": "bool",
+                "nullable": true
+            }
+        ],
+        "default_kms_key_name":[
+            {
+                "description": "The default KMS key to use for encryption",
+                "type": "string",
+                "nullable": true
+            }
+        ]
+    }
+}

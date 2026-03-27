@@ -1,0 +1,12 @@
+{
+    "output": {
+        "arn": {
+            "description": "The value of the arn output",
+            "value": "${aws_kms_key.this.arn}"
+        },
+        "key_id": {
+            "description": "The value of the key_id output",
+            "value": "${aws_kms_key.this.key_id}"
+        }
+    }
+}

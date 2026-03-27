@@ -1,0 +1,8 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Key Vault Access Policy
+    node:
+        label:
+            static: Key Vault Access Policy
+        display_type: default

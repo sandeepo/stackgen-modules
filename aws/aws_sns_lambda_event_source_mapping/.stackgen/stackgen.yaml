@@ -1,0 +1,21 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: SNS Lambda Trigger
+    node:
+        label:
+            static: SNS Lambda Trigger
+        display_type: default
+connections:
+    - source: aws_lambda
+      target: aws_sns
+      label: cross reference lambda with SNS
+      references:
+        - to: aws_sns_lambda_event_source_mapping
+          from: aws_lambda
+          output: function_arn
+          input: lambda_function_arn
+        - to: aws_sns_lambda_event_source_mapping
+          from: aws_sns
+          output: arn
+          input: topic_arn

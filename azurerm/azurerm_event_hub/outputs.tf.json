@@ -1,0 +1,12 @@
+{
+    "output": {
+        "eventhub_id": {
+            "description": "The value of the eventhub_id output",
+            "value": "${azurerm_eventhub.this.id}"
+        },
+        "eventhub_namespace_id": {
+            "description": "The value of the eventhub_namespace_id output",
+            "value": "${azurerm_eventhub_namespace.this.id}"
+        }
+    }
+}

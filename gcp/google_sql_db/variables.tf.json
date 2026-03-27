@@ -1,0 +1,100 @@
+{
+    "variable": {
+        "name": [
+            {
+                "type": "string",
+                "description": "The name of the database in the Cloud SQL instance. This does not include the project ID or instance name.",
+                "nullable": false
+            }
+        ],
+        "deletion_policy": [
+            {
+                "type": "string",
+                "description": "The deletion policy for the database. Setting ABANDON allows the resource to be abandoned rather than deleted. This is useful for Postgres, where databases cannot be deleted from the API if there are users other than cloudsqlsuperuser with access. Possible values are: ABANDON, DELETE",
+                "default": "DELETE",
+                "nullable": true
+            }
+        ],
+        "database_instance_name": [
+            {
+                "type": "string",
+                "description": "The name of the instance. If the name is left blank, Terraform will randomly generate one when the instance is first created",
+                "nullable": true
+            }
+        ],
+        "database_version": [
+            {
+                "type": "string",
+                "description": "The MySQL, PostgreSQL or SQL Server version to use. Please refer to the official documentation for supported versions.",
+                "nullable": false
+            }
+        ],
+        "tier": [
+            {
+                "type": "string",
+                "description": "The machine type to use. See tiers for more details and supported versions. Postgres supports only shared-core machine types, and custom machine types such as db-custom-2-13312. See the Custom Machine Type Documentation to learn about specifying custom machine types. Default is db-f1-micro.",
+                "default": "db-f1-micro",
+                "nullable": false
+            }
+        ],
+        "database_flags": [
+            {
+                "type": "list(object({ name: string, value: string }))",
+                "description": "Database Flags for CloudSQL instance. When you set, remove, or modify a flag for a database instance, the database might be restarted. The flag value is then persisted for the instance until you remove it. If the instance is the source of a replica, and the instance is restarted, the replica is also restarted to align with the current configuration of the instance. See the official documentation for more information.",
+                "nullable": true
+            }
+        ],
+        "ipv4_enabled": [
+            {
+                "type": "bool",
+                "description": "Whether this Cloud SQL instance should be assigned a public IPV4 address. At least ipv4_enabled must be enabled or a private_network must be configured. If both are provided, public ipv4 will be assigned.",
+                "default": false,
+                "nullable": true
+            }
+        ],
+        "private_network": [
+            {
+                "type": "string",
+                "description": "The VPC network from which the Cloud SQL instance is accessible for private IP. Specifying a network enables private IP. At least ipv4_enabled must be enabled or a private_network must be configured. This setting can be updated, but it cannot be removed after it is set. If both are provided, public ipv4 will be assigned",
+                "nullable": true
+            }
+        ],
+        "enable_private_path_for_google_cloud_services": [
+            {
+                "type": "bool",
+                "description": "Whether Google Cloud services such as BigQuery are allowed to access data in this Cloud SQL instance over a private IP connection. SQLSERVER database type is not supported.",
+                "default": false,
+                "nullable": true
+            }
+        ],
+        "deletion_protection": [
+            {
+                "type": "bool",
+                "description": "Whether Terraform will be prevented from destroying the instance. When the field is set to true or unset in Terraform state, a terraform apply or terraform destroy that would delete the instance will fail. When the field is set to false, deleting the instance is allowed",
+                "default": false,
+                "nullable": true
+            }
+        ],
+        "user_name": [
+            {
+                "type": "string",
+                "description": "The name of the user.",
+                "nullable": false
+            }
+        ],
+        "user_type": [
+            {
+                "type": "string",
+                "description": "The user type. It determines the method to authenticate the user during login. The default is the database's built-in user type. ",
+                "nullable": true
+            }
+        ],
+        "user_password": [
+            {
+                "type": "string",
+                "description": "The password for the user. Can be updated. For Postgres instances this is a Required field, unless type is set to either CLOUD_IAM_USER or CLOUD_IAM_SERVICE_ACCOUNT. Don't set this field for CLOUD_IAM_USER and CLOUD_IAM_SERVICE_ACCOUNT user types for any Cloud SQL instance",
+                "nullable": true
+            }
+        ]
+    }
+}

@@ -1,0 +1,57 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: PostgreSQL DB Server
+    node:
+        label:
+            static: PostgreSQL DB Server
+            template: ${postgresql_server_name}
+        display_type: default
+variables:
+    auto_grow_enabled:
+        description: Enable auto grow or not.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    geo_redundant_backup_enabled:
+        description: Enable Geo-redundant or not.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    postgresql_version:
+        description: The version of the postgresql server.
+        options:
+            - "9.5"
+            - "9.6"
+            - "10"
+            - "10.2"
+            - "11"
+        type: string
+        ui_control: select
+    public_network_access_enabled:
+        description: Enable public network access or not.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    ssl_enforcement_enabled:
+        description: Enable SSL enforcement or not.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    ssl_minimal_tls_version_enforced:
+        description: The minimal TLS version enforced.ssl_minimal_tls_version_enforced must be set to TLSEnforcementDisabled when ssl_enforcement_enabled is set to false
+        options:
+            - TLS1_0
+            - TLS1_1
+            - TLS1_2
+            - TLSEnforcementDisabled
+        type: string
+        ui_control: select

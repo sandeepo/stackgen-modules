@@ -1,0 +1,8 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Cloud Map Service Discovery
+    node:
+        label:
+            static: Cloud Map Service Discovery
+        display_type: default

@@ -1,0 +1,12 @@
+{
+    "output": {
+        "arn": {
+            "description": "The ARN of the DMS replication task",
+            "value": "${aws_dms_replication_task.this.replication_task_arn}"
+        },
+        "dms_replication_instance_arn": {
+            "description": "The ARN of the DMS replication instance",
+            "value": "${aws_dms_replication_instance.this.replication_instance_arn}"
+        }
+    }
+}

@@ -1,0 +1,18 @@
+{
+  "variable": {
+    "lambda_invoke_arn": [
+      {
+        "description": "The ARN of the Lambda function to integrate with the API Gateway.",
+        "type": "string",
+        "nullable": false
+      }
+    ],
+    "apigateway_id": [
+      {
+        "description": "The ID of the API Gateway HTTP API.",
+        "type": "string",
+        "nullable": false
+      }
+    ]
+  }
+}

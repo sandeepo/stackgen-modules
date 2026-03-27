@@ -1,0 +1,9 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: PubSub
+    node:
+        label:
+            static: PubSub
+            template: ${name}
+        display_type: default

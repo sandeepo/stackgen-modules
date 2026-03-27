@@ -1,0 +1,9 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Key Vault Secret
+    node:
+        label:
+            static: Key Vault Secret
+            template: ${secret_name}
+        display_type: default

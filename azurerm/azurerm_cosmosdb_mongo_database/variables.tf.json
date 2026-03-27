@@ -1,0 +1,156 @@
+{
+  "variable": {
+    "cosmos_db_account_name": [
+      {
+        "type": "string",
+        "description": "The name of the Cosmos DB account",
+        "nullable": false
+      }
+    ],
+    "offer_type": [
+      {
+        "type": "string",
+        "description": "The offer type for the Cosmos DB account",
+        "nullable": false,
+        "default": "Standard"
+      }
+    ],
+    "consistency_level": [
+      {
+        "type": "string",
+        "description": "The consistency level for the Cosmos DB account",
+        "nullable": false,
+        "default": "Session"
+      }
+    ],
+    "max_interval_in_seconds": [
+      {
+        "type": "number",
+        "description": "The maximum interval in seconds to wait for the Cosmos DB account to be created. Used only if 'consistency_level' is set to 'BoundedStaleness' or 'Strong' or 'Eventual' or 'ConsistentPrefix' or 'Session'",
+        "nullable": true,
+        "default": 300
+      }
+    ],
+    "max_staleness_prefix": [
+      {
+        "type": "number",
+        "description": "The maximum staleness prefix for the Cosmos DB account. Used only if 'consistency_level' is set to 'BoundedStaleness'",
+        "nullable": true,
+        "default": 100000
+      }
+    ],
+    "database_name": [
+      {
+        "type": "string",
+        "description": "The name of the Cosmos DB Mongo Database",
+        "nullable": false
+      }
+    ],
+    "username": [
+      {
+        "type": "string",
+        "description": "The username for the MongoDB database. Used only if 'enable_mongo_role_based_access_control' is set to true",
+        "nullable": false
+      }
+    ],
+    "password": [
+      {
+        "type": "string",
+        "description": "The password for the MongoDB database. Used only if 'enable_mongo_role_based_access_control' is set to true",
+        "nullable": false,
+        "sensitive": true
+      }
+    ],
+    "role_name": [
+      {
+        "type": "string",
+        "default": "",
+        "description": "The role name for the MongoDB database. Used only if 'enable_mongo_role_based_access_control' is set to true",
+        "nullable": true
+      }
+    ],
+    "enable_mongo_role_based_access_control": [
+      {
+        "type": "bool",
+        "description": "Enable RBAC for the MongoDB database",
+        "nullable": false,
+        "default": false
+      }
+    ],
+    "capabilities": [
+      {
+        "type": "list(string)",
+        "description": "The capabilities for the Cosmos DB account, 'EnableMongo' is already configured, 'EnableMongoRoleBasedAccessControl' is set based on the value of 'enable_mongo_role_based_access_control",
+        "nullable": true,
+        "default": []
+      }
+    ],
+    "key_vault_key_id": [
+      {
+        "type": "string",
+        "description": "A versionless Key Vault Key ID for CMK encryption.",
+        "nullable": true,
+        "default": ""
+      }
+    ],
+    "public_network_access_enabled": [
+      {
+        "type": "bool",
+        "description": "Whether or not public network access is allowed for the Cosmos DB account",
+        "nullable": false,
+        "default": false
+      }
+    ],
+    "enable_automatic_failover": [
+      {
+        "type": "bool",
+        "description": "Whether or not automatic failover is enabled for the Cosmos DB account",
+        "nullable": false,
+        "default": true
+      }
+    ],
+    "geo_locations": [
+      {
+        "type": "list(object({ location_name: string, failover_priority: number }))",
+        "description": "A list of the Azure regions where the Cosmos DB account will be replicated to",
+        "nullable": true,
+        "default": []
+      }
+    ],
+    "ip_range_filter": [
+      {
+        "type": "string",
+        "description": "This value specifies the set of IP addresses or IP address ranges in CIDR form to be included as the allowed list of client IPs for a given database account. IP addresses/ranges must be comma separated and must not contain any spaces.",
+        "nullable": true,
+        "default": ""
+      }
+    ],
+    "log_analytics_workspace_id": [
+      {
+        "description": "The ID of the Log Analytics Workspace to send audit logs and metrics.",
+        "type": "string",
+        "default": "",
+        "nullable": true
+      }
+    ],
+    "backup": [
+      {
+        "description": "Backup configuration for the CosmosDB account",
+        "type": "list(object({ type: string, interval_in_minutes: number, retention_in_hours: number }))",
+        "nullable": true
+      }
+    ],
+    "resource_group_name": [
+      {
+        "type": "string",
+        "description": "Name of the resource group that this resource will be created in."
+      }
+    ],
+    "location": [
+      {
+        "type": "string",
+        "description": "Location that this resource will be created in. (e.g. eastus2, southeastasia)"
+      }
+    ]
+  }
+}

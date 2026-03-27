@@ -1,0 +1,12 @@
+{
+    "output": {
+        "arn": {
+            "description": "The value of the cluster_arn output",
+            "value": "${aws_redshift_cluster.this.arn}"
+        },
+        "snapshot_arn": {
+            "description": "The value of the snapshot_arn output",
+            "value": "${aws_redshift_cluster_snapshot.this.arn}"
+        }
+    }
+}

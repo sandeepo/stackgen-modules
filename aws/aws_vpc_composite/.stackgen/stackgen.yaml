@@ -1,0 +1,38 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: VPC
+    node:
+        label:
+            static: VPC
+            template: ${cidr_block}
+        display_type: default
+variables:
+    enable_dns_hostnames:
+        description: A boolean flag to enable/disable DNS hostnames in the VPC.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enable_dns_support:
+        description: A boolean flag to enable/disable DNS support in the VPC.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enable_network_address_usage_metrics:
+        description: Indicates whether Network Address Usage metrics are enabled for your VPC.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    instance_tenancy:
+        description: The IPv4 CIDR block for the VPC.
+        options:
+            - default
+            - dedicated
+        type: string
+        ui_control: select

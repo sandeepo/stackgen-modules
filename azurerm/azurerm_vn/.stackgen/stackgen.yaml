@@ -1,0 +1,9 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Virtual Network
+    node:
+        label:
+            static: Virtual Network
+            template: ${name}
+        display_type: default

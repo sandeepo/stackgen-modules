@@ -1,0 +1,12 @@
+{
+    "output": {
+        "notification_hub_id": {
+            "description": "The value of the notification_hub_id output",
+            "value": "${azurerm_notification_hub.this.id}"
+        },
+        "notification_hub_namespace_id": {
+            "description": "The value of the notification_hub_namespace_id output",
+            "value": "${azurerm_notification_hub_namespace.this.id}"
+        }
+    }
+}

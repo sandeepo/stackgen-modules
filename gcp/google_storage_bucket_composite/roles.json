@@ -1,0 +1,42 @@
+[
+    {
+        "value": "roles/storage.objectViewer",
+        "label": "Storage Object Viewer"
+    },
+    {
+        "value": "roles/storage.objectCreator",
+        "label": "Storage Object Creator"
+    },
+    {
+        "value": "roles/storage.objectUser",
+        "label": "Storage Object User"
+    },
+    {
+        "value": "roles/storage.objectAdmin",
+        "label": "Storage Object Admin"
+    },
+    {
+        "value": "roles/storage.folderAdmin",
+        "label": "Storage Folder Admin"
+    },
+    {
+        "value": "roles/storage.hmacKeyAdmin",
+        "label": "Storage HMAC Key Admin"
+    },
+    {
+        "value": "roles/storage.admin",
+        "label": "Storage Admin"
+    },
+    {
+        "value": "roles/storageinsights.admin",
+        "label": "Storage Insights Admin"
+    },
+    {
+        "value": "roles/storageinsights.viewer",
+        "label": "Storage Insights Viewer"
+    },
+    {
+        "value": "roles/storage.insightsCollectorService",
+        "label": "Storage Insights Collector Service"
+    }
+]

@@ -1,0 +1,35 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Elasticache Serverless
+    node:
+        label:
+            static: Elasticache Serverless
+            template: ${name}
+        display_type: default
+variables:
+    engine:
+        description: Name of the cache engine to be used for this cache cluster.
+        options:
+            - memcached
+            - redis
+        type: string
+        ui_control: select
+variable_groups:
+    - label: Required
+      variables:
+        - name
+        - engine
+    - label: Optional
+      variables:
+        - description
+        - major_engine_version
+        - kms_key_id
+        - data_storage_maximum
+        - ecpus_maximum
+        - subnet_ids
+        - tags
+    - label: For Redis only
+      variables:
+        - snapshot_retention_limit
+        - daily_snapshot_time

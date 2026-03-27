@@ -1,0 +1,23 @@
+{
+    "name": "aws_kms",
+    "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+            {
+                "Sid": "Default",
+                "Effect": "Allow",
+                "Action": [
+                    "kms:Describe*",
+                    "kms:Get*",
+                    "kms:List*",
+                    "iam:ListGroups",
+                    "iam:ListRoles",
+                    "iam:ListUsers"
+                ],
+                "Resource": [
+                    "${module.module_name.arn}"
+                ]
+            }
+        ]
+    }
+}

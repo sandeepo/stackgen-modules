@@ -1,0 +1,146 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Storage Account
+    node:
+        label:
+            static: Storage Account
+            template: ${storage_account_name}
+        display_type: default
+variables:
+    blob_versioning_enabled:
+        description: Enable blob versioning for the storage account blobs
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    default_action:
+        description: The default network action for the storage account
+        options:
+            - Allow
+            - Deny
+        type: string
+        ui_control: select
+    enable_logs_for_blob:
+        description: Enable audit logs for blobs. Requires log_analytics_workspace_id to be set.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enable_logs_for_file:
+        description: Enable audit logs for files. Requires log_analytics_workspace_id to be set.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enable_logs_for_queue:
+        description: Enable audit logs for queues. Requires log_analytics_workspace_id to be set.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enable_logs_for_table:
+        description: Enable audit logs for tables. Requires log_analytics_workspace_id to be set.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    infrastructure_encryption_enabled:
+        description: Enable encryption for the storage account
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    static_website_enabled:
+        description: Enable static website hosting for the storage account
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    storage_account_access_tier:
+        description: The access tier for the storage account
+        options:
+            - Hot
+            - Cool
+        type: string
+        ui_control: select
+    storage_account_enable_https_traffic_only:
+        description: Allows only HTTPS traffic to the storage account
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    storage_account_kind:
+        description: Indicates the type of storage account. Leaving empty will create StorageV2 kind.
+        options:
+            - StorageV2
+            - FileStorage
+            - BlockBlobStorage
+        type: string
+        ui_control: select
+    storage_account_min_tls_version:
+        description: The minimum TLS version to use for the storage account (TLS1_0, TLS1_1, TLS1_2)
+        options:
+            - TLS1_0
+            - TLS1_1
+            - TLS1_2
+        type: string
+        ui_control: select
+    storage_account_replication_type:
+        description: The type of replication to use for this storage account (LRS, GRS, RAGRS, ZRS, GZRS, and RAGZRS)
+        options:
+            - LRS
+            - GRS
+            - RAGRS
+            - ZRS
+            - GZRS
+            - RAGZRS
+        type: string
+        ui_control: select
+    storage_account_tier:
+        description: The storage tier for this storage account
+        options:
+            - Standard
+            - Premium
+        type: string
+        ui_control: select
+variable_groups:
+    - label: Storage Account
+      variables:
+        - storage_account_tier
+        - storage_account_kind
+        - storage_account_access_tier
+        - storage_account_enable_https_traffic_only
+        - storage_account_min_tls_version
+        - storage_account_replication_type
+        - infrastructure_encryption_enabled
+    - label: Retention and Versioning
+      variables:
+        - container_delete_retention_days
+        - blob_delete_retention_days
+        - blob_versioning_enabled
+    - label: Logging and Monitoring
+      variables:
+        - log_analytics_workspace_id
+        - enable_logs_for_blob
+        - enable_logs_for_table
+        - enable_logs_for_queue
+        - enable_logs_for_file
+    - label: Networking
+      variables:
+        - default_action
+        - allowed_ip_list
+        - allowed_subnet_ids
+    - label: Static Website
+      variables:
+        - static_website_enabled
+        - static_website_error_404_document
+        - static_website_index_document

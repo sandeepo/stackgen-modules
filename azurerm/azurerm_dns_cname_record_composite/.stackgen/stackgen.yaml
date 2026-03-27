@@ -1,0 +1,9 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: DNS - CNAME Record
+    node:
+        label:
+            static: DNS - CNAME Record
+            template: ${name}
+        display_type: default

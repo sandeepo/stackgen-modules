@@ -1,0 +1,31 @@
+{
+    "Name": "aws_s3_bucket",
+    "Policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+            {
+                "Sid": "Default",
+                "Effect": "Allow",
+                "Action": [
+                    "s3:*"
+                ],
+                "Resource": [
+                    "${module.module_name.arn}",
+                    "${module.module_name.arn}/*"
+                ]
+            },
+            {
+                "Sid": "AllowKmsAccess",
+                "Effect": "Allow",
+                "Action": [
+                    "kms:Decrypt",
+                    "kms:Encrypt",
+                    "kms:GenerateDataKey"
+                ],
+                "Resource": [
+                    "${module.module_name.kms_arn}"
+                ]
+            }
+        ]
+    }
+}

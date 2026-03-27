@@ -1,0 +1,8 @@
+{
+    "output": {
+        "arn": {
+            "description": "The event source mapping ARN.",
+            "value": "${aws_lambda_event_source_mapping.this.arn}"
+        }
+    }
+}

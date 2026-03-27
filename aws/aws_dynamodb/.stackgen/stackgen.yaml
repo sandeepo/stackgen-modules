@@ -1,0 +1,130 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: DynamoDB
+    node:
+        label:
+            static: DynamoDB
+            template: ${table_name}
+        display_type: default
+variables:
+    billing_mode:
+        description: The billing mode of the DynamoDB table
+        options:
+            - PROVISIONED
+            - PAY_PER_REQUEST
+        type: string
+        ui_control: select
+    global_secondary_indexes:
+        attributes:
+            hash_key:
+                label: Hash Key
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+            name:
+                label: Name
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+            projection_type:
+                label: Projection Type
+                options:
+                    - ALL
+                    - KEYS_ONLY
+                    - INCLUDE
+                type: string
+                ui_control: select
+                validation:
+                    dataType: string
+                    required: true
+        description: A list of maps representing the global secondary indexes
+    local_secondary_indexes:
+        attributes:
+            name:
+                label: Name
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+            projection_type:
+                label: Projection Type
+                options:
+                    - ALL
+                    - KEYS_ONLY
+                    - INCLUDE
+                type: string
+                ui_control: select
+                validation:
+                    dataType: string
+                    required: true
+            range_key:
+                label: Range Key
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+        description: A list of maps representing the local secondary indexes
+    point_in_time_recovery_enabled:
+        description: Indicates whether point in time recovery is to be enabled (true) or disabled (false)
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    server_side_encryption_enabled:
+        description: Indicates whether server side encryption is to be enabled (true) or disabled (false)
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    stream_view_type:
+        description: Indicates the DynamoDB Streams settings for the table. Set to `None` to disable streaming.
+        options:
+            - None
+            - NEW_IMAGE
+            - OLD_IMAGE
+            - NEW_AND_OLD_IMAGES
+            - KEYS_ONLY
+        type: string
+        ui_control: select
+    ttl:
+        attributes:
+            attribute_name:
+                label: Attribute Name
+                type: string
+                validation:
+                    dataType: string
+                    required: false
+            enabled:
+                label: Enabled
+                options:
+                    - true
+                    - false
+                type: bool
+                ui_control: select
+                validation:
+                    dataType: bool
+                    required: false
+        description: A map representing the TTL settings
+variable_groups:
+    - label: Table Details
+      variables:
+        - table_name
+        - hash_key
+        - range_key
+        - attribute
+    - label: Table Settings
+      variables:
+        - read_capacity
+        - write_capacity
+        - billing_mode
+        - global_secondary_indexes
+        - local_secondary_indexes
+        - ttl
+        - server_side_encryption_enabled
+        - stream_view_type
+        - point_in_time_recovery_enabled

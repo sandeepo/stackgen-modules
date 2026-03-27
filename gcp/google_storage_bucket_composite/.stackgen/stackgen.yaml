@@ -1,0 +1,46 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Storage Bucket
+    node:
+        label:
+            static: Storage Bucket
+            template: ${name}
+        display_type: default
+variables:
+    enable_versioning:
+        description: Enable versioning for the bucket
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    force_destroy:
+        description: Whether to allow the bucket and all objects to be deleted on destroy
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    iam_roles:
+        attributes:
+            member:
+                label: Member
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+            role:
+                label: Role
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+        description: Defines a binding to be included for this resource.
+    uniform_bucket_level_access:
+        description: Whether to enable uniform bucket-level access
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select

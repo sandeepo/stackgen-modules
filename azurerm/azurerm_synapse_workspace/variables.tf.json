@@ -1,0 +1,126 @@
+{
+  "variable": {
+    "create_customer_managed_key": [
+      {
+        "description": "Wether to create customer managed key for double encryption.",
+        "nullable": true,
+        "type": "bool"
+      }
+    ],
+    "data_exfiltration_protection_enabled": [
+      {
+        "description": "Wether to enable the data exfiltration protection for Synapse workspace.",
+        "nullable": true,
+        "type": "bool"
+      }
+    ],
+    "data_lake_filesystem_name": [
+      {
+        "description": "The name of the data lake filesystem.",
+        "type": "string"
+      }
+    ],
+    "firewall_rule_start_ip_address": [
+      {
+        "description": "value of the start IP address for the firewall rule.",
+        "nullable": false,
+        "type": "string"
+      }
+    ],
+    "managed_virtual_network_enabled": [
+      {
+        "description": "Wether to enable managed virtual network for Synapse workspace.",
+        "nullable": true,
+        "type": "bool"
+      }
+    ],
+    "storage_account_kind": [
+      {
+        "default": "StorageV2",
+        "description": "Indicates the type of storage account",
+        "type": "string"
+      }
+    ],
+    "storage_account_name": [
+      {
+        "description": "The name of the storage account.",
+        "type": "string"
+      }
+    ],
+    "storage_account_replication_type": [
+      {
+        "default": "LRS",
+        "description": "The type of replication to use for this storage account",
+        "type": "string"
+      }
+    ],
+    "storage_account_tier": [
+      {
+        "default": "Standard",
+        "description": "The storage tier for this storage account",
+        "type": "string"
+      }
+    ],
+    "synapse_aad_admin_name": [
+      {
+        "description": "The login name of the Azure AD Administrator of this Synapse Workspace.",
+        "nullable": false,
+        "type": "string",
+        "default": "synapse_admin"
+      }
+    ],
+    "synapse_firewall_rule_end_ip_address": [
+      {
+        "description": "Value of the end IP address for the firewall rule.",
+        "nullable": false,
+        "type": "string"
+      }
+    ],
+    "synapse_firewall_rule_name": [
+      {
+        "description": "The name of the Synapse firewall rule.",
+        "nullable": false,
+        "type": "string"
+      }
+    ],
+    "synapse_workspace_identity_type": [
+      {
+        "default": "SystemAssigned",
+        "description": "The identity type of the Synapse workspace.",
+        "type": "string"
+      }
+    ],
+    "synapse_workspace_name": [
+      {
+        "description": "The name of the Synapse workspace.",
+        "type": "string"
+      }
+    ],
+    "synapse_workspace_sql_admin_password": [
+      {
+        "description": "The SQL admin password for the Synapse workspace.",
+        "sensitive": true,
+        "type": "string"
+      }
+    ],
+    "synapse_workspace_sql_admin_user": [
+      {
+        "default": "sqladmin",
+        "description": "The SQL admin user for the Synapse workspace.",
+        "type": "string"
+      }
+    ],
+    "resource_group_name": [
+      {
+        "type": "string",
+        "description": "Name of the resource group that this resource will be created in."
+      }
+    ],
+    "location": [
+      {
+        "type": "string",
+        "description": "Location that this resource will be created in. (e.g. eastus2, southeastasia)"
+      }
+    ]
+  }
+}

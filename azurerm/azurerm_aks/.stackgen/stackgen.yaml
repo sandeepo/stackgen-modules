@@ -1,0 +1,96 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Kubernetes Cluster
+    node:
+        label:
+            static: Kubernetes Cluster
+            template: ${cluster_name}
+        display_type: default
+variables:
+    ad_role_based_access_managed:
+        description: Should the Azure Active Directory Role Based Access Control be managed by the AKS service?
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    azure_policy_enabled:
+        description: Should Azure Policy be enabled for this Kubernetes Cluster?
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    azure_rbac_enabled:
+        description: Is Role Based Access Control based on Azure AD enabled?
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    create_log_analytics_workspace_id:
+        description: Wether to create the ID of the Log Analytics Workspace to use for the OMS Agent
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enable_auto_scaling:
+        description: Should the Kubernetes Node Pool have auto-scaling enabled?
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enable_disk_encryption:
+        description: wether to enable disk encryption.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enable_load_balancer:
+        description: Should the Kubernetes Service be exposed using an Azure Load Balancer?
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    http_application_routing_enabled:
+        description: Should HTTP application routing be enabled for this Kubernetes Cluster?
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    network_mode:
+        description: Network mode to be used with Azure CNI
+        options:
+            - transparent
+            - bridge
+        type: string
+        ui_control: select
+    network_plugin:
+        description: The network plugin to use for networking
+        options:
+            - kubenet
+            - azure
+            - none
+        type: string
+        ui_control: select
+    network_policy:
+        description: Network policy to be used with Azure CNI
+        options:
+            - calico
+            - azure
+            - cilium
+        type: string
+        ui_control: select
+    private_cluster_enabled:
+        description: Should this Kubernetes Cluster have its API server only exposed on internal IP addresses?
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select

@@ -1,0 +1,13 @@
+{
+    "output": {
+        "id": {
+            "value": "${google_storage_bucket.this.id}"
+        },
+        "location": {
+            "value": "${google_storage_bucket.this.location}"
+        },
+        "name": {
+            "value": "${google_storage_bucket.this.name}"
+        }
+    }
+}

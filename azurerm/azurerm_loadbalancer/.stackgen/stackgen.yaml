@@ -1,0 +1,176 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Load Balancer
+    node:
+        label:
+            static: Load Balancer
+            template: ${name}
+        display_type: default
+variables:
+    load_balancer_type:
+        description: '''Internal'' or ''Public'''
+        options:
+            - Internal
+            - Public
+        type: string
+        ui_control: select
+    outbound_rules:
+        attributes:
+            allocated_outbound_ports:
+                label: Allocated Outbound Ports
+                type: number
+                validation:
+                    dataType: number
+                    required: false
+            backend_address_pool_name:
+                label: Backend Address Pool Name
+                type: number
+                validation:
+                    dataType: number
+                    required: true
+            frontend_ip_configuration_name:
+                label: Frontend IP Configuration Name
+                type: list(string)
+                validation:
+                    dataType: list(string)
+                    required: true
+            idle_timeout_in_minutes:
+                label: Idle Timeout (Minutes)
+                type: number
+                validation:
+                    dataType: number
+                    required: false
+            name:
+                label: Name
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+            protocol:
+                label: Protocol
+                options:
+                    - All
+                    - Udp
+                    - Tcp
+                type: string
+                ui_control: select
+                validation:
+                    dataType: string
+                    required: true
+        description: Define Load Balancer Outbound Rules.
+    probes:
+        attributes:
+            interval_in_seconds:
+                label: Interval (seconds)
+                type: number
+                validation:
+                    dataType: number
+                    required: false
+            name:
+                label: Name
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+            number_of_probes:
+                label: Number of Probes
+                type: number
+                validation:
+                    dataType: number
+                    required: false
+            port:
+                label: Port
+                type: number
+                validation:
+                    dataType: number
+                    required: true
+            protocol:
+                label: Protocol
+                options:
+                    - Http
+                    - Https
+                    - Tcp
+                type: string
+                ui_control: select
+                validation:
+                    dataType: string
+                    required: false
+            request_path:
+                label: Request Path
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+        description: Define Load Balancer Probe Resources
+    public_ips:
+        attributes:
+            domain_name_label:
+                label: Domain Name Label
+                type: string
+                validation:
+                    dataType: string
+                    required: false
+            name:
+                label: Name
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+            zones:
+                label: Zones
+                type: string
+                validation:
+                    dataType: string
+                    required: false
+        description: Create public IPs for this Load Balancer
+    rules:
+        attributes:
+            backend_address_pool_name:
+                label: Backend Address Pool Name
+                type: string
+                validation:
+                    dataType: string
+                    required: false
+            backend_port:
+                label: Backend Port
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+            frontend_ip_configuration_name:
+                label: Frontend IP Configuration Name
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+            frontend_port:
+                label: Frontend Port
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+            name:
+                label: Name
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+            probe_name:
+                label: Probe Name
+                type: string
+                validation:
+                    dataType: string
+                    required: false
+            protocol:
+                label: Protocol
+                options:
+                    - Tcp
+                    - Udp
+                    - All
+                type: string
+                ui_control: select
+                validation:
+                    dataType: string
+                    required: true
+        description: Define Load Balancer Rule Resources

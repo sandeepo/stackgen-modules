@@ -1,0 +1,16 @@
+{
+    "output": {
+        "id": {
+            "description": "The value of the id output",
+            "value": "${azurerm_servicebus_topic.this.id}"
+        },
+        "servicebus_namespace_id": {
+            "description": "The value of the servicebus_namespace_id output",
+            "value": "${azurerm_servicebus_namespace.this.id}"
+        },
+        "servicebus_topic_id": {
+            "description": "The value of the servicebus_topic_id output",
+            "value": "${azurerm_servicebus_topic.this.id}"
+        }
+    }
+}

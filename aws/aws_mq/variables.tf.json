@@ -1,0 +1,259 @@
+{
+    "variable": {
+        "region": [
+            {
+                "type": "string",
+                "nullable": false,
+                "description": "AWS region.",
+                "default": "${var.region}"
+            }
+        ],
+        "aws_mq_broker_name": [
+            {
+                "type": "string",
+                "nullable": false,
+                "description": "Name of the broker."
+            }
+        ],
+        "aws_mq_broker_engine_type": [
+            {
+                "type": "string",
+                "nullable": false,
+                "description": "Type of broker engine."
+            }
+        ],
+        "aws_mq_broker_engine_version": [
+            {
+                "type": "string",
+                "nullable": false,
+                "description": "Version of the broker engine."
+            }
+        ],
+        "aws_mq_broker_host_instance_type": [
+            {
+                "type": "string",
+                "nullable": false,
+                "description": "Broker's instance type."
+            }
+        ],
+        "aws_mq_broker_username": [
+            {
+                "type": "string",
+                "nullable": false,
+                "description": "Username of the user."
+            }
+        ],
+        "aws_mq_broker_password": [
+            {
+                "type": "string",
+                "nullable": false,
+                "sensitive": true,
+                "description": "Password of the user. It must be 12 to 250 characters long, at least 4 unique characters, and must not contain commas."
+            }
+        ],
+        "aws_mq_broker_apply_immediately": [
+            {
+                "type": "bool",
+                "default": false,
+                "description": "Specifies whether any broker modifications are applied immediately, or during the next maintenance window."
+            }
+        ],
+        "aws_mq_broker_authentication_strategy": [
+            {
+                "type": "string",
+                "default": "simple",
+                "description": "Authentication strategy used to secure the broker. Valid values are simple and ldap. ldap is not supported for engine_type RabbitMQ."
+            }
+        ],
+        "aws_mq_broker_auto_minor_version_upgrade": [
+            {
+                "type": "bool",
+                "nullable": true,
+                "description": "Whether to automatically upgrade to new minor versions of brokers as Amazon MQ makes releases available."
+            }
+        ],
+        "aws_mq_broker_deployment_mode": [
+            {
+                "type": "string",
+                "default": "SINGLE_INSTANCE",
+                "description": "Deployment mode of the broker."
+            }
+        ],
+        "encryption_at_rest_use_custom_kms_key": [
+            {
+                "default": true,
+                "description": "Whether to use a custom KMS key for encryption at rest",
+                "type": "bool"
+            }
+        ],
+        "day_of_week_for_maintenance_window": [
+            {
+                "type": "string",
+                "nullable": false,
+                "description": "Day of the week"
+            }
+        ],
+        "time_of_day_for_maintenance_window": [
+            {
+                "type": "string",
+                "nullable": false,
+                "description": "Time, in 24-hour format, e.g., 02:00."
+            }
+        ],
+        "time_zone_for_maintenance_window": [
+            {
+                "type": "string",
+                "nullable": false,
+                "description": "Time zone in either the Country/City format or the UTC offset format e.g., CET."
+            }
+        ],
+        "aws_mq_broker_publicly_accessible": [
+            {
+                "type": "bool",
+                "default": false,
+                "description": "Whether to enable connections from applications outside of the VPC that hosts the broker's subnets."
+            }
+        ],
+        "security_groups": [
+            {
+                "type": "list(string)",
+                "nullable": true,
+                "description": "List of security group IDs assigned to the broker."
+            }
+        ],
+        "subnet_ids": [
+            {
+                "type": "list(string)",
+                "nullable": true,
+                "description": "List of subnet IDs in which to launch the broker. A SINGLE_INSTANCE deployment requires one subnet. An ACTIVE_STANDBY_MULTI_AZ deployment requires multiple subnets."
+            }
+        ],
+        "aws_mq_broker_storage_type": [
+            {
+                "type": "string",
+                "nullable": true,
+                "description": "Storage type of the broker. For engine_type ActiveMQ, the valid values are efs and ebs, and the AWS-default is efs. For engine_type RabbitMQ, only ebs is supported. When using ebs, only the mq.m5 broker instance type family is supported."
+            }
+        ],
+        "enable_general_log": [
+            {
+                "type": "bool",
+                "default": false,
+                "description": "Enables general logging via CloudWatch"
+            }
+        ],
+        "enable_audit_log": [
+            {
+                "type": "bool",
+                "default": false,
+                "description": "Enables audit logging. Auditing is only possible for engine_type of ActiveMQ."
+            }
+        ],
+        "enable_console_access_to_user": [
+            {
+                "type": "bool",
+                "default": false,
+                "description": "Whether to enable access to the ActiveMQ Web Console for the user. Applies to engine_type of ActiveMQ only."
+            }
+        ],
+        "user_groups": [
+            {
+                "type": "list(string)",
+                "nullable": true,
+                "description": "List of groups (20 maximum) to which the ActiveMQ user belongs. Applies to engine_type of ActiveMQ only."
+            }
+        ],
+        "ldap_hosts": [
+            {
+                "type": "list(string)",
+                "nullable": true,
+                "description": "List of a fully qualified domain name of the LDAP server and an optional failover server."
+            }
+        ],
+        "ldap_role_base": [
+            {
+                "type": "string",
+                "nullable": true,
+                "description": "Fully qualified name of the directory to search for a user’s groups."
+            }
+        ],
+        "ldap_role_name": [
+            {
+                "type": "string",
+                "nullable": true,
+                "description": "Specifies the LDAP attribute that identifies the group name attribute in the object returned from the group membership query."
+            }
+        ],
+        "ldap_role_search_matching": [
+            {
+                "type": "string",
+                "nullable": true,
+                "description": "Search criteria for groups."
+            }
+        ],
+        "ldap_role_search_subtree": [
+            {
+                "type": "string",
+                "nullable": true,
+                "description": "Whether the directory search scope is the entire sub-tree."
+            }
+        ],
+        "ldap_service_account_password": [
+            {
+                "type": "string",
+                "nullable": true,
+                "description": "Service account password.",
+                "sensitive": true
+            }
+        ],
+        "ldap_service_account_username": [
+            {
+                "type": "string",
+                "nullable": true,
+                "description": "Service account username."
+            }
+        ],
+        "ldap_user_base": [
+            {
+                "type": "string",
+                "nullable": true,
+                "description": "Fully qualified name of the directory where you want to search for users."
+            }
+        ],
+        "ldap_user_role_name": [
+            {
+                "type": "string",
+                "nullable": true,
+                "description": "Specifies the name of the LDAP attribute for the user group membership."
+            }
+        ],
+        "ldap_user_search_matching": [
+            {
+                "type": "string",
+                "nullable": true,
+                "description": "Search criteria for users."
+            }
+        ],
+        "ldap_user_search_subtree": [
+            {
+                "type": "string",
+                "nullable": true,
+                "description": "Whether the directory search scope is the entire sub-tree."
+            }
+        ],
+        "aws_mq_configuration_data": [
+            {
+                "type": "string",
+                "nullable": false,
+                "description": "Broker configuration in XML format for ActiveMQ or Cuttlefish format for RabbitMQ."
+            }
+        ],
+        "tags": [
+            {
+                "type": "map(string)",
+                "description": "Map of tags to assign to the broker.",
+                "nullable": true
+            }
+        ]
+    }
+}

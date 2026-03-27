@@ -1,0 +1,18 @@
+[
+    {
+        "value": "roles/cloudfunctions.viewer",
+        "label": "CloudFunctions Viewer"
+    },
+    {
+        "value": "roles/cloudfunctions.developer",
+        "label": "CloudFunctions Developer"
+    },
+    {
+        "value": "roles/cloudfunctions.invoker",
+        "label": "CloudFunctions Invoker"
+    },
+    {
+        "value": "roles/cloudfunctions.admin",
+        "label": "CloudFunctions Admin"
+    }
+]

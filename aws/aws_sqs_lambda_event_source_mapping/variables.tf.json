@@ -1,0 +1,56 @@
+{
+    "variable": {
+        "tags": [
+            {
+                "description": "A map of tags to add to the resources",
+                "type": "map(string)",
+                "nullable": true
+            }
+        ],
+        "batch_size": [
+            {
+                "default": 10,
+                "description": "The largest number of records that AWS Lambda will retrieve from your event source at the time of invocation.",
+                "nullable": true,
+                "type": "number"
+            }
+        ],
+        "enabled": [
+            {
+                "default": true,
+                "description": "Determines if the mapping will be enabled on creation.",
+                "nullable": true,
+                "type": "bool"
+            }
+        ],
+        "event_source_arn": [
+            {
+                "description": "The ARN of the event source.",
+                "nullable": true,
+                "type": "string"
+            }
+        ],
+        "filter_pattern": [
+            {
+                "description": "The criteria to use for event filtering Kinesis stream, DynamoDB stream, SQS queue event sources.",
+                "nullable": true,
+                "type": "string"
+            }
+        ],
+        "function_name": [
+            {
+                "description": "Unique name for your Lambda Function.",
+                "nullable": false,
+                "type": "string"
+            }
+        ],
+        "maximum_concurrency": [
+            {
+                "default": 4,
+                "description": "Limits the number of concurrent instances that the Amazon SQS event source can invoke. Must be between 2 and 1000",
+                "nullable": true,
+                "type": "number"
+            }
+        ]
+    }
+}

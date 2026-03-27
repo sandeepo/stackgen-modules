@@ -1,0 +1,20 @@
+{
+    "output": {
+        "id": {
+            "description": "The value of the id output",
+            "value": "${azurerm_mssql_server.this.id}"
+        },
+        "mssql_database_id": {
+            "description": "The value of the mssql_database_id output",
+            "value": "${azurerm_mssql_database.this.id}"
+        },
+        "name": {
+            "description": "The value of the name output",
+            "value": "${azurerm_mssql_server.this.name}"
+        },
+        "smi_object_id": {
+            "description": "The value of the smi_object_id output",
+            "value": "${length(local.total_user_managed_identities) \u003e 0 ? azurerm_mssql_server.this.identity[0].principal_id : null}"
+        }
+    }
+}

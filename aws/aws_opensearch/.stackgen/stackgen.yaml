@@ -1,0 +1,116 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: OpenSearch
+    node:
+        label:
+            static: OpenSearch
+            template: ${domain_name}
+        display_type: default
+variables:
+    ebs_enabled:
+        description: Indicates whether EBS storage is enabled.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enable_access_policies:
+        description: Enable access policies
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    encryption_at_rest_enabled:
+        description: Enable encryption at rest
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    encryption_at_rest_use_custom_kms_key:
+        description: Whether to use a custom KMS key for encryption at rest
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enforce_https:
+        description: Enable HTTPS for the domain endpoint
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    engine_version:
+        description: Elasticsearch version for the OpenSearch domain
+        options:
+            - OpenSearch_2.9
+            - OpenSearch_2.7
+            - OpenSearch_2.5
+            - OpenSearch_2.3
+            - OpenSearch_1.3
+        type: string
+        ui_control: select
+    log_type:
+        description: Type of logs to publish (e.g., INDEX_SLOW_LOGS, SEARCH_SLOW_LOGS, ES_APPLICATION_LOGS, AUDIT_LOGS)
+        options:
+            - INDEX_SLOW_LOGS
+            - SEARCH_SLOW_LOGS
+            - AUDIT_LOGS
+            - ES_APPLICATION_LOGS
+        type: string
+        ui_control: select
+    node_to_node_encryption_enabled:
+        description: Enable node-to-node encryption
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    publish_logs_to_cloudwatch:
+        description: Enable publishing OpenSearch logs to CloudWatch Logs
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    volume_type:
+        description: The type of EBS volume.
+        options:
+            - standard
+            - gp2
+            - gp3
+            - io1
+            - ""
+        type: string
+        ui_control: select
+variable_groups:
+    - label: Required
+      variables:
+        - allowed_ip_ranges
+        - cloudwatch_retention_in_days
+        - custom_endpoint
+        - domain_name
+        - ebs_enabled
+        - enable_access_policies
+        - encryption_at_rest_enabled
+        - encryption_at_rest_use_custom_kms_key
+        - enforce_https
+        - create_service_linked_role
+        - engine_version
+        - log_type
+        - node_to_node_encryption_enabled
+        - publish_logs_to_cloudwatch
+        - tls_security_policy
+        - volume_size
+        - volume_type
+        - vpc_options
+        - vpc_security_group_ids
+        - vpc_subnet_ids
+    - label: Optional
+      variables:
+        - advanced_options
+        - region
+        - tags

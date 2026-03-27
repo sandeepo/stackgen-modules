@@ -1,0 +1,9 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Internet Gateway with Route Table
+    node:
+        label:
+            static: Internet Gateway with Route Table
+            template: ${name}
+        display_type: default

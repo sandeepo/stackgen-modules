@@ -1,0 +1,69 @@
+{
+  "variable": {
+    "load_balancer_type": [
+      {
+        "default": "Internal",
+        "description": "'Internal' or 'Public'",
+        "type": "string"
+      }
+    ],
+    "name": [
+      {
+        "description": "Name of the Load Balancer",
+        "type": "string"
+      }
+    ],
+    "backend_address_pools": [
+      {
+        "type": "list(string)",
+        "description": "Specifies the name of the Backend Address Pool.",
+        "nullable": true,
+        "default": []
+      }
+    ],
+    "outbound_rules": [
+      {
+        "type": "list(object({name: string, protocol: string, allocated_outbound_ports: number, idle_timeout_in_minutes: number, backend_address_pool_name: string, frontend_ip_configuration_name: list(string)}))",
+        "description": "Define Load Balancer Outbound Rules.",
+        "nullable": true,
+        "default": []
+      }
+    ],
+    "probes": [
+      {
+        "type": "list(object({name: string, protocol: string, request_path: string, port: number, interval_in_seconds: number, number_of_probes: number}))",
+        "description": "Define Load Balancer Probe Resources",
+        "nullable": true,
+        "default": []
+      }
+    ],
+    "rules": [
+      {
+        "type": "list(object({name: string, protocol: string, frontend_port: string, backend_port: string, frontend_ip_configuration_name: string, probe_name: string, backend_address_pool_name: string}))",
+        "description": "Define Load Balancer Rule Resources",
+        "nullable": true,
+        "default": []
+      }
+    ],
+    "public_ips": [
+      {
+        "type": "list(object({name: string, domain_name_label: string, zones: list(string)}))",
+        "description": "Create public IPs for this Load Balancer",
+        "nullable": true,
+        "default": []
+      }
+    ],
+    "resource_group_name": [
+      {
+        "type": "string",
+        "description": "Name of the resource group that this resource will be created in."
+      }
+    ],
+    "location": [
+      {
+        "type": "string",
+        "description": "Location that this resource will be created in. (e.g. eastus2, southeastasia)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+    "output": {
+        "cluster_id": {
+            "description": "The value of the cluster_id output",
+            "value": "${azurerm_kubernetes_cluster.this.id}"
+        },
+        "identity_client_id": {
+            "description": "The value of the identity_client_id output",
+            "value": "${azurerm_user_assigned_identity.this.client_id}"
+        },
+        "identity_principal_id": {
+            "description": "The value of the identity_principal_id output",
+            "value": "${azurerm_user_assigned_identity.this.principal_id}"
+        }
+    }
+}

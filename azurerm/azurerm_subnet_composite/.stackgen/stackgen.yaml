@@ -1,0 +1,25 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Virtual Network Subnet
+    node:
+        label:
+            static: Virtual Network Subnet
+            template: ${name}
+        display_type: default
+variables:
+    delegations:
+        attributes:
+            delegation_name:
+                label: Delegation Name
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+            service_name:
+                label: Service Name
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+        description: Delegate actions to services.

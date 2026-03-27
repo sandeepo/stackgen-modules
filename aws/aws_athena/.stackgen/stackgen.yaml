@@ -1,0 +1,99 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Athena
+    node:
+        label:
+            static: Athena
+            template: ${database_name}
+        display_type: default
+variables:
+    database_force_destroy:
+        description: Whether to destroy all tables in the database when destroying the database resource.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    encrypt_query_results:
+        description: Specifies whether query results must be encrypted, for all queries that run in this workgroup.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    encryption_option:
+        description: Type of key.
+        options:
+            - SSE_S3
+            - SSE_KMS
+            - CSE_KMS
+        type: string
+        ui_control: select
+    query_results_encryption_option:
+        description: Type of encryption.
+        options:
+            - SSE_S3
+            - SSE_KMS
+            - CSE_KMS
+        type: string
+        ui_control: select
+    require_encryption_configuration:
+        description: Encryption key block AWS Athena uses to decrypt the data in S3.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    set_acl_configuration:
+        description: Should an Amazon S3 canned ACL be set to control ownership of stored query results.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    workgroup_force_destroy:
+        description: Option to delete the workgroup and its contents even if the workgroup contains any named queries.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    workgroup_state:
+        description: The state of the workgroup.
+        options:
+            - ENABLED
+            - DISABLED
+        type: string
+        ui_control: select
+variable_groups:
+    - label: Database
+      variables:
+        - database_name
+        - database_force_destroy
+        - athena_engine_version
+    - label: Workgroup
+      variables:
+        - workgroup_description
+        - workgroup_force_destroy
+        - workgroup_name
+        - workgroup_state
+    - label: Query
+      variables:
+        - query
+        - query_description
+        - query_name
+        - query_results_encryption_option
+        - encrypt_query_results
+        - expected_bucket_owner
+        - bytes_scanned_cutoff_per_query
+    - label: S3 Output
+      variables:
+        - bucket_name
+        - result_output_location
+    - label: Security & Encryption
+      variables:
+        - kms_key
+        - require_encryption_configuration
+        - encryption_option
+        - set_acl_configuration

@@ -1,0 +1,81 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: User Assigned Identity
+    node:
+        label:
+            static: User Assigned Identity
+            template: ${name}
+        display_type: default
+variables:
+    custom_role_definitions:
+        attributes:
+            actions:
+                label: Actions
+                type: string
+                validation:
+                    dataType: string
+            data_actions:
+                label: Data Actions
+                type: string
+                validation:
+                    dataType: string
+            name:
+                label: Name
+                type: string
+                validation:
+                    dataType: string
+            not_actions:
+                label: Not Actions
+                type: string
+                validation:
+                    dataType: string
+            not_data_actions:
+                label: Not Data Actions
+                type: string
+                validation:
+                    dataType: string
+            resource_type:
+                label: Resource Type
+                type: string
+                validation:
+                    dataType: string
+            role_definition_name:
+                label: Role Definition Name
+                type: string
+                validation:
+                    dataType: string
+            scope:
+                label: Scope
+                type: string
+                validation:
+                    dataType: string
+        description: The custom role definitions to assign to the user assigned identity
+    role_assignments:
+        attributes:
+            built_in_role_name:
+                label: Built In Role Name
+                options:
+                    - Contributor
+                    - Owner
+                    - Reader
+                type: string
+                ui_control: select
+                validation:
+                    dataType: string
+            name:
+                label: Name
+                type: string
+                validation:
+                    dataType: string
+            resource_type:
+                label: Resource Type
+                type: string
+                validation:
+                    dataType: string
+            scope:
+                label: Scope
+                type: string
+                validation:
+                    dataType: string
+        description: The role assignments to assign to the user assigned identity

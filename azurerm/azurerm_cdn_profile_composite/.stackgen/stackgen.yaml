@@ -1,0 +1,20 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: CDN - Classic
+    node:
+        label:
+            static: CDN - Classic
+            template: ${profile_name}
+        display_type: default
+variables:
+    sku:
+        description: The pricing related information of current CDN profile. Accepted values are Standard_Akamai, Standard_ChinaCdn, Standard_Microsoft, Standard_Verizon or Premium_Verizon
+        options:
+            - Standard_Akamai
+            - Standard_ChinaCdn
+            - Standard_Microsoft
+            - Standard_Verizon
+            - Premium_Verizon
+        type: string
+        ui_control: select

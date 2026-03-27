@@ -1,0 +1,75 @@
+[
+    {
+        "name": "Reader",
+        "resource_type": "aws_sqs",
+        "description": "Read queues and messages",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "sqs:ListQueues",
+                        "sqs:GetQueueAttributes",
+                        "sqs:ListQueueTags",
+                        "sqs:ReceiveMessage",
+                        "sqs:PeekMessage"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Writer",
+        "resource_type": "aws_sqs",
+        "description": "Read, create, delete, publish, subscribe, unsubscribe and set attributes",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "sqs:ListQueues",
+                        "sqs:GetQueueAttributes",
+                        "sqs:ListQueueTags",
+                        "sqs:ReceiveMessage",
+                        "sqs:PeekMessage",
+                        "sqs:SendMessage",
+                        "sqs:SendMessageBatch",
+                        "sqs:DeleteMessage",
+                        "sqs:DeleteMessageBatch",
+                        "sqs:ChangeMessageVisibility",
+                        "sqs:ChangeMessageVisibilityBatch",
+                        "sqs:CreateQueue",
+                        "sqs:DeleteQueue"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Admin",
+        "resource_type": "aws_sqs",
+        "description": "Allows all actions",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "sqs:*"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    }
+]

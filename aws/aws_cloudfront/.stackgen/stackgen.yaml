@@ -1,0 +1,191 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: CloudFront Distribution
+    node:
+        label:
+            static: CloudFront Distribution
+            template: ${origin_id}
+        display_type: default
+variables:
+    compress:
+        description: Compress responses.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    cookies_forward:
+        description: Forward cookies.
+        options:
+            - none
+            - all
+            - whitelist
+            - blacklist
+        type: string
+        ui_control: select
+    enable_ordered_cache:
+        description: Enable ordered cache behavior.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enabled:
+        description: Whether CloudFront distribution is enabled.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    geo_restriction_type:
+        description: Geo restriction type.
+        options:
+            - none
+            - whitelist
+            - blacklist
+        type: string
+        ui_control: select
+    http_version:
+        description: HTTP version.
+        options:
+            - http1.1
+            - http2
+        type: string
+        ui_control: select
+    is_ipv6_enabled:
+        description: Whether IPv6 is enabled.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    minimum_protocol_version:
+        description: Minimum protocol version.
+        options:
+            - TLSv1
+            - TLSv1.1
+            - TLSv1.2
+            - TLSv1.2_2021
+        type: string
+        ui_control: select
+    minimum_ssl_protocol:
+        description: Minimum SSL protocol.
+        options:
+            - TLSv1
+            - TLSv1.1
+            - SSLv3
+            - TLSv1.2
+        type: string
+        ui_control: select
+    ordered_cache_viewer_protocol_policy:
+        description: Viewer protocol policy for ordered cache behavior.
+        options:
+            - redirect-to-https
+            - https-only
+        type: string
+        ui_control: select
+    origin_access_control_origin_type:
+        description: Origin access control origin type.
+        options:
+            - lambda
+            - mediapackagev2
+            - mediastore
+            - s3
+        type: string
+        ui_control: select
+    origin_protocol_policy:
+        description: Origin protocol policy.
+        options:
+            - http-only
+            - https-only
+            - match-viewer
+        type: string
+        ui_control: select
+    origin_type:
+        description: Origin type (e.g., S3, ALB, HTTP).
+        options:
+            - S3
+            - custom
+        type: string
+        ui_control: select
+    query_string:
+        description: Forward query strings.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    use_default_cert:
+        description: Flag to use the default CloudFront certificate
+        options:
+            - true
+            - false
+        type: string
+        ui_control: select
+    viewer_protocol_policy:
+        description: Viewer protocol policy.
+        options:
+            - redirect-to-https
+            - https-only
+        type: string
+        ui_control: select
+variable_groups:
+    - label: Certificate Configuration
+      variables:
+        - use_default_cert
+        - domain_name
+        - tags
+    - label: Origin Configuration
+      variables:
+        - origin_access_control_name
+        - origin_access_control_origin_type
+        - origin_type
+        - origin_domain_name
+        - origin_id
+        - origin_path
+        - origin_protocol_policy
+        - aliases
+    - label: SSL and Protocol
+      variables:
+        - minimum_ssl_protocol
+        - http_version
+        - minimum_protocol_version
+    - label: HTTP Ports
+      variables:
+        - http_port
+        - https_port
+    - label: Cache Configuration
+      variables:
+        - enabled
+        - is_ipv6_enabled
+        - default_root_object
+        - allowed_methods
+        - cached_methods
+        - query_string
+        - cookies_forward
+        - compress
+        - viewer_protocol_policy
+        - min_ttl
+        - default_ttl
+        - max_ttl
+    - label: Ordered Cache Behavior
+      variables:
+        - enable_ordered_cache
+        - ordered_cache_path_pattern
+        - ordered_cache_query_string
+        - ordered_cache_headers
+        - ordered_cache_cookies_forward
+        - ordered_cache_min_ttl
+        - ordered_cache_default_ttl
+        - ordered_cache_max_ttl
+        - ordered_cache_compress
+        - ordered_cache_viewer_protocol_policy
+        - ordered_cache_allowed_methods
+        - ordered_cache_cached_methods
+    - label: Geo Restriction
+      variables:
+        - geo_restriction_type
+    - label: Cache Policy
+      variables:
+        - cache_policy_id

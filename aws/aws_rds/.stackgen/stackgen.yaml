@@ -1,0 +1,75 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: RDS
+    node:
+        label:
+            static: RDS
+            template: ${rds_database_name}
+        display_type: default
+variables:
+    rds_auto_pause:
+        description: Specifies whether the DB cluster is paused or not (only for Aurora MySQL). The DB cluster can be paused only when it's idle (it has no connections). If a DB cluster is paused for more than seven days, the DB cluster might be backed up with a snapshot. In this case, the DB cluster is restored when there is a request to connect to it
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    rds_engine:
+        description: The name of the database engine to be used for this DB cluster
+        options:
+            - mysql
+            - postgres
+            - aurora-mysql
+            - aurora-postgresql
+        type: string
+        ui_control: select
+    rds_engine_mode:
+        description: The DB engine mode of the DB cluster
+        options:
+            - provisioned
+            - serverless
+            - parallelquery
+            - multimaster
+        type: string
+        ui_control: select
+    rds_storage_encrypted:
+        description: Specifies whether the DB cluster is encrypted
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    use_custom_kms_key_for_encryption:
+        description: Whether to use a custom KMS key for encryption
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+variable_groups:
+    - label: Database Configuration
+      variables:
+        - rds_database_name
+        - rds_engine
+        - rds_engine_mode
+        - rds_engine_version
+        - rds_db_subnet_group_name
+        - rds_availability_zones
+        - rds_storage_encrypted
+    - label: Authentication and Access
+      variables:
+        - rds_master_username
+        - rds_master_password
+        - security_groups
+        - use_custom_kms_key_for_encryption
+    - label: Scaling
+      variables:
+        - rds_min_capacity
+        - rds_max_capacity
+    - label: Backup and Maintenance
+      variables:
+        - rds_backup_retention_period
+        - rds_preferred_backup_window
+        - rds_preferred_maintenance_window
+        - rds_auto_pause

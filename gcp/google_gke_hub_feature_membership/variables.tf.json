@@ -1,0 +1,71 @@
+{
+    "variable": {
+        "feature": [
+            {
+                "type": "string",
+                "description": "The name of the feature"
+            }
+        ],
+        "create_new_feature": [
+            {
+                "type": "bool",
+                "description": "If true, a new feature will be created in the same location as this Feature/Membership",
+                "default": true
+            }
+        ],
+        "location": [
+            {
+                "type": "string",
+                "description": "Location to create this feature membership in."
+            }
+        ],
+        "membership": [
+            {
+                "type": "string",
+                "description": "The name of the membership"
+            }
+        ],
+        "create_new_membership": [
+            {
+                "type": "bool",
+                "description": "If true, a new membership will be created.",
+                "default": true
+            }
+        ],
+        "automatic_service_mesh_management": [
+            {
+                "type": "bool",
+                "description": "Whether to automatically manage Service Mesh.",
+                "nullable": true
+            }
+        ],
+        "use_config_sync_auto_upgrades": [
+            {
+                "type": "bool",
+                "description": "With Config Sync auto-upgrades, Google assumes responsibility for automatically upgrading Config Sync versions and overseeing the lifecycle of its components. Cannot use with `Git Sync`",
+                "nullable": true
+            }
+        ],
+        "git_sync_repo": [
+            {
+                "type": "string",
+                "description": "The URL of the Git repository to use as the source of truth for config management. Cannot use with `Config Sync auto-upgrades`",
+                "nullable": true
+            }
+        ],
+        "policy_controller_install_spec": [
+            {
+                "type": "string",
+                "description": "Configures the mode of the Policy Controller installation.",
+                "nullable": true
+            }
+        ],
+        "cluster": [
+            {
+                "type": "string",
+                "description": "ID of the cluster to belong to this membership. Won't be used if you are using a previously created membership",
+                "nullable": true
+            }
+        ]
+    }
+}

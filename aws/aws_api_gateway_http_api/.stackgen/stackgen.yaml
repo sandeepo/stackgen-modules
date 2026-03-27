@@ -1,0 +1,9 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: API Gateway - HTTP
+    node:
+        label:
+            static: API Gateway - HTTP
+            template: ${name}
+        display_type: default

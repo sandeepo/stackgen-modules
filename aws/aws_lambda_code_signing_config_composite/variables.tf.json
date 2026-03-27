@@ -1,0 +1,50 @@
+{
+  "variable": {
+    "description": [
+      {
+        "description": "This variable holds the description for the AWS Lambda code signing configuration. It provides details about the code signing policy and helps identify the purpose or usage of the code signing setup.",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "platform_id": [
+      {
+        "description": "The unique identifier for the platform that the signing profile is associated with.",
+        "default": "AWSLambda-SHA384-ECDSA",
+        "nullable": false,
+        "type": "string"
+      }
+    ],
+    "tags": [
+      {
+        "description": "A map of tags to assign to the signing profile, which can be used for categorization and organization.",
+        "nullable": true,
+        "type": "map(string)"
+      }
+    ],
+    "signature_validity_period_type":[
+      {
+        "description": "The validity period for the signing profile.",
+        "default": "YEARS",
+        "nullable": false,
+        "type": "string"
+      }
+    ],
+    "signature_validity_period_value":[
+      {
+        "description": "The value of the validity period for the signing profile.",
+        "default": "1",
+        "nullable": false,
+        "type": "number"
+      }
+    ],
+    "untrusted_artifact_on_deployment":[
+      {
+        "description": "Policy to handle untrusted artifacts on deployment. Options are 'Enforce' or 'Warn'.",
+        "default": "Enforce",
+        "nullable": false,
+        "type": "string"
+      }
+    ]
+  }
+}

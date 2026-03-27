@@ -1,0 +1,112 @@
+{
+  "variable": {
+    "enable_batched_operations": [
+      {
+        "default": false,
+        "description": "Enables or disables service bus topic batching. Defaults to false",
+        "type": "bool"
+      }
+    ],
+    "enable_express": [
+      {
+        "default": false,
+        "description": "Enables or disables express entities. Defaults to false",
+        "type": "bool"
+      }
+    ],
+    "enable_partitioning": [
+      {
+        "default": false,
+        "description": "Boolean flag which controls whether to enable the topic to be partitioned across multiple message brokers. Defaults to false, Changing this forces a new resource to be created.  NOTE: only supported for basic or standard SKU servicebus namespaces",
+        "type": "bool"
+      }
+    ],
+    "max_message_size_in_kilobytes": [
+      {
+        "description": "The maximum size of the message in kilobytes.",
+        "nullable": true,
+        "type": "number"
+      }
+    ],
+    "max_size_in_megabytes": [
+      {
+        "description": "The maximum size of the topic in megabytes, which is the size of the memory allocated for the topic. Defaults to 1024",
+        "nullable": true,
+        "type": "number"
+      }
+    ],
+    "name": [
+      {
+        "description": "The name of the Service Bus Topic. if no namespace_id is provided, will also be used as the name of the Service Bus Namespace. must be all lowercase",
+        "validation": [
+          {
+            "condition": "${length(var.name) <= 260 && length(var.name) > 0}",
+            "error_message": "The name of the Service Bus Topic must be between 1 and 260 characters in length. It must also be URL safe"
+          }
+        ],
+        "type": "string"
+      }
+    ],
+    "requires_duplicate_detection": [
+      {
+        "default": false,
+        "description": "Boolean flag which controls whether the Topic requires duplicate detection. Defaults to false",
+        "type": "bool"
+      }
+    ],
+    "servicebus_namespace_id": [
+      {
+        "description": "The ID of the Service Bus Namespace which you want to create the Service Bus Topic in. If left null, a new namespace will be created.",
+        "type": "string",
+        "nullable": true
+      }
+    ],
+    "servicebus_namespace_premium_messaging_partitions": [
+      {
+        "default": 0,
+        "description": "The number of messaging partitions for the Service Bus Topic. Only valid for Premium SKU, will be defaulted to 0. Standard namespace defaults to 0",
+        "type": "number"
+      }
+    ],
+    "servicebus_namespace_sku": [
+      {
+        "default": "Standard",
+        "description": "The SKU of the Service Bus Topic.",
+        "type": "string"
+      }
+    ],
+    "support_ordering": [
+      {
+        "default": false,
+        "description": "Boolean flag which controls whether the Topic supports ordering. Defaults to false",
+        "type": "bool"
+      }
+    ],
+    "tags": [
+      {
+        "default": {},
+        "description": "A mapping of tags to assign to the resource. For azurerm_servicebus_topic, this is only used if servicebus_namespace_id is not specified.",
+        "type": "map(string)"
+      }
+    ],
+    "capacity": [
+      {
+        "type": "number",
+        "description": "Specifies the capacity. When `sku` is `Premium`, capacity can be 1, 2, 4, 8 or 16. When `sku` is `Basic` or `Standard`, capacity can be 0 only.",
+        "nullable": true
+      }
+    ],
+    "resource_group_name": [
+      {
+        "type": "string",
+        "description": "Name of the resource group that this resource will be created in."
+      }
+    ],
+    "location": [
+      {
+        "type": "string",
+        "description": "Location that this resource will be created in. (e.g. eastus2, southeastasia)"
+      }
+    ]
+  }
+}

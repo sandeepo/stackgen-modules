@@ -1,0 +1,20 @@
+{
+    "output": {
+        "cassandra_keyspace_id": {
+            "description": "The value of the cassandra_keyspace_id output",
+            "value": "${azurerm_cosmosdb_cassandra_keyspace.this.id}"
+        },
+        "cassandra_table_id": {
+            "description": "The value of the cassandra_table_id output",
+            "value": "${azurerm_cosmosdb_cassandra_table.this.id}"
+        },
+        "cosmosdb_account_endpoint": {
+            "description": "The value of the cosmosdb_account_endpoint output",
+            "value": "${azurerm_cosmosdb_account.this.endpoint}"
+        },
+        "cosmosdb_account_id": {
+            "description": "The value of the cosmosdb_account_id output",
+            "value": "${azurerm_cosmosdb_account.this.id}"
+        }
+    }
+}

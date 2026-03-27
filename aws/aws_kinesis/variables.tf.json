@@ -1,0 +1,71 @@
+{
+    "variable": {
+        "name": [
+            {
+                "description": "A name to identify the stream. This is unique to the AWS account and region the Stream is created in",
+                "type": "string",
+                "nullable": false
+            }
+        ],
+        "shard_count": [
+            {
+                "type": "number",
+                "default": 1,
+                "description": "The number of shards that the stream will use"
+            }
+        ],
+        "retention_period": [
+            {
+                "type": "number",
+                "default": 24,
+                "description": "Length of time data records are accessible after they are added to the stream.The maximum value of a stream's retention period is 8760 hours. Minimum value is 24.",
+                "validation": {
+                    "condition": "${var.retention_period <= 8760 && var.retention_period >= 24}",
+                    "error_message": "The retation_period value must be between 24-8760 hours."
+                }
+            }
+        ],
+        "shard_level_metrics": [
+            {
+                "type": "list(string)",
+                "nullable": true,
+                "description": "A list of shard-level CloudWatch metrics which can be enabled for the stream."
+            }
+        ],
+        "enforce_consumer_deletion": [
+            {
+                "type": "bool",
+                "nullable": false,
+                "description": "A boolean that indicates all registered consumers should be deregistered from the stream so that the stream can be destroyed without error."
+            }
+        ],
+        "encryption_type": [
+            {
+                "type": "string",
+                "default": "KMS",
+                "description": "The encryption type to use."
+            }
+        ],
+        "stream_mode": [
+            {
+                "type": "string",
+                "nullable": false,
+                "description": "Specifies the capacity mode of the stream."
+            }
+        ],
+        "stream_consumer_name": [
+            {
+                "type": "string",
+                "nullable": false,
+                "description": "Name of the stream consumer."
+            }
+        ],
+        "tags": [
+            {
+                "description": "A mapping of tags to assign to the stream.",
+                "nullable": true,
+                "type": "map(string)"
+            }
+        ]
+    }
+}

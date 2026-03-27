@@ -1,0 +1,43 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Linux Virtual Machine
+    node:
+        label:
+            static: Linux Virtual Machine
+            template: ${name}
+        display_type: default
+variables:
+    caching:
+        description: The caching type for the OS disk.
+        options:
+            - None
+            - ReadOnly
+            - ReadWrite
+        type: string
+        ui_control: select
+    private_ip_address_allocation:
+        description: The allocation method for the private IP address.
+        options:
+            - Dynamic
+            - Static
+        type: string
+        ui_control: select
+    reboot_setting:
+        description: The reboot setting for the virtual machine.
+        options:
+            - Always
+            - IfRequired
+            - Never
+        type: string
+        ui_control: select
+    storage_account_type:
+        description: The storage account type for the OS disk.
+        options:
+            - Standard_LRS
+            - StandardSSD_LRS
+            - Premium_LRS
+            - StandardSSD_ZRS
+            - Premium_ZRS
+        type: string
+        ui_control: select

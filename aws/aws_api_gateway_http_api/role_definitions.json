@@ -1,0 +1,64 @@
+[
+    {
+        "name": "Reader",
+        "resource_type": "aws_api_gateway_http_api",
+        "description": "Allows GET requests",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "apigateway:GET"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}",
+                        "${module.module_name.arn}/*"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Writer",
+        "resource_type": "aws_api_gateway_http_api",
+        "description": "Allows POST, PUT and PATCH requests",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "apigateway:POST",
+                        "apigateway:PUT",
+                        "apigateway:PATCH"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}",
+                        "${module.module_name.arn}/*"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Admin",
+        "resource_type": "aws_api_gateway_http_api",
+        "description": "Allows all requests",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "apigateway:*"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}",
+                        "${module.module_name.arn}/*"
+                    ]
+                }
+            ]
+        }
+    }
+]

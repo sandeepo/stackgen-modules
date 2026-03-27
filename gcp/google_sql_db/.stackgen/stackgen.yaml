@@ -1,0 +1,83 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: SQL Database
+    node:
+        label:
+            static: SQL Database
+            template: ${name}
+        display_type: default
+variables:
+    database_flags:
+        attributes:
+            name:
+                label: Name
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+            value:
+                label: Value
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+        description: Database Flags for CloudSQL instance. When you set, remove, or modify a flag for a database instance, the database might be restarted. The flag value is then persisted for the instance until you remove it. If the instance is the source of a replica, and the instance is restarted, the replica is also restarted to align with the current configuration of the instance. See the official documentation for more information.
+    database_version:
+        description: The MySQL, PostgreSQL or SQL Server version to use. Please refer to the official documentation for supported versions.
+        options:
+            - MYSQL_5_6
+            - MYSQL_5_7
+            - MYSQL_8_0
+            - POSTGRES_9_6
+            - POSTGRES_10
+            - POSTGRES_11
+            - POSTGRES_12
+            - POSTGRES_13
+            - POSTGRES_14
+            - POSTGRES_15
+            - SQLSERVER_2017_STANDARD
+            - SQLSERVER_2017_ENTERPRISE
+            - SQLSERVER_2017_EXPRESS
+            - SQLSERVER_2017_WEB
+            - SQLSERVER_2019_STANDARD
+            - SQLSERVER_2019_ENTERPRISE
+            - SQLSERVER_2019_EXPRESS
+            - SQLSERVER_2019_WEB
+        type: string
+        ui_control: select
+    deletion_policy:
+        description: 'The deletion policy for the database. Setting ABANDON allows the resource to be abandoned rather than deleted. This is useful for Postgres, where databases cannot be deleted from the API if there are users other than cloudsqlsuperuser with access. Possible values are: ABANDON, DELETE'
+        options:
+            - ABANDON
+            - DELETE
+        type: string
+        ui_control: select
+    enable_deletion_protection:
+        options:
+            - true
+            - false
+        ui_control: select
+    enable_ipv4:
+        options:
+            - true
+            - false
+        ui_control: select
+    enable_private_path_for_google_cloud_services:
+        description: Whether Google Cloud services such as BigQuery are allowed to access data in this Cloud SQL instance over a private IP connection. SQLSERVER database type is not supported.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    user_type:
+        description: 'The user type. It determines the method to authenticate the user during login. The default is the database''s built-in user type. '
+        options:
+            - BUILT_IN
+            - CLOUD_IAM_USER
+            - CLOUD_IAM_SERVICE_ACCOUNT
+            - CLOUD_IAM_GROUP
+            - CLOUD_IAM_GROUP_USER
+            - CLOUD_IAM_GROUP_SERVICE_ACCOUNT
+        type: string
+        ui_control: select

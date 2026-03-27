@@ -1,0 +1,294 @@
+{
+  "variable": {
+    "mssql_server_name": [
+      {
+        "type": "string",
+        "description": "The name of the SQL server. This needs to be globally unique within Azure.",
+        "nullable": false
+      }
+    ],
+    "administrator_login_username": [
+      {
+        "type": "string",
+        "description": "The login username for the SQL server administrator",
+        "nullable": false
+      }
+    ],
+    "administrator_login_password": [
+      {
+        "type": "string",
+        "description": "The password for the SQL server administrator login",
+        "sensitive": true,
+        "nullable": false
+      }
+    ],
+    "mssql_version": [
+      {
+        "type": "string",
+        "description": "The version of the SQL server",
+        "default": "12.0",
+        "nullable": false
+      }
+    ],
+    "connection_policy": [
+      {
+        "type": "string",
+        "description": "The connection policy for the SQL server",
+        "default": "Default",
+        "nullable": true
+      }
+    ],
+    "minimum_tls_version": [
+      {
+        "type": "string",
+        "description": "The minimum TLS version for the SQL server",
+        "default": "1.2",
+        "nullable": true
+      }
+    ],
+    "public_network_access_enabled": [
+      {
+        "type": "bool",
+        "description": "Whether or not public network access is enabled for the SQL server",
+        "default": false,
+        "nullable": true
+      }
+    ],
+    "outbound_network_restriction_enabled": [
+      {
+        "type": "bool",
+        "description": "Whether or not outbound network restriction is enabled for the SQL server",
+        "default": true,
+        "nullable": true
+      }
+    ],
+    "user_managed_identities": [
+      {
+        "type": "list(string)",
+        "description": "List of Resource IDs of the user managed identities to assign to the SQL server.",
+        "nullable": true,
+        "default": []
+      }
+    ],
+    "mssql_database_name": [
+      {
+        "type": "string",
+        "description": "The name of the SQL database",
+        "nullable": false
+      }
+    ],
+    "collation": [
+      {
+        "type": "string",
+        "description": "The collation of the SQL database",
+        "default": "SQL_Latin1_General_CP1_CI_AS",
+        "nullable": true
+      }
+    ],
+    "license_type": [
+      {
+        "type": "string",
+        "description": "The license type for the SQL server",
+        "default": "LicenseIncluded",
+        "nullable": true
+      }
+    ],
+    "max_size_gb": [
+      {
+        "type": "number",
+        "description": "The maximum size of the SQL database in gigabytes",
+        "default": 100,
+        "nullable": true
+      }
+    ],
+    "read_scale": [
+      {
+        "type": "bool",
+        "description": "Whether or not read scale is enabled for the SQL database",
+        "default": false,
+        "nullable": true
+      }
+    ],
+    "sku_name": [
+      {
+        "type": "string",
+        "description": "The name of the SKU for the SQL database",
+        "default": "S0",
+        "nullable": true
+      }
+    ],
+    "zone_redundant": [
+      {
+        "type": "bool",
+        "description": "Whether or not the SQL server is zone redundant",
+        "default": false,
+        "nullable": true
+      }
+    ],
+    "geo_backup_enabled": [
+      {
+        "type": "bool",
+        "description": "Whether or not geo backup is enabled for the SQL database",
+        "default": false,
+        "nullable": true
+      }
+    ],
+    "transparent_data_encryption_enabled": [
+      {
+        "type": "bool",
+        "description": "Whether or not transparent data encryption is enabled for the SQL database",
+        "default": true,
+        "nullable": true
+      }
+    ],
+    "transparent_data_encryption_key_automatic_rotation_enabled": [
+      {
+        "type": "bool",
+        "description": "Whether or not transparent data encryption key automatic rotation is enabled for the SQL database",
+        "default": false,
+        "nullable": true
+      }
+    ],
+    "transparent_data_encryption_key_vault_key_id": [
+      {
+        "type": "string",
+        "description": "The ID of the key vault key to use for transparent data encryption. eg: 'https://<YourVaultName>.vault.azure.net/keys/<YourKeyName>/<YourKeyVersion>'",
+        "nullable": true,
+        "default": ""
+      }
+    ],
+    "threat_detection_policy_state": [
+      {
+        "type": "string",
+        "description": "The state of the threat detection policy for the SQL database",
+        "default": "Enabled",
+        "nullable": true
+      }
+    ],
+    "threat_detection_policy_storage_account_access_key": [
+      {
+        "type": "string",
+        "description": "The access key for the storage account",
+        "sensitive": true,
+        "nullable": false,
+        "default": ""
+      }
+    ],
+    "threat_detection_policy_storage_endpoint": [
+      {
+        "type": "string",
+        "description": "The storage endpoint for the storage account. Eg: https://example.blob.core.windows.net",
+        "nullable": false,
+        "default": ""
+      }
+    ],
+    "threat_detection_policy_retention_days": [
+      {
+        "type": "number",
+        "description": "The number of days to retain the backups",
+        "default": 365,
+        "nullable": true
+      }
+    ],
+    "threat_detection_policy_email_account_admins": [
+      {
+        "type": "string",
+        "description": "Whether or not to email the account admins",
+        "default": "Enabled",
+        "nullable": true
+      }
+    ],
+    "threat_detection_policy_email_addresses": [
+      {
+        "type": "list(string)",
+        "description": "A list of email addresses to notify",
+        "nullable": true,
+        "default": []
+      }
+    ],
+    "retention_weekly": [
+      {
+        "type": "string",
+        "description": "The weekly retention policy for an LTR backup in an ISO 8601 format. Valid value is between 1 to 520 weeks. e.g. P1Y, P1M, P1W or P7D",
+        "default": "P1W",
+        "nullable": true
+      }
+    ],
+    "retention_monthly": [
+      {
+        "type": "string",
+        "description": "The monthly retention policy for an LTR backup in an ISO 8601 format. Valid value is between 1 to 520 weeks. e.g. P1Y, P1M, P1W or P7D",
+        "default": "P1M",
+        "nullable": true
+      }
+    ],
+    "retention_yearly": [
+      {
+        "type": "string",
+        "description": "The yearly retention policy for an LTR backup in an ISO 8601 format. Valid value is between 1 to 520 weeks. e.g. P1Y, P1M, P1W or P7D",
+        "default": "P1Y",
+        "nullable": true
+      }
+    ],
+    "retention_week_of_year": [
+      {
+        "type": "number",
+        "description": "The week of the year to take the yearly backup",
+        "default": 1,
+        "nullable": true
+      }
+    ],
+    "immutable_backups_enabled": [
+      {
+        "type": "bool",
+        "description": "Whether or not immutable backups are enabled",
+        "default": false,
+        "nullable": true
+      }
+    ],
+    "short_term_retention_policy_retention_days": [
+      {
+        "type": "number",
+        "description": "The number of days to retain the short term backups. Point In Time Restore configuration. Value has to be between 1 and 35.",
+        "default": 7,
+        "nullable": true
+      }
+    ],
+    "short_term_retention_policy_backup_interval_in_hours": [
+      {
+        "type": "number",
+        "description": "The hours between each differential backup. This is only applicable to live databases but not dropped databases. Value has to be 12 or 24. Defaults to 12 hours.",
+        "default": 12,
+        "nullable": true
+      }
+    ],
+    "tags": [
+      {
+        "type": "map(string)",
+        "description": "A mapping of tags to assign to the resource",
+        "nullable": true,
+        "default": {}
+      }
+    ],
+    "user_identity_for_encryption": [
+      {
+        "type": "string",
+        "description": "This identity should have permissions to access the key vault key for transparent data encryption",
+        "nullable": true,
+        "default": ""
+      }
+    ],
+    "resource_group_name": [
+      {
+        "type": "string",
+        "description": "Name of the resource group that this resource will be created in."
+      }
+    ],
+    "location": [
+      {
+        "type": "string",
+        "description": "Location that this resource will be created in. (e.g. eastus2, southeastasia)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "variable": {
+    "mysql_server_name": [
+      {
+        "type": "string",
+        "description": "The name of the MySQL server.",
+        "nullable": false
+      }
+    ],
+    "administrator_username": [
+      {
+        "type": "string",
+        "description": "The username for the MySQL server.",
+        "nullable": false
+      }
+    ],
+    "administrator_password": [
+      {
+        "type": "string",
+        "description": "The password for the MySQL server.",
+        "nullable": false,
+        "sensitive": true
+      }
+    ],
+    "backup_retention_days": [
+      {
+        "type": "number",
+        "description": "The number of days backups are retained.",
+        "nullable": false,
+        "default": 7
+      }
+    ],
+    "sku_name": [
+      {
+        "type": "string",
+        "description": "The name of the SKU.",
+        "nullable": false,
+        "default": "GP_Standard_D2ds_v4"
+      }
+    ],
+    "create_mode": [
+      {
+        "type": "string",
+        "description": "The creation mode.",
+        "nullable": false,
+        "default": "Default"
+      }
+    ],
+    "geo_redundant_backup_enabled": [
+      {
+        "type": "bool",
+        "description": "Enable Geo-redundant or not.",
+        "nullable": true,
+        "default": true
+      }
+    ],
+    "point_in_time_restore_time_in_utc": [
+      {
+        "type": "string",
+        "description": "The point in time to restore from creation_source_server_id when create_mode is PointInTimeRestore.",
+        "nullable": true,
+        "default": ""
+      }
+    ],
+    "source_server_id": [
+      {
+        "type": "string",
+        "description": "The resource ID of the source MySQL Flexible Server to be restored. Required when create_mode is PointInTimeRestore, GeoRestore, and Replica",
+        "nullable": true,
+        "default": ""
+      }
+    ],
+    "delegated_subnet_id": [
+      {
+        "type": "string",
+        "description": "The ID of the subnet to create the MySQL Flexible Server. The delegated_subnet_id is required when setting a private_dns_zone_id.",
+        "nullable": true,
+        "default": ""
+      }
+    ],
+    "private_dns_zone_id": [
+      {
+        "type": "string",
+        "description": "The ID of the private DNS zone to create the MySQL Flexible Server. The private_dns_zone_id is required when setting a delegated_subnet_id. The azurerm_private_dns_zone should end with suffix .mysql.database.azure.com.",
+        "nullable": true,
+        "default": ""
+      }
+    ],
+    "mysql_version": [
+      {
+        "type": "string",
+        "description": "The version of MySQL to use.",
+        "nullable": false,
+        "default": "5.7"
+      }
+    ],
+    "auto_grow_enabled": [
+      {
+        "type": "bool",
+        "description": "Enable auto grow or not.",
+        "nullable": true,
+        "default": true
+      }
+    ],
+    "size_gb": [
+      {
+        "type": "number",
+        "description": "The storage size of the MySQL server.",
+        "nullable": false,
+        "default": 20
+      }
+    ],
+    "mysql_database_name": [
+      {
+        "type": "string",
+        "description": "The name of the MySQL database.",
+        "nullable": false
+      }
+    ],
+    "charset": [
+      {
+        "type": "string",
+        "description": "The charset for the MySQL database.",
+        "nullable": false,
+        "default": "utf8"
+      }
+    ],
+    "collation": [
+      {
+        "type": "string",
+        "description": "The collation for the MySQL database.",
+        "nullable": false,
+        "default": "utf8_unicode_ci"
+      }
+    ],
+    "tags": [
+      {
+        "type": "map(string)",
+        "description": "A mapping of tags to assign to the resource.",
+        "nullable": true,
+        "default": {}
+      }
+    ],
+    "zone": [
+      {
+        "type": "number",
+        "description": "The zone for the MySQL server.",
+        "nullable": true,
+        "default": 1
+      }
+    ],
+    "mysql_configuration": [
+      {
+        "type": "map(string)",
+        "description": "A mapping of mysql configuration options.",
+        "nullable": true
+      }
+    ],
+    "allow_ips": [
+      {
+        "type": "list(object({start_ip_address: string, end_ip_address: string}))",
+        "description": "A list of start and end IP addresses to allow through the firewall.",
+        "nullable": true
+      }
+    ],
+    "resource_group_name": [
+      {
+        "type": "string",
+        "description": "Name of the resource group that this resource will be created in."
+      }
+    ],
+    "location": [
+      {
+        "type": "string",
+        "description": "Location that this resource will be created in. (e.g. eastus2, southeastasia)"
+      }
+    ]
+  }
+}

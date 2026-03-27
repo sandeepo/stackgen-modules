@@ -1,0 +1,63 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: ECS Service (EC2 Workload)
+    node:
+        label:
+            static: ECS Service (EC2 Workload)
+            template: ${service_name}
+        display_type: default
+variables:
+    container_definitions:
+        description: List of container definitions for multiple tasks
+        type: string
+        ui_control: json
+    enable_service_discovery:
+        description: Flag to enable or disable service discovery for ECS service
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+variable_groups:
+    - label: Cluster configuration
+      variables:
+        - ecs_cluster_name
+        - cloud_map_service_id
+    - label: Service configuration
+      variables:
+        - ecs_task_role_arn
+        - desired_count
+        - service_name
+        - deployment_minimum_healthy_percent
+        - deployment_maximum_percent
+    - label: Task definition
+      variables:
+        - container_definitions
+        - cpu
+        - memory
+        - volume_name
+        - host_path
+    - label: Networking
+      variables:
+        - vpc_id
+        - subnet_ids
+        - enable_service_discovery
+        - enable_public_ip
+        - security_groups
+    - label: Security
+      variables:
+        - ingress_rules
+        - egress_rules
+    - label: Launch Configuration
+      variables:
+        - image_id
+        - instance_type
+        - ecs_launch_template_name
+        - launch_template_version
+        - aws_security_group_name
+    - label: Auto Scaling
+      variables:
+        - min_size
+        - max_size
+        - desired_capacity

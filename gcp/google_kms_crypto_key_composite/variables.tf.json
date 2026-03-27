@@ -1,0 +1,30 @@
+{
+    "variable": {
+        "key_ring": [
+            {
+                "type": "string",
+                "description": "The KeyRing that this key belongs to."
+            }
+        ],
+        "name": [
+            {
+                "type": "string",
+                "description": "The resource name for the CryptoKey."
+            }
+        ],
+        "rotation_period": [
+            {
+                "type": "number",
+                "description": "Every time this period passes, generate a new CryptoKeyVersion and set it as the primary. The first rotation will take place after the specified period. It must be greater than a day (ie, 86400).",
+                "nullable": true
+            }
+        ],
+        "iam_roles": [
+            {
+                "type": "list(object({role: string, member: string}))",
+                "description": "Defines a binding to be included for this resource.",
+                "nullable": true
+            }
+        ]
+    }
+}

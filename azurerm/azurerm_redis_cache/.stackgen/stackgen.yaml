@@ -1,0 +1,47 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Redis Cache
+    node:
+        label:
+            static: Redis Cache
+            template: ${cache_name}
+        display_type: default
+variables:
+    family:
+        description: The pricing group for redis cache.
+        options:
+            - C
+            - P
+        type: string
+        ui_control: select
+    minimum_tls_version:
+        description: The minimum tls version
+        options:
+            - "1.0"
+            - "1.1"
+            - "1.2"
+        type: string
+        ui_control: select
+    non_ssl_port_enabled:
+        description: Enable non ssl port
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    public_network_access_enabled:
+        description: Enable public network access
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    sku_name:
+        description: The sku name of the redis cache
+        options:
+            - Basic
+            - Standard
+            - Premium
+        type: string
+        ui_control: select

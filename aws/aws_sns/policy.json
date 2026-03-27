@@ -1,0 +1,36 @@
+{
+    "Name": "aws_sns",
+    "Policy": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "Default",
+          "Effect": "Allow",
+          "Action": [
+            "sns:GetTopicAttributes",
+            "sns:ListTopics",
+            "sns:ListSubscriptionsByTopic",
+            "SNS:Publish",
+            "SNS:Subscribe",
+            "SNS:Receive"
+          ],
+          "Resource": [
+            "${module.module_name.arn}"
+          ]
+        },
+        {
+          "Sid": "AllowKmsAccess",
+          "Effect": "Allow",
+          "Action": [
+              "kms:Decrypt",
+              "kms:Encrypt",
+              "kms:GenerateDataKey"
+          ],
+          "Resource": [
+              "*"
+          ]
+      }
+      ]
+    }
+  }
+  

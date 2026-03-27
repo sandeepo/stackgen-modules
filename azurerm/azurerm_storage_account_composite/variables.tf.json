@@ -1,0 +1,195 @@
+{
+  "variable": {
+    "container_delete_retention_days": [
+      {
+        "default": 90,
+        "description": "The number of days that the container should be retained for",
+        "nullable": true,
+        "type": "number"
+      }
+    ],
+    "infrastructure_encryption_enabled": [
+      {
+        "default": false,
+        "description": "Enable encryption for the storage account",
+        "nullable": true,
+        "type": "bool"
+      }
+    ],
+    "storage_account_access_tier": [
+      {
+        "default": "Hot",
+        "description": "The access tier for the storage account",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "storage_account_enable_https_traffic_only": [
+      {
+        "default": true,
+        "description": "Allows only HTTPS traffic to the storage account",
+        "nullable": true,
+        "type": "bool"
+      }
+    ],
+    "storage_account_kind": [
+      {
+        "default": "StorageV2",
+        "description": "Indicates the type of storage account. Leaving empty will create StorageV2 kind.",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "storage_account_min_tls_version": [
+      {
+        "default": "TLS1_2",
+        "description": "The minimum TLS version to use for the storage account (TLS1_0, TLS1_1, TLS1_2)",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "storage_account_name": [
+      {
+        "description": "The name of the storage account. Must be unique.",
+        "type": "string"
+      }
+    ],
+    "storage_account_replication_type": [
+      {
+        "default": "LRS",
+        "description": "The type of replication to use for this storage account (LRS, GRS, RAGRS, ZRS, GZRS, and RAGZRS)",
+        "type": "string"
+      }
+    ],
+    "storage_account_tier": [
+      {
+        "default": "Standard",
+        "description": "The storage tier for this storage account",
+        "type": "string"
+      }
+    ],
+    "static_website_enabled": [
+      {
+        "default": false,
+        "description": "Enable static website hosting for the storage account",
+        "nullable": true,
+        "type": "bool"
+      }
+    ],
+    "static_website_index_document": [
+      {
+        "default": "index.html",
+        "description": "The index document for the static website",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "static_website_error_404_document": [
+      {
+        "default": "404.html",
+        "description": "The 404 document for the static website",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "tags": [
+      {
+        "default": {},
+        "description": "A mapping of tags to assign to resources",
+        "type": "map(string)",
+        "nullable": true
+      }
+    ],
+    "blob_versioning_enabled": [
+      {
+        "default": true,
+        "description": "Enable blob versioning for the storage account blobs",
+        "type": "bool",
+        "nullable": true
+      }
+    ],
+    "blob_delete_retention_days": [
+      {
+        "default": 7,
+        "description": "The number of days that the blob should be retained for",
+        "nullable": true,
+        "type": "number"
+      }
+    ],
+    "log_analytics_workspace_id": [
+      {
+        "description": "The ID of the Log Analytics Workspace to send diagnostic logs to. You may Drag, drop and connect a log analytics workspace to this storage account.",
+        "type": "string",
+        "nullable": true
+      }
+    ],
+    "enable_logs_for_blob": [
+      {
+        "description": "Enable audit logs for blobs. Requires log_analytics_workspace_id to be set.",
+        "type": "bool",
+        "default": true,
+        "nullable": true
+      }
+    ],
+    "enable_logs_for_table": [
+      {
+        "description": "Enable audit logs for tables. Requires log_analytics_workspace_id to be set.",
+        "type": "bool",
+        "default": true,
+        "nullable": true
+      }
+    ],
+    "enable_logs_for_queue": [
+      {
+        "description": "Enable audit logs for queues. Requires log_analytics_workspace_id to be set.",
+        "type": "bool",
+        "default": true,
+        "nullable": true
+      }
+    ],
+    "enable_logs_for_file": [
+      {
+        "description": "Enable audit logs for files. Requires log_analytics_workspace_id to be set.",
+        "type": "bool",
+        "default": true,
+        "nullable": true
+      }
+    ],
+    "default_action": [
+      {
+        "description": "The default network action for the storage account",
+        "type": "string",
+        "default": "Deny",
+        "nullable": true
+      }
+    ],
+    "allowed_ip_list": [
+      {
+        "description": "List of IP addresses that are allowed to access the storage account. eg: 198.51.100.60 (CIDR ranges are not allowed.). Allow your IP address if you wish to create resources within the storage account.",
+        "type": "list(string)",
+        "default": [],
+        "nullable": true
+      }
+    ],
+    "allowed_subnet_ids": [
+      {
+        "description": "List of subnet resource IDs that are allowed to access the storage account. Ensure service endpoints are enabled on the subnets.",
+        "type": "list(string)",
+        "default": [],
+        "nullable": true
+      }
+    ],
+    "resource_group_name": [
+      {
+        "type": "string",
+        "description": "Name of the resource group that this resource will be created in."
+      }
+    ],
+    "location": [
+      {
+        "type": "string",
+        "description": "Location that this resource will be created in. (e.g. eastus2, southeastasia)"
+      }
+    ]
+  }
+}

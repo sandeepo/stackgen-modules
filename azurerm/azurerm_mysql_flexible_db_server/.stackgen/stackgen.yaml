@@ -1,0 +1,48 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: MYSQL Flexible DB Server
+    node:
+        label:
+            static: MYSQL Flexible DB Server
+            template: ${mysql_server_name}
+        display_type: default
+variables:
+    auto_grow_enabled:
+        description: Enable auto grow or not.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    create_mode:
+        description: The creation mode.
+        options:
+            - Default
+            - PointInTimeRestore
+            - GeoRestore
+            - Replica
+        type: string
+        ui_control: select
+    geo_redundant_backup_enabled:
+        description: Enable Geo-redundant or not.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    mysql_version:
+        description: The version of MySQL to use.
+        options:
+            - "5.7"
+            - 8.0.21
+        type: string
+        ui_control: select
+    zone:
+        description: The zone for the MySQL server.
+        options:
+            - "1"
+            - "2"
+            - "3"
+        type: number
+        ui_control: select

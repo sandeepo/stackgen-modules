@@ -1,0 +1,20 @@
+[
+  {
+    "key": "source-type-repo",
+    "description": "Repo Name is required when Source Type is for repos",
+    "attributes": ["repo_name", "source_type"],
+    "type": "conditional",
+    "validation": "(source_type == \"Google Source Repository\" && repo_name)",
+    "assert": "true",
+    "errorMessage": "Source Type of Google Source Repository requires Repo Name"
+  },
+  {
+    "key": "source-type-bucket",
+    "description": "Bucket or Object is required when Source Type is for buckets",
+    "attributes": ["bucket", "object", "source_type"],
+    "type": "conditional",
+    "validation": "(source_type == \"Storage Bucket\" && (bucket || object))",
+    "assert": "true",
+    "errorMessage": "Source Type of Storage Bucket requires Bucket or Object"
+  }
+]

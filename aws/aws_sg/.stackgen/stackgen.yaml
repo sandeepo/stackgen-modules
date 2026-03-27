@@ -1,0 +1,9 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Security Group
+    node:
+        label:
+            static: Security Group
+            template: ${name}
+        display_type: default

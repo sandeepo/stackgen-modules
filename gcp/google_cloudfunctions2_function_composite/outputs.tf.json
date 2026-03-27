@@ -1,0 +1,12 @@
+{
+    "output": {
+        "id": {
+            "description": "ID of the Cloud Functions function",
+            "value": "${google_cloudfunctions2_function.this.id}"
+        },
+        "name": {
+            "description": "Name of the Cloud Functions function",
+            "value": "${google_cloudfunctions2_function.this.name}"
+        }
+    }
+}

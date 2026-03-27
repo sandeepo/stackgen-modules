@@ -1,0 +1,139 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: MQ
+    node:
+        label:
+            static: MQ
+            template: ${aws_mq_broker_name}
+        display_type: default
+variables:
+    aws_mq_broker_apply_immediately:
+        description: Specifies whether any broker modifications are applied immediately, or during the next maintenance window.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    aws_mq_broker_authentication_strategy:
+        description: Authentication strategy used to secure the broker. Valid values are simple and ldap. ldap is not supported for engine_type RabbitMQ.
+        options:
+            - simple
+            - ldap
+        type: string
+        ui_control: select
+    aws_mq_broker_auto_minor_version_upgrade:
+        description: Whether to automatically upgrade to new minor versions of brokers as Amazon MQ makes releases available.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    aws_mq_broker_deployment_mode:
+        description: Deployment mode of the broker.
+        options:
+            - SINGLE_INSTANCE
+            - ACTIVE_STANDBY_MULTI_AZ
+            - CLUSTER_MULTI_AZ
+        type: string
+        ui_control: select
+    aws_mq_broker_engine_type:
+        description: Type of broker engine.
+        options:
+            - ActiveMQ
+            - RabbitMQ
+        type: string
+        ui_control: select
+    aws_mq_broker_host_instance_type:
+        description: Broker's instance type.
+        options:
+            - mq.t2.micro
+            - mq.t3.micro
+            - mq.m4.large
+            - mq.m5.large
+            - mq.m5.xlarge
+            - mq.m5.2xlarge
+            - mq.m5.4xlarge
+        type: string
+        ui_control: select
+    aws_mq_broker_publicly_accessible:
+        description: Whether to enable connections from applications outside of the VPC that hosts the broker's subnets.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    day_of_week_for_maintenance_window:
+        description: Day of the week
+        options:
+            - MONDAY
+            - TUESDAY
+            - WEDNESDAY
+            - THURSDAY
+            - FRIDAY
+            - SATURDAY
+            - SUNDAY
+        type: string
+        ui_control: select
+    enable_audit_log:
+        description: Enables audit logging. Auditing is only possible for engine_type of ActiveMQ.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enable_console_access_to_user:
+        description: Whether to enable access to the ActiveMQ Web Console for the user. Applies to engine_type of ActiveMQ only.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enable_general_log:
+        description: Enables general logging via CloudWatch
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+variable_groups:
+    - label: Required
+      variables:
+        - aws_mq_broker_name
+        - aws_mq_broker_engine_type
+        - aws_mq_broker_engine_version
+        - aws_mq_broker_host_instance_type
+        - aws_mq_broker_username
+        - aws_mq_broker_password
+        - aws_mq_broker_apply_immediately
+        - aws_mq_broker_authentication_strategy
+        - aws_mq_broker_deployment_mode
+        - encryption_at_rest_use_custom_kms_key
+        - day_of_week_for_maintenance_window
+        - time_of_day_for_maintenance_window
+        - time_zone_for_maintenance_window
+        - aws_mq_broker_publicly_accessible
+        - enable_general_log
+        - enable_audit_log
+        - enable_console_access_to_user
+        - aws_mq_configuration_data
+    - label: Optional
+      variables:
+        - aws_mq_broker_auto_minor_version_upgrade
+        - security_groups
+        - subnet_ids
+        - aws_mq_broker_storage_type
+        - user_groups
+        - ldap_hosts
+        - ldap_role_base
+        - ldap_role_name
+        - ldap_role_search_matching
+        - ldap_role_search_subtree
+        - ldap_service_account_password
+        - ldap_service_account_username
+        - ldap_user_base
+        - ldap_user_role_name
+        - ldap_user_search_matching
+        - ldap_user_search_subtree
+        - region
+        - tags

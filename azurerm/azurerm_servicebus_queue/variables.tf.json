@@ -1,0 +1,36 @@
+{
+  "variable": {
+    "servicebus_namespace_id": [
+      {
+        "description": "The id of the service bus namespace. If not provided one will be created. Queues must be in the same service bus namespace as any subscription sending data to them.",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "servicebus_queue_name": [
+      {
+        "description": "The name of the service bus queue.",
+        "type": "string"
+      }
+    ],
+    "servicebus_sku": [
+      {
+        "default": "Standard",
+        "description": "The sku of the service bus.",
+        "type": "string"
+      }
+    ],
+    "resource_group_name": [
+      {
+        "type": "string",
+        "description": "Name of the resource group that this resource will be created in."
+      }
+    ],
+    "location": [
+      {
+        "type": "string",
+        "description": "Location that this resource will be created in. (e.g. eastus2, southeastasia)"
+      }
+    ]
+  }
+}

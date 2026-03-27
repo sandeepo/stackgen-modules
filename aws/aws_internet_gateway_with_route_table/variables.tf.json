@@ -1,0 +1,30 @@
+{
+    "variable": {
+        "name": [
+            {
+                "description": "Name to be used for the IGW and route table",
+                "type": "string"
+            }
+        ],
+        "public_subnet_ids": [
+            {
+                "description": "List of public subnet IDs",
+                "type": "list(string)"
+            }
+        ],
+        "tags": [
+            {
+                "default": {},
+                "description": "Tags to apply to all resources",
+                "type": "map(string)",
+                "nullable": true
+            }
+        ],
+        "vpc_id": [
+            {
+                "description": "ID of the VPC",
+                "type": "string"
+            }
+        ]
+    }
+}

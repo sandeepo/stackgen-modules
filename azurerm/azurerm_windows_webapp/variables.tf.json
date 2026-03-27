@@ -1,0 +1,147 @@
+{
+  "variable": {
+    "name": [
+      {
+        "description": "The name of the webapp.",
+        "nullable": false,
+        "type": "string"
+      }
+    ],
+    "sku_name": [
+      {
+        "description": "The name of the SKU used for this webapp service plan",
+        "nullable": false,
+        "type": "string",
+        "default": "P1v2"
+      }
+    ],
+    "always_on": [
+      {
+        "description": "Should the webapp always be on? Must be explicitly set to false when using SKU is Free, F1, D1, or Shared Service Plans.",
+        "nullable": true,
+        "type": "bool",
+        "default": false
+      }
+    ],
+    "zip_deploy_file": [
+      {
+        "description": "The local path and filename of the Zip packaged application to deploy to this Windows Web App.",
+        "nullable": true,
+        "type": "string",
+        "default": ""
+      }
+    ],
+    "virtual_network_subnet_id": [
+      {
+        "description": "The ID of the subnet to which the webapp should be deployed.",
+        "nullable": true,
+        "type": "string",
+        "default": ""
+      }
+    ],
+    "public_network_access_enabled": [
+      {
+        "description": "Should the webapp be accessible from the public internet?",
+        "nullable": true,
+        "type": "bool",
+        "default": false
+      }
+    ],
+    "app_settings": [
+      {
+        "description": "A map of app settings to assign to the webapp.",
+        "nullable": true,
+        "type": "map(string)"
+      }
+    ],
+    "identity_ids": [
+      {
+        "description": "A list of User Assigned Managed Identity IDs to be assigned to the webapp.",
+        "nullable": true,
+        "type": "list(string)"
+      }
+    ],
+    "https_only": [
+      {
+        "description": "Should the webapp only be accessible over HTTPS?",
+        "nullable": true,
+        "type": "bool",
+        "default": false
+      }
+    ],
+    "tags": [
+      {
+        "description": "A mapping of tags to assign to the resource.",
+        "nullable": true,
+        "type": "map(string)"
+      }
+    ],
+    "current_stack": [
+      {
+        "description": "The current stack of the webapp.",
+        "nullable": false,
+        "type": "string",
+        "default": "dotnetcore"
+      }
+    ],
+    "current_stack_version": [
+      {
+        "description": "The current stack version of the webapp.",
+        "nullable": false,
+        "type": "string",
+        "default": "v4.0"
+      }
+    ],
+    "connection_string": [
+      {
+        "description": "A connection string to use for the webapp.",
+        "nullable": true,
+        "type": "list(object({name: string,type: string,value: string}))"
+      }
+    ],
+    "worker_count": [
+      {
+        "description": "The number of workers to use for this webapp.",
+        "nullable": true,
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "client_affinity_enabled": [
+      {
+        "description": "Should client affinity be enabled for this webapp?",
+        "nullable": true,
+        "type": "bool",
+        "default": true
+      }
+    ],
+    "client_certificate_enabled": [
+      {
+        "description": "Should client certificates be enabled for this webapp?",
+        "nullable": true,
+        "type": "bool",
+        "default": false
+      }
+    ],
+    "client_certificate_mode": [
+      {
+        "description": "The client certificate mode for this webapp.",
+        "nullable": true,
+        "type": "string",
+        "default": "Optional"
+      }
+    ],
+    "resource_group_name": [
+      {
+        "type": "string",
+        "description": "Name of the resource group that this resource will be created in."
+      }
+    ],
+    "location": [
+      {
+        "type": "string",
+        "description": "Location that this resource will be created in. (e.g. eastus2, southeastasia)"
+      }
+    ]
+  }
+}

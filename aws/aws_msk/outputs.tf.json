@@ -1,0 +1,12 @@
+{
+    "output": {
+        "arn": {
+            "description": "The value of the arn output",
+            "value": "${aws_msk_cluster.this.arn}"
+        },
+        "zookeeper_connect_string": {
+            "description": "The value of the zookeeper_connect_string output",
+            "value": "${aws_msk_cluster.this.zookeeper_connect_string}"
+        }
+    }
+}

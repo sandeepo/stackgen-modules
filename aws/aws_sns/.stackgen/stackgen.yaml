@@ -1,0 +1,42 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: SNS
+    node:
+        label:
+            static: SNS
+            template: ${topic_name}
+        display_type: default
+variables:
+    content_based_deduplication:
+        description: Enables content-based deduplication for FIFO topics.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    fifo_topic:
+        description: Boolean indicating whether or not to create a FIFO (first-in-first-out) topic (default is false).
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    topic_policy:
+        description: The IAM policy document of the SNS topic (can be used to allow access to other roles or accounts)
+        type: string
+        ui_control: json
+    tracing_config:
+        description: Tracing mode of an Amazon SNS topic.
+        options:
+            - Active
+            - PassThrough
+        type: string
+        ui_control: select
+    use_custom_kms_key_for_encryption:
+        description: Whether to use a custom KMS key for encryption
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select

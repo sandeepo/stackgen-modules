@@ -1,0 +1,52 @@
+{
+    "variable": {
+      "cloud_map_namespace_name": [
+        {
+          "default": "",
+          "description": "The name of the Cloud Map private DNS namespace",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "vpc_id": [
+        {
+          "default": "",
+          "description": "The ID of the VPC where the namespace will be created",
+          "nullable": true,
+          "type": "string"
+        }
+      ],
+      "service_name": [
+        {
+          "default": "",
+          "description": "The name of the ECS service",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "dns_record_type": [
+        {
+          "default": "A",
+          "description": "The type of DNS record to create",
+          "nullable": true,
+          "type": "string"
+        }
+      ],
+      "dns_record_ttl": [
+        {
+          "default": "60",
+          "description": "TTL for the DNS records",
+          "nullable": true,
+          "type": "number"
+        }
+      ],
+      "tags": [
+        {
+            "description": "A map of tags to add to all resources",
+            "type": "map(string)",
+            "nullable": true
+        }
+      ]
+    }
+  }
+  

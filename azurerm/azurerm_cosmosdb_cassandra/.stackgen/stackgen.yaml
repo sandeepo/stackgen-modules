@@ -1,0 +1,107 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: CosmosDB for Cassandra
+    node:
+        label:
+            static: CosmosDB for Cassandra
+            template: ${cassandra_table_name}
+        display_type: default
+variables:
+    cluster_key:
+        attributes:
+            name:
+                label: Name
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+            order_by:
+                label: Order By
+                options:
+                    - Asc
+                    - Desc
+                type: string
+                ui_control: select
+                validation:
+                    dataType: string
+                    required: true
+        description: Cluster key to use within the partition
+    columns:
+        attributes:
+            name:
+                label: Name
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+            type:
+                label: Type
+                options:
+                    - ASCII
+                    - BIGINT
+                    - BLOB
+                    - BOOLEAN
+                    - COUNTER
+                    - DATE
+                    - DECIMAL
+                    - DOUBLE
+                    - DURATION
+                    - FLOAT
+                    - INET
+                    - INT
+                    - SMALLINT
+                    - TEXT
+                    - TIME
+                    - TIMESTAMP
+                    - TIMEUUID
+                    - TINYINT
+                    - UUID
+                    - VARCHAR
+                    - VARINT
+                type: string
+                ui_control: select
+                validation:
+                    dataType: string
+                    required: true
+        description: List of columns for the container. Each column will have a name and a type.
+    consistency_level:
+        description: Consistency level to use for the database. Select from the dropdown, decreasing from strongest to weakest
+        options:
+            - Strong
+            - BoundedStaleness
+            - Session
+            - ConsistentPrefix
+            - Eventual
+        type: string
+        ui_control: select
+    enable_automatic_failover:
+        description: Enable automatic failover
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+variable_groups:
+    - label: Cassandra DB account details
+      variables:
+        - consistency_level
+        - capabilities
+        - enable_automatic_failover
+        - failover_region
+        - max_throughput
+        - user_managed_identities
+        - backup
+    - label: Network details
+      variables:
+        - public_network_access_enabled
+        - allowed_subnet_ids
+        - allowed_ip_ranges
+    - label: Database schema details
+      variables:
+        - columns
+        - partition_key
+        - cluster_key
+    - label: Logging and Monitoring
+      variables:
+        - log_analytics_workspace_id

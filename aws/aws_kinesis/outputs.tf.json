@@ -1,0 +1,12 @@
+{
+    "output": {
+        "arn": {
+            "description": "The value of the arn output",
+            "value": "${aws_kinesis_stream.this.arn}"
+        },
+        "consumer_arn": {
+            "description": "The value of the consumer_arn output",
+            "value": "${aws_kinesis_stream_consumer.this.arn}"
+        }
+    }
+}

@@ -1,0 +1,108 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: MSK
+    node:
+        label:
+            static: MSK
+            template: ${msk_cluster_name}
+        display_type: default
+variables:
+    enable_encryption_in_transit:
+        description: To specify encryption in transit
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enable_jmx_exporter_in_broker:
+        description: Indicates whether you want to enable or disable the JMX Exporter.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enable_node_exporter_in_broker:
+        description: Indicates whether you want to enable or disable the Node Exporter.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    encryption_at_rest_use_custom_kms_key:
+        description: Whether to use a custom KMS key for encryption at rest
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    encryption_client_broker:
+        description: Encryption setting for data in transit between clients and brokers.
+        options:
+            - TLS
+            - TLS_PLAINTEXT
+            - PLAINTEXT
+        type: string
+        ui_control: select
+    encryption_in_cluster:
+        description: Whether data communication among broker nodes is encrypted.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    manage_msk_serverless_cluster:
+        description: Whether wants to manage msk serverless cluster.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    msk_broker_node_instance_type:
+        description: Specify the instance type to use for the kafka brokers.
+        options:
+            - kafka.m5.large
+            - kafka.m5.xlarge
+            - kafka.m5.2xlarge
+            - kafka.m5.4xlarge
+            - kafka.m5.8xlarge
+            - kafka.m5.12xlarge
+            - kafka.m5.16xlarge
+            - kafka.m5.24xlarge
+        type: string
+        ui_control: select
+    msk_enable_provisioned_throughput:
+        description: Controls whether provisioned throughput is enabled or not.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+variable_groups:
+    - label: Networking
+      variables:
+        - vpc_id
+        - aws_msk_vpc_connection_client_subnets
+        - aws_msk_vpc_connection_security_group
+        - msk_broker_node_client_subnets
+        - msk_broker_node_security_group
+    - label: Provisioned Throughput
+      variables:
+        - msk_enable_provisioned_throughput
+        - msk_volume_throughput
+    - label: Broker
+      variables:
+        - msk_broker_node_instance_type
+        - msk_number_of_broker_nodes
+        - msk_broker_node_volume_size
+        - enable_jmx_exporter_in_broker
+        - enable_node_exporter_in_broker
+    - label: Encryption
+      variables:
+        - enable_encryption_in_transit
+        - encryption_at_rest_use_custom_kms_key
+        - encryption_client_broker
+        - encryption_in_cluster
+    - label: Logging
+      variables:
+        - cloudwatch_retention_in_days

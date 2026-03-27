@@ -1,0 +1,9 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: DNS - NS Record
+    node:
+        label:
+            static: DNS - NS Record
+            template: ${name}
+        display_type: default

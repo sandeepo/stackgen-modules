@@ -1,0 +1,48 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: CosmosDB for NoSQL
+    node:
+        label:
+            static: CosmosDB for NoSQL
+            template: ${nosql_db_name}
+        display_type: default
+variables:
+    consistency_level:
+        description: Consistency level to use for the database.
+        options:
+            - Strong
+            - BoundedStaleness
+            - Session
+            - ConsistentPrefix
+            - Eventual
+        type: string
+        ui_control: select
+    enable_automatic_failover:
+        description: Enable automatic failover
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+variable_groups:
+    - label: NOSQL DB details
+      variables:
+        - consistency_level
+        - enable_automatic_failover
+        - capabilities
+        - failover_region
+        - max_throughput
+        - container_name
+        - partition_key_path
+        - unique_keys_list
+        - backup
+    - label: Network and Access Control
+      variables:
+        - public_network_access_enabled
+        - allowed_subnet_ids
+        - allowed_ip_ranges
+        - user_managed_identities
+    - label: Logging and Monitoring
+      variables:
+        - log_analytics_workspace_id

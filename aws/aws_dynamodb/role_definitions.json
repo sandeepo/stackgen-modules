@@ -1,0 +1,79 @@
+[
+    {
+        "name": "Reader",
+        "resource_type": "aws_dynamodb",
+        "description": "Allows queries and listing tables and items",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "dynamodb:DescribeTable",
+                        "dynamodb:ListTables",
+                        "dynamodb:GetItem",
+                        "dynamodb:BatchGetItem",
+                        "dynamodb:Query",
+                        "dynamodb:Scan"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}",
+                        "${module.module_name.arn}/*"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Writer",
+        "resource_type": "aws_dynamodb",
+        "description": "List/Create/Delete/Update tables and it's items",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "dynamodb:DescribeTable",
+                        "dynamodb:ListTables",
+                        "dynamodb:GetItem",
+                        "dynamodb:BatchGetItem",
+                        "dynamodb:Query",
+                        "dynamodb:Scan",
+                        "dynamodb:CreateTable",
+                        "dynamodb:DeleteTable",
+                        "dynamodb:UpdateTable",
+                        "dynamodb:PutItem",
+                        "dynamodb:UpdateItem",
+                        "dynamodb:DeleteItem",
+                        "dynamodb:BatchWriteItem"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}",
+                        "${module.module_name.arn}/*"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Admin",
+        "resource_type": "aws_dynamodb",
+        "description": "All actions allowed",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "dynamodb:*"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}",
+                        "${module.module_name.arn}/*"
+                    ]
+                }
+            ]
+        }
+    }
+]

@@ -1,0 +1,47 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: BigTable
+    node:
+        label:
+            static: BigTable
+            template: ${name}
+        display_type: default
+variables:
+    automated_backup_policy:
+        description: Automated backups configuration. If not provided, automated backups will be disabled.
+        options:
+            - ENABLE
+            - DISABLE
+        type: string
+        ui_control: select
+    column_family:
+        attributes:
+            family:
+                label: Family
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+        description: A group of columns within a table which share a common configuration. This can be specified multiple times.
+    deletion_protection:
+        description: A field to make the cluster protected against data loss i.e. when set to PROTECTED, deleting the cluster and the instance containing the cluster would be prohibited. If not provided, deletion protection will be set to UNPROTECTED. default value is PROTECTED.
+        options:
+            - PROTECTED
+            - UNPROTECTED
+        type: string
+        ui_control: select
+    instance_deletion_protection:
+        description: ' Whether Terraform will be prevented from destroying the instance. When the field is set to true or unset in Terraform state, a terraform apply or terraform destroy that would delete the instance will fail. When the field is set to false, deleting the instance is allowed. default value is TRUE.'
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    storage_type:
+        description: The type of storage. Can be either SSD or HDD. The default value is SSD.
+        options:
+            - SSD
+            - HDD
+        type: string
+        ui_control: select

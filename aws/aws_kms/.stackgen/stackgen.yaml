@@ -1,0 +1,17 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: KMS
+    node:
+        label:
+            static: KMS
+            template: ${alias}
+        display_type: default
+variables:
+    enable_key_rotation:
+        description: Specifies whether key rotation is enabled. Defaults to false.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select

@@ -1,0 +1,94 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Event Hub
+    node:
+        label:
+            static: Event Hub
+            template: ${name}
+        display_type: default
+variables:
+    auto_inflate_enabled:
+        description: Should auto inflate be enabled.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    eventhubs:
+        attributes:
+            encoding:
+                label: Encoding
+                options:
+                    - Avro
+                    - AvroDeflate
+                type: string
+                ui_control: select
+                validation:
+                    dataType: string
+                    required: true
+            skip_empty_archives:
+                label: Skip Empty Archives?
+                options:
+                    - true
+                    - false
+                type: string
+                ui_control: select
+                validation:
+                    dataType: string
+                    required: false
+        description: Create one or more eventhubs
+    namespace_authorization_rules:
+        attributes:
+            listen:
+                label: Listen
+                options:
+                    - true
+                    - false
+                type: string
+                ui_control: select
+                validation:
+                    dataType: string
+                    required: false
+            manage:
+                label: Manage
+                options:
+                    - true
+                    - false
+                type: string
+                ui_control: select
+                validation:
+                    dataType: string
+                    required: false
+            send:
+                label: Send
+                options:
+                    - true
+                    - false
+                type: string
+                ui_control: select
+                validation:
+                    dataType: string
+                    required: false
+        description: Defines Namespace Authorization Rules for this EventHub's Namespace
+    network_rulesets:
+        attributes:
+            default_action:
+                label: Default Action
+                options:
+                    - Allow
+                    - Deny
+                type: string
+                ui_control: select
+                validation:
+                    dataType: string
+                    required: true
+        description: Defines network rulesets for the Event Hub Namespace
+    sku:
+        description: Defines tier to use.
+        options:
+            - Standard
+            - Basic
+            - Premium
+        type: string
+        ui_control: select

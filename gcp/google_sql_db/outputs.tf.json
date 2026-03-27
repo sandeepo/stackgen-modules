@@ -1,0 +1,12 @@
+{
+    "output": {
+        "id": {
+            "description": "An identifier for the resource with format projects/{{project}}/instances/{{instance}}/databases/{{name}}",
+            "value": "${google_sql_database.this.id}"
+        },
+        "self_link": {
+            "description": "The URI of the created resource.",
+            "value": "${google_sql_database.this.self_link}"
+        }
+    }
+}

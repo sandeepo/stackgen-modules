@@ -1,0 +1,21 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: API Gateway Lambda Integration
+    node:
+        label:
+            static: API Gateway Lambda Integration
+        display_type: default
+connections:
+    - source: aws_api_gateway_http_api
+      target: aws_lambda
+      label: API Gateway -> Lambda Function
+      references:
+        - to: aws_apigateway_lambda_integration
+          from: aws_lambda
+          output: invoke_arn
+          input: lambda_invoke_arn
+        - to: aws_apigateway_lambda_integration
+          from: aws_api_gateway_http_api
+          output: apigateway_id
+          input: apigateway_id

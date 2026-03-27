@@ -1,0 +1,53 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: ElastiCache
+    node:
+        label:
+            static: ElastiCache
+            template: ${cluster_id}
+        display_type: default
+variables:
+    az_mode:
+        description: Specifies whether the nodes in this Memcached cluster are created in a single Availability Zone or created across multiple Availability Zones in the cluster's region.
+        options:
+            - single-az
+            - cross-az
+        type: string
+        ui_control: select
+    enable_redis_log_delivery:
+        description: Specifies whether to enable Redis log delivery to Amazon CloudWatch Logs.
+        options:
+            - "true"
+            - "false"
+        type: bool
+        ui_control: select
+    engine:
+        description: The name of the cache engine to be used for this cluster.
+        options:
+            - memcached
+            - redis
+            - valkey
+        type: string
+        ui_control: select
+    log_format:
+        description: Specifies the format of the logs.
+        options:
+            - json
+            - text
+        type: string
+        ui_control: select
+    log_type:
+        description: Specifies the log type.
+        options:
+            - engine-log
+            - slow-log
+        type: string
+        ui_control: select
+    use_vpc:
+        description: Enables provisioning the domain inside a VPC. Requires subnet_ids and security_group_ids to be set.
+        options:
+            - "true"
+            - "false"
+        type: bool
+        ui_control: select

@@ -1,0 +1,158 @@
+{
+    "variable": {
+        "region": [
+            {
+                "type": "string",
+                "description": "The AWS region to deploy the MSK cluster.",
+                "default": "${var.region}"
+            }
+        ],
+        "msk_cluster_name": [
+            {
+                "type": "string",
+                "nullable": false,
+                "description": "Name of the MSK cluster."
+            }
+        ],
+        "msk_kafka_version": [
+            {
+                "type": "string",
+                "nullable": false,
+                "description": "Specify the desired Kafka software version."
+            }
+        ],
+        "msk_number_of_broker_nodes": [
+            {
+                "type": "string",
+                "nullable": false,
+                "description": "The desired total number of broker nodes in the kafka cluster. It must be a multiple of the number of specified client subnets"
+            }
+        ],
+        "msk_broker_node_instance_type": [
+            {
+                "type": "string",
+                "nullable": false,
+                "description": "Specify the instance type to use for the kafka brokers."
+            }
+        ],
+        "msk_broker_node_client_subnets": [
+            {
+                "type": "list(string)",
+                "nullable": false,
+                "description": "A list of subnets to connect to in client VPC."
+            }
+        ],
+        "msk_broker_node_security_group": [
+            {
+                "type": "list(string)",
+                "nullable": false,
+                "description": "A list of the security groups to associate with the elastic network interfaces to control who can communicate with the cluster."
+            }
+        ],
+        "vpc_id": [
+            {
+                "type": "string",
+                "nullable": false,
+                "description": "The VPC ID of the remote client."
+            }
+        ],
+        "msk_broker_node_volume_size": [
+            {
+                "type": "number",
+                "nullable": false,
+                "description": "The size in GiB of the EBS volume for the data drive on each broker node. Minimum value of 1 and maximum value of 16384."
+            }
+        ],
+        "msk_enable_provisioned_throughput": [
+            {
+                "type": "bool",
+                "default": false,
+                "description": "Controls whether provisioned throughput is enabled or not."
+            }
+        ],
+        "msk_volume_throughput": [
+            {
+                "type": "number",
+                "nullable": true,
+                "description": "Throughput value of the EBS volumes for the data drive on each kafka broker node in MiB per second. The minimum value is 250. The maximum value varies between broker type."
+            }
+        ],
+        "enable_jmx_exporter_in_broker": [
+            {
+                "type": "bool",
+                "default": false,
+                "description": "Indicates whether you want to enable or disable the JMX Exporter."
+            }
+        ],
+        "enable_node_exporter_in_broker": [
+            {
+                "type": "bool",
+                "default": false,
+                "description": "Indicates whether you want to enable or disable the Node Exporter."
+            }
+        ],
+        "cloudwatch_retention_in_days": [
+            {
+                "description": "Number of days to retain CloudWatch logs",
+                "type": "number",
+                "default": 30
+            }
+        ],
+        "enable_encryption_in_transit": [
+            {
+                "type": "bool",
+                "default": false,
+                "description": "To specify encryption in transit"
+            }
+        ],
+        "encryption_client_broker": [
+            {
+                "type": "string",
+                "description": "Encryption setting for data in transit between clients and brokers.",
+                "default": "TLS"
+            }
+        ],
+        "encryption_in_cluster": [
+            {
+                "type": "bool",
+                "description": "Whether data communication among broker nodes is encrypted.",
+                "default": true
+            }
+        ],
+        "encryption_at_rest_use_custom_kms_key": [
+            {
+                "description": "Whether to use a custom KMS key for encryption at rest",
+                "type": "bool",
+                "default": true
+            }
+        ],
+        "manage_msk_serverless_cluster": [
+            {
+                "type": "bool",
+                "description": "Whether wants to manage msk serverless cluster.",
+                "default": false
+            }
+        ],
+        "aws_msk_vpc_connection_client_subnets": [
+            {
+                "type": "list(string)",
+                "nullable": false,
+                "description": "The list of subnets in the client VPC to connect to."
+            }
+        ],
+        "aws_msk_vpc_connection_security_group": [
+            {
+                "type": "list(string)",
+                "nullable": false,
+                "description": "The security groups to attach to the ENIs for the broker nodes."
+            }
+        ],
+        "tags": [
+            {
+                "type": "map(string)",
+                "description": "A map of tags to assign to the resource.",
+                "nullable": true
+            }
+        ]
+    }
+}

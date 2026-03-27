@@ -1,0 +1,231 @@
+{
+  "variable": {
+    "ecs_cluster_name": [
+      {
+        "description": "The name of the ECS cluster",
+        "type": "string",
+        "default": "my-ecs-cluster",
+        "nullable": false
+      }
+    ],
+    "cloud_map_service_id": [
+      {
+        "description": "The ID of the Cloud Map Service",
+        "type": "string",
+        "nullable": false
+      }
+    ],
+    "image_id": [
+      {
+        "description": "The AMI ID to use for the ECS instances. If empty, the latest recommended AMI ID will be used.",
+        "type": "string",
+        "default": "",
+        "nullable": true
+      }
+    ],
+    "ecs_task_role_arn": [
+      {
+        "description": "The ARN of the IAM role assigned to the ECS task, allowing it to access AWS resources securely",
+        "type": "string",
+        "nullable": false
+      }
+    ],
+    "min_size": [
+      {
+        "description": "The minimum size of the Auto Scaling group",
+        "type": "number",
+        "default": 1,
+        "nullable": false
+      }
+    ],
+    "max_size": [
+      {
+        "description": "The maximum size of the Auto Scaling group",
+        "type": "number",
+        "default": 5,
+        "nullable": false
+      }
+    ],
+    "desired_capacity": [
+      {
+        "description": "The desired capacity of the Auto Scaling group",
+        "type": "number",
+        "default": 1,
+        "nullable": false
+      }
+    ],
+    "instance_type": [
+      {
+        "description": "The instance type for the ECS instances",
+        "type": "string",
+        "default": "t2.micro",
+        "nullable": false
+      }
+    ],
+    "desired_count": [
+      {
+        "description": "The desired count of tasks to run in the ECS service",
+        "type": "number",
+        "default": 1,
+        "nullable": false
+      }
+    ],
+    "service_name": [
+      {
+        "description": "The name of the ECS service",
+        "type": "string",
+        "default": "my-ecs-service",
+        "nullable": false
+      }
+    ],
+    "deployment_minimum_healthy_percent": [
+      {
+        "description": "The minimum healthy percent for the deployment",
+        "type": "number",
+        "default": 50,
+        "nullable": false
+      }
+    ],
+    "deployment_maximum_percent": [
+      {
+        "description": "The maximum percent for the deployment",
+        "type": "number",
+        "default": 200,
+        "nullable": false
+      }
+    ],
+    "container_definitions": [
+      {
+        "description": "List of container definitions for multiple tasks",
+        "type": "string",
+        "default": "[\r\n          {\r\n            \"name\": \"first\",\r\n            \"image\": \"service-first\",\r\n            \"cpu\": 10,\r\n            \"memory\": 512\r\n          }\r\n        ]",
+        "nullable": false
+      }
+    ],
+    "cpu": [
+      {
+        "description": "The CPU size of the ECS task definition",
+        "type": "string",
+        "default": "1024",
+        "nullable": false
+      }
+    ],
+    "memory": [
+      {
+        "description": "The memory size of the ECS task definition",
+        "type": "string",
+        "default": "512",
+        "nullable": false
+      }
+    ],
+    "volume_name": [
+      {
+        "description": "The name of the volume",
+        "type": "string",
+        "default": "service-storage",
+        "nullable": false
+      }
+    ],
+    "host_path": [
+      {
+        "description": "The host path of the volume",
+        "type": "string",
+        "default": "/ecs/service-storage",
+        "nullable": false
+      }
+    ],
+    "vpc_id": [
+      {
+        "description": "The ID of the VPC",
+        "type": "string",
+        "nullable": false
+      }
+    ],
+    "subnet_ids": [
+      {
+        "description": "The IDs of the subnets",
+        "type": "list(string)",
+        "nullable": false
+      }
+    ],
+    "enable_service_discovery": [
+      {
+        "default": false,
+        "description": "Flag to enable or disable service discovery for ECS service",
+        "nullable": false,
+        "type": "bool"
+      }
+    ],
+    "security_groups":[
+      {
+        "description": "List of security groups to associate with the ECS instances.",
+        "nullable": false,
+        "type": "list(string)"
+      }
+    ],
+    "ingress_rules": [
+      {
+        "default": [
+          {
+            "from_port": 0,
+            "to_port": 0,
+            "protocol": "-1",
+            "self": false,
+            "cidr_blocks": [
+              "0.0.0.0/0"
+            ],
+            "description": "any"
+          }
+        ],
+        "description": "List of ingress rules for the security group",
+        "nullable": false,
+        "type": "list(object({from_port: number,to_port: number,protocol: string,self: bool,cidr_blocks: list(string),description: string}))"
+      }
+    ],
+    "egress_rules": [
+      {
+        "default": [
+          {
+            "from_port": 0,
+            "to_port": 0,
+            "protocol": "-1",
+            "cidr_blocks": [
+              "0.0.0.0/0"
+            ]
+          }
+        ],
+        "description": "List of egress rules for the security group",
+        "nullable": false,
+        "type": "list(object({from_port: number,to_port: number,protocol: string,cidr_blocks: list(string)}))"
+      }
+    ],
+    "enable_public_ip":[
+      {
+          "type": "bool",
+          "default": false
+      }
+    ],
+    "ecs_launch_template_name":[
+      {
+          "type": "string",
+          "default": "ecs_launch_template",
+          "nullable": true
+
+      }
+    ],
+    "aws_security_group_name": [
+      {
+        "type": "string",
+        "default": "ecs_security_group_name",
+        "nullable": true
+      }
+    ],
+    "launch_template_version": [
+      {
+        "type": "string",
+        "default" : "$Latest",
+        "nullable": true
+      }
+    ]
+  }
+}

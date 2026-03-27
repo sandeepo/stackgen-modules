@@ -1,0 +1,9 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Service Bus Queue
+    node:
+        label:
+            static: Service Bus Queue
+            template: ${servicebus_queue_name}
+        display_type: default

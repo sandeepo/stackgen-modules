@@ -1,0 +1,20 @@
+[
+  {
+    "key": "filename-or-s3-bucket",
+    "description": "At least one of Filename or S3 Bucket has to be specified",
+    "attributes": ["filename", "s3_bucket"],
+    "type": "conditional",
+    "validation": "filename || s3_bucket",
+    "assert": "true",
+    "errorMessage": "One of Filename or S3 Bucket must be specified"
+  },
+  {
+    "key": "s3-key-s3-bucket",
+    "description": "S3 Key must be specified if S3 Bucket is specified",
+    "attributes": ["s3_bucket", "s3_key"],
+    "type": "conditional",
+    "validation": "!s3_bucket || (s3_bucket && s3_key)",
+    "assert": "true",
+    "errorMessage": "S3 Key must be specified when S3 Bucket is specified"
+  }
+]

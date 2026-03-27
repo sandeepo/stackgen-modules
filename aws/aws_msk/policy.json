@@ -1,0 +1,20 @@
+{
+    "Name": "aws_msk",
+    "Policy": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "Default",
+          "Effect": "Allow",
+          "Action": [
+            "kafka:DescribeCluster",
+            "kafka:ListClusters"
+          ],
+          "Resource": [
+            "${module.module_name.arn}"
+          ]
+        }
+      ]
+    }
+  }
+  

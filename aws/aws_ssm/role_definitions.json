@@ -1,0 +1,77 @@
+[
+    {
+        "name": "Reader",
+        "resource_type": "aws_ssm",
+        "description": "Read instance information, parameters, documents and commands",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "ssm:DescribeInstanceInformation",
+                        "ssm:GetParameters",
+                        "ssm:GetParametersByPath",
+                        "ssm:GetParameterHistory",
+                        "ssm:DescribeParameters",
+                        "ssm:ListDocuments",
+                        "ssm:ListCommandInvocations",
+                        "ssm:ListCommands",
+                        "ssm:DescribeDocument",
+                        "ssm:DescribeDocumentPermission",
+                        "ssm:GetDocument"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Writer",
+        "resource_type": "aws_ssm",
+        "description": "Create/Delete/Update parameters, commands and documents",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "ssm:PutParameter",
+                        "ssm:DeleteParameter",
+                        "ssm:DeleteParameters",
+                        "ssm:SendCommand",
+                        "ssm:CancelCommand",
+                        "ssm:UpdateDocument",
+                        "ssm:UpdateDocumentDefaultVersion",
+                        "ssm:CreateDocument",
+                        "ssm:DeleteDocument"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Admin",
+        "resource_type": "aws_ssm",
+        "description": "Allows all actions",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "ssm:*"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    }
+]

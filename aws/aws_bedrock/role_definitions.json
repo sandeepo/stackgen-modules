@@ -1,0 +1,77 @@
+[
+    {
+        "name": "Reader",
+        "resource_type": "aws_bedrock",
+        "description": "Permissions that allow users to view all resources in Amazon Bedrock",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "bedrock:GetFoundationModel",
+                        "bedrock:ListFoundationModels",
+                        "bedrock:ListTagsForResource",
+                        "bedrock:GetFoundationModelAvailability",
+                        "bedrock:GetModelInvocationLoggingConfiguration",
+                        "bedrock:GetProvisionedModelThroughput",
+                        "bedrock:ListProvisionedModelThroughputs",
+                        "bedrock:GetModelCustomizationJob",
+                        "bedrock:ListModelCustomizationJobs",
+                        "bedrock:ListCustomModels",
+                        "bedrock:GetCustomModel",
+                        "bedrock:GetModelInvocationJob",
+                        "bedrock:ListModelInvocationJobs",
+                        "bedrock:GetGuardrail",
+                        "bedrock:ListGuardrails",
+                        "bedrock:GetEvaluationJob",
+                        "bedrock:ListEvaluationJobs",
+                        "bedrock:GetInferenceProfile",
+                        "bedrock:ListInferenceProfiles"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Writer",
+        "resource_type": "aws_bedrock",
+        "description": "Start/Stop Query Execution and create/delete Workgroups and Named Queries",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "bedrock:*"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Admin",
+        "resource_type": "aws_bedrock",
+        "description": "Grants all permissions",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "bedrock:*"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    }
+]

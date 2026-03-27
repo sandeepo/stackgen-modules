@@ -1,0 +1,9 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Route Table
+    node:
+        label:
+            static: Route Table
+            template: ${name}
+        display_type: default

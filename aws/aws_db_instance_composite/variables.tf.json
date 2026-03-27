@@ -1,0 +1,214 @@
+{
+    "variable": {
+        "allocated_storage": [
+            {
+                "type": "number",
+                "description": "The amount of storage in gigabytes",
+                "nullable": true
+            }
+        ],
+        "allow_major_version_upgrade": [
+            {
+                "type": "bool",
+                "description": "Allow major version upgrade",
+                "nullable": true
+            }
+        ],
+        "auto_minor_version_upgrade": [
+            {
+                "type": "bool",
+                "description": "Auto minor version upgrade",
+                "nullable": true,
+                "default": true
+            }
+        ],
+        "availability_zone": [
+            {
+                "type": "string",
+                "description": "The availability zone",
+                "nullable": true
+            }
+        ],
+        "backup_retention_period": [
+            {
+                "type": "number",
+                "description": "The days to retain backups for. Must be between 0 and 35",
+                "nullable": true,
+                "default": 0
+            }
+        ],
+        "db_name": [
+            {
+                "type": "string",
+                "description": "The database name",
+                "nullable": true
+            }
+        ],
+        "db_subnet_group_name": [
+            {
+                "type": "string",
+                "description": "Name of DB subnet group. DB instance will be created in the VPC associated with the DB subnet group. If unspecified, will be created in the default Subnet Group.",
+                "nullable": true
+            }
+        ],
+        "deletion_protection": [
+            {
+                "type": "bool",
+                "description": "Instance Deletion protection",
+                "nullable": true,
+                "default": true
+            }
+        ],
+        "enabled_cloudwatch_logs_exports": [
+            {
+                "type": "list(string)",
+                "description": "Set of log types to enable for exporting to CloudWatch logs.",
+                "nullable": true
+            }
+        ],
+        "engine": [
+            {
+                "type": "string",
+                "description": "The database engine to use.",
+                "nullable": true
+            }
+        ],
+        "engine_version": [
+            {
+                "type": "string",
+                "description": "The engine version to use. If auto_minor_version_upgrade is enabled, you can provide a prefix of the version such as 8.0 (for 8.0.36).",
+                "nullable": true
+            }
+        ],
+        "instance_class": [
+            {
+                "type": "string",
+                "description": "The instance type of the RDS instance.",
+                "nullable": false
+            }
+        ],
+        "iops": [
+            {
+                "type": "number",
+                "description": "The amount of provisioned IOPS. Setting this implies a storage_type of 'io1' or 'io2'. Can only be set when storage_type is 'io1', 'io2' or 'gp3'.",
+                "nullable": true
+            }
+        ],
+        "kms_key_id": [
+            {
+                "type": "string",
+                "description": "The ARN for the KMS encryption key. If creating an encrypted replica, set this to the destination KMS ARN.",
+                "nullable": true
+            }
+        ],
+        "manage_master_user_password": [
+            {
+                "type": "bool",
+                "description": "Set to true to allow RDS to manage the master user password in Secrets Manager. Cannot be set if 'password' is provided.",
+                "nullable": true
+            }
+        ],
+        "max_allocated_storage": [
+            {
+                "type": "number",
+                "description": "Specifies the maximum storage (in GiB) that Amazon RDS can automatically scale to for this DB instance. By default, Storage Autoscaling is disabled. To enable Storage Autoscaling, set max_allocated_storage to greater than or equal to allocated_storage.",
+                "nullable": true
+            }
+        ],
+        "multi_az": [
+            {
+                "type": "bool",
+                "description": "Specifies if the RDS instance is multi-AZ",
+                "nullable": true
+            }
+        ],
+        "option_group_name": [
+            {
+                "type": "string",
+                "description": "Name of the DB option group to associate.",
+                "nullable": true
+            }
+        ],
+        "parameter_group_name": [
+            {
+                "type": "string",
+                "description": "Name of the DB parameter group to associate.",
+                "nullable": true
+            }
+        ],
+        "password": [
+            {
+                "type": "string",
+                "description": "Password for the master DB user. Cannot be set if 'manage_master_user_password' is set to true.",
+                "nullable": true
+            }
+        ],
+        "performance_insights_enabled": [
+            {
+                "type": "bool",
+                "description": "Performance insights enabled",
+                "nullable": true,
+                "default": true
+            }
+        ],
+        "port": [
+            {
+                "type": "number",
+                "description": "The port on which the database accepts connections.",
+                "nullable": true
+            }
+        ],
+        "publicly_accessible": [
+            {
+                "type": "bool",
+                "description": "Whether the database is publicly accessible. False by default.",
+                "nullable": true,
+                "default": false
+            }
+        ],
+        "storage_type": [
+            {
+                "type": "string",
+                "description": "One of standard (magnetic), gp2 (general purpose SSD), gp3 (general purpose SSD with more IOPS and higher throughput), or io1 (provisioned IOPS SSD), io2. The default is io1 if 'iops' is specified, gp2 if not.",
+                "nullable": true,
+                "default": "gp3"
+            }
+        ],
+        "storage_throughput": [
+            {
+                "type": "number",
+                "description": "The storage throughput value for the DB instance. Can only be set when storage_type is 'gp3'. Cannot be specified if the allocated_storage value is below a per-engine threshold.",
+                "nullable": true
+            }
+        ],
+        "storage_encrypted": [
+            {
+                "type": "bool",
+                "description": "Specifies whether the DB instance is encrypted.",
+                "nullable": true,
+                "default": true
+            }
+        ],
+        "tags": [
+            {
+                "type": "map(string)",
+                "description": "The tags",
+                "nullable": true
+            }
+        ],
+        "username": [
+            {
+                "type": "string",
+                "description": "Username for the master DB user. Cannot be specified for a replica.",
+                "nullable": true
+            }
+        ],
+        "vpc_security_group_ids": [
+            {
+                "type": "list(string)",
+                "description": "A list of VPC security group IDs to associate with this DB instance.",
+                "nullable": true
+            }
+        ]
+    }
+}

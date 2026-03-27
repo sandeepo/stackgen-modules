@@ -1,0 +1,37 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Lambda DynamoDB Event Source Mapping
+    node:
+        label:
+            static: Lambda DynamoDB Event Source Mapping
+        display_type: default
+variables:
+    full_document:
+        description: Determines what DocumentDB sends to your event stream during document update operations. If set to UpdateLookup, DocumentDB sends a delta describing the changes, along with a copy of the entire document.
+        options:
+            - UpdateLookup
+            - Default
+        type: string
+        ui_control: select
+    starting_position:
+        description: The position in the stream where AWS Lambda should start reading.
+        options:
+            - TRIM_HORIZON
+            - LATEST
+            - AT_TIMESTAMP
+        type: string
+        ui_control: select
+connections:
+    - source: aws_lambda
+      target: aws_dynamodb
+      label: cross reference lambda in esm
+      references:
+        - to: aws_dynamodb_lambda_event_source_mapping
+          from: aws_lambda
+          output: function_name
+          input: function_name
+        - to: aws_dynamodb_lambda_event_source_mapping
+          from: aws_dynamodb
+          output: arn
+          input: event_source_arn

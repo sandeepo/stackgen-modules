@@ -1,0 +1,21 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Lambda SQS Event Source Mapping
+    node:
+        label:
+            static: Lambda SQS Event Source Mapping
+        display_type: default
+connections:
+    - source: aws_lambda
+      target: aws_sqs
+      label: cross reference lambda in esm
+      references:
+        - to: aws_sqs_lambda_event_source_mapping
+          from: aws_lambda
+          output: function_name
+          input: function_name
+        - to: aws_sqs_lambda_event_source_mapping
+          from: aws_sqs
+          output: arn
+          input: event_source_arn

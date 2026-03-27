@@ -1,0 +1,169 @@
+{
+    "variable": {
+        "region": [
+            {
+                "description": "The AWS region",
+                "type": "string",
+                "default": "${var.region}"
+            }
+        ],
+        "advanced_options": [
+            {
+                "default": {},
+                "description": "Map of advanced options",
+                "type": "map(string)",
+                "nullable": true
+            }
+        ],
+        "allowed_ip_ranges": [
+            {
+                "default": [
+                    "10.0.0.0/8",
+                    "172.16.0.0/12",
+                    "192.168.0.0/16"
+                ],
+                "description": "Allowed IP ranges for access policies",
+                "type": "list(string)"
+            }
+        ],
+        "cloudwatch_retention_in_days": [
+            {
+                "default": 30,
+                "description": "Number of days to retain CloudWatch logs",
+                "type": "number"
+            }
+        ],
+        "custom_endpoint": [
+            {
+                "default": null,
+                "description": "Custom endpoint for the OpenSearch domain",
+                "type": "string"
+            }
+        ],
+        "domain_name": [
+            {
+                "description": "Name of the OpenSearch domain",
+                "type": "string"
+            }
+        ],
+        "ebs_enabled": [
+            {
+                "default": true,
+                "description": "Indicates whether EBS storage is enabled.",
+                "type": "bool"
+            }
+        ],
+        "enable_access_policies": [
+            {
+                "default": true,
+                "description": "Enable access policies",
+                "type": "bool"
+            }
+        ],
+        "encryption_at_rest_enabled": [
+            {
+                "default": true,
+                "description": "Enable encryption at rest",
+                "type": "bool"
+            }
+        ],
+        "encryption_at_rest_use_custom_kms_key": [
+            {
+                "default": true,
+                "description": "Whether to use a custom KMS key for encryption at rest",
+                "type": "bool"
+            }
+        ],
+        "enforce_https": [
+            {
+                "default": true,
+                "description": "Enable HTTPS for the domain endpoint",
+                "type": "bool"
+            }
+        ],
+        "create_service_linked_role": [
+            {
+                "default": true,
+                "description": "Whether to create a service linked role for OpenSearch",
+                "type": "bool"
+            }
+        ],
+        "engine_version": [
+            {
+                "default": "OpenSearch_2.9",
+                "description": "Elasticsearch version for the OpenSearch domain",
+                "type": "string"
+            }
+        ],
+        "log_type": [
+            {
+                "default": "INDEX_SLOW_LOGS",
+                "description": "Type of logs to publish (e.g., INDEX_SLOW_LOGS, SEARCH_SLOW_LOGS, ES_APPLICATION_LOGS, AUDIT_LOGS)",
+                "type": "string"
+            }
+        ],
+        "node_to_node_encryption_enabled": [
+            {
+                "default": true,
+                "description": "Enable node-to-node encryption",
+                "type": "bool"
+            }
+        ],
+        "publish_logs_to_cloudwatch": [
+            {
+                "default": true,
+                "description": "Enable publishing OpenSearch logs to CloudWatch Logs",
+                "type": "bool"
+            }
+        ],
+        "tls_security_policy": [
+            {
+                "default": "Policy-Min-TLS-1-2-2019-07",
+                "description": "TLS security policy for the domain endpoint",
+                "type": "string"
+            }
+        ],
+        "volume_size": [
+            {
+                "default": 10,
+                "description": "The size of the EBS volume, in GB.",
+                "type": "number"
+            }
+        ],
+        "volume_type": [
+            {
+                "default": "gp2",
+                "description": "The type of EBS volume.",
+                "type": "string"
+            }
+        ],
+        "vpc_options": [
+            {
+                "default": false,
+                "description": "Enables provisioning the domain inside a VPC. Requires subnet_ids and security_group_ids to be set",
+                "type": "bool"
+            }
+        ],
+        "vpc_security_group_ids": [
+            {
+                "default": [],
+                "description": "List of VPC security group IDs for the OpenSearch domain. Optional if vpc_options is set.",
+                "type": "list(string)"
+            }
+        ],
+        "vpc_subnet_ids": [
+            {
+                "default": [],
+                "description": "List of VPC subnet IDs for the OpenSearch domain. Optional if vpc_options is set.",
+                "type": "list(string)"
+            }
+        ],
+        "tags": [
+            {
+                "nullable": true,
+                "description": "A mapping of tags to assign to the resource",
+                "type": "map(string)"
+            }
+        ]
+    }
+}

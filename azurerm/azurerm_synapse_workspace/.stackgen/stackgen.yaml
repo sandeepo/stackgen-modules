@@ -1,0 +1,39 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Synapse Workspace
+    node:
+        label:
+            static: Synapse Workspace
+            template: ${synapse_workspace_name}
+        display_type: default
+variables:
+    create_customer_managed_key:
+        description: Wether to create customer managed key for double encryption.
+        options:
+            - "true"
+            - "false"
+        type: bool
+        ui_control: select
+    data_exfiltration_protection_enabled:
+        description: Wether to enable the data exfiltration protection for Synapse workspace.
+        options:
+            - "true"
+            - "false"
+        type: bool
+        ui_control: select
+    managed_virtual_network_enabled:
+        description: Wether to enable managed virtual network for Synapse workspace.
+        options:
+            - "true"
+            - "false"
+        type: bool
+        ui_control: select
+    synapse_workspace_identity_type:
+        description: The identity type of the Synapse workspace.
+        options:
+            - SystemAssigned
+            - UserAssigned
+            - SystemAssigned, UserAssigned
+        type: string
+        ui_control: select

@@ -1,0 +1,32 @@
+{
+    "Name": "aws_elasticache_serverless",
+    "Policy": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "Default",
+          "Effect": "Allow",
+          "Action": [
+            "elasticache:Describe*"
+          ],
+          "Resource": [
+            "${module.module_name.arn}"
+          ]
+        },
+        {
+          "Effect": "Allow",
+          "Action": [
+            "logs:CreateLogGroup",
+            "logs:PutRetentionPolicy",
+            "logs:DescribeLogGroups",
+            "logs:CreateLogStream",
+            "logs:PutLogEvents",
+            "logs:DescribeLogStreams"
+          ],
+          "Resource": [
+            "${module.module_name.cloudwatch_log_group_arn}"
+          ]
+        }
+      ]
+    }
+  }

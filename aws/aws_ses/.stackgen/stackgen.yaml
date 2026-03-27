@@ -1,0 +1,9 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: SES
+    node:
+        label:
+            static: SES
+            template: ${domain}
+        display_type: default

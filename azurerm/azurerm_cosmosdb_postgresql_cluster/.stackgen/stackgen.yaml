@@ -1,0 +1,50 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: CosmosDB for PostgreSQL
+    node:
+        label:
+            static: CosmosDB for PostgreSQL
+            template: ${pgsql_cluster_name}
+        display_type: default
+variables:
+    coordinator_public_access:
+        description: Whether or not public network access is allowed for the coordinator node
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enable_firewall:
+        description: Enable firewall for the cluster. Provide the start and end IP address to allow access to the cluster.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    high_availability:
+        description: Whether or not high availability is enabled for the cluster
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+variable_groups:
+    - label: Cluster configuration
+      variables:
+        - administrator_login_password
+        - coordinator_storage
+        - coordinator_vcore_count
+        - worker_count
+        - worker_vcore
+        - worker_storage
+        - high_availability
+    - label: Network and Access Control
+      variables:
+        - coordinator_public_access
+        - enable_firewall
+        - start_ip
+        - end_ip
+    - label: Logging and Monitoring
+      variables:
+        - log_analytics_workspace_id

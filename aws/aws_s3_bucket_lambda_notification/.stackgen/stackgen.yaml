@@ -1,0 +1,25 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: S3 Bucket Lambda Notification(Trigger)
+    node:
+        label:
+            static: S3 Bucket Lambda Notification(Trigger)
+        display_type: default
+connections:
+    - source: aws_s3
+      target: aws_lambda
+      label: S3 events -> Lambda function
+      references:
+        - to: aws_s3_bucket_lambda_notification
+          from: aws_lambda
+          output: function_arn
+          input: function_arn
+        - to: aws_s3_bucket_lambda_notification
+          from: aws_s3
+          output: arn
+          input: bucket_arn
+        - to: aws_s3_bucket_lambda_notification
+          from: aws_s3
+          output: bucket_name
+          input: bucket_name

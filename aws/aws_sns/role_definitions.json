@@ -1,0 +1,69 @@
+[
+    {
+        "name": "Reader",
+        "resource_type": "aws_sns",
+        "description": "Read topics and subscriptions",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "sns:ListTopics",
+                        "sns:ListSubscriptionsByTopic",
+                        "sns:GetTopicAttributes",
+                        "sns:ListSubscriptions",
+                        "sns:GetSubscriptionAttributes"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Writer",
+        "resource_type": "aws_sns",
+        "description": "Create, delete, publish, subscribe, unsubscribe and set attributes",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "sns:Publish",
+                        "sns:CreateTopic",
+                        "sns:Subscribe",
+                        "sns:SetTopicAttributes",
+                        "sns:SetSubscriptionAttributes",
+                        "sns:DeleteTopic",
+                        "sns:Unsubscribe"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Admin",
+        "resource_type": "aws_sns",
+        "description": "Allows all actions",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "sns:*"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    }
+]

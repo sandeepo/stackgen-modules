@@ -1,0 +1,130 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Lambda Function
+    node:
+        label:
+            static: Lambda Function
+            template: ${function_name}
+        display_type: default
+variables:
+    architecture:
+        description: The architectures supported by the function.
+        options:
+            - x86_64
+            - arm64
+        type: string
+        ui_control: select
+    authorization_type:
+        description: The authorization type for the function URL.
+        options:
+            - NONE
+            - AWS_IAM
+        type: string
+        ui_control: select
+    cors:
+        attributes:
+            allow_credentials:
+                label: Allow Credentials
+                type: bool
+                validation:
+                    dataType: bool
+                    required: false
+            allow_headers:
+                label: Allow Headers
+                type: string
+                validation:
+                    dataType: string
+                    required: false
+            allow_methods:
+                label: Allow Methods
+                type: string
+                validation:
+                    dataType: string
+                    required: false
+            allow_origins:
+                label: Allow Origins
+                type: string
+                validation:
+                    dataType: string
+                    required: false
+            max_age:
+                label: Max Age
+                type: int
+                validation:
+                    dataType: int
+                    required: false
+        description: The CORS configuration for the function.
+    create_function_url:
+        description: Whether to create a URL for the Lambda Function.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    full_document:
+        options:
+            - UpdateLookup
+            - Default
+        ui_control: select
+    runtime:
+        description: runtime to use when running the Lambda Function.
+        options:
+            - nodejs20.x
+            - nodejs18.x
+            - nodejs16.x
+            - python3.12
+            - python3.11
+            - python3.10
+            - python3.9
+            - python3.8
+            - java21
+            - java17
+            - java11
+            - java8.al2
+            - dotnet8
+            - dotnet7
+            - dotnet6
+            - ruby3.3
+            - ruby3.2
+            - provided.al2023
+            - provided.al2
+        type: string
+        ui_control: select
+    starting_position:
+        options:
+            - TRIM_HORIZON
+            - LATEST
+            - AT_TIMESTAMP
+        ui_control: select
+variable_groups:
+    - label: Code Configuration
+      variables:
+        - filename
+        - s3_bucket
+        - s3_key
+        - s3_object_version
+        - image_uri
+    - label: Environment Configuration
+      variables:
+        - environment_variables
+    - label: Monitoring and Operations tools
+      variables:
+        - log_format
+        - log_group_name
+        - system_log_level
+    - label: Function URL
+      variables:
+        - create_function_url
+        - authorization_type
+        - cors
+    - label: Triggers
+      variables:
+        - event_source_mapping
+    - label: Permissions
+      variables:
+        - role
+        - event_source_arn
+    - label: Tags
+      variables:
+        - tags

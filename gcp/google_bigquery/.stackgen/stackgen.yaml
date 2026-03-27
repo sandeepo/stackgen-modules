@@ -1,0 +1,110 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Big Query Table
+    node:
+        label:
+            static: Big Query Table
+            template: ${table_id}
+        display_type: default
+variables:
+    access:
+        attributes:
+            role:
+                label: Role
+                type: string
+                validation:
+                    dataType: string
+                    required: false
+            user_by_email:
+                label: User By Email
+                type: string
+                validation:
+                    dataType: string
+                    required: false
+        description: An array of objects that define dataset access for one or more entities.
+    deletion_protection:
+        description: Whether Terraform will be prevented from destroying the table
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    external_data_configuration:
+        attributes:
+            autodetect:
+                label: Autodetect
+                options:
+                    - true
+                    - false
+                type: string
+                ui_control: select
+                validation:
+                    dataType: string
+                    required: true
+            compression:
+                label: Compression
+                options:
+                    - NONE
+                    - GZIP
+                type: string
+                ui_control: select
+                validation:
+                    dataType: string
+                    required: false
+            connection_id:
+                label: Connection ID
+                type: string
+                validation:
+                    dataType: string
+                    required: false
+            ignore_unknown_values:
+                label: Ignore Unknown Values
+                options:
+                    - true
+                    - false
+                type: string
+                ui_control: select
+                validation:
+                    dataType: string
+                    required: false
+            max_bad_records:
+                label: Max Bad Records
+                type: number
+                validation:
+                    dataType: number
+                    required: false
+            schema:
+                label: Schema
+                type: string
+                validation:
+                    dataType: string
+                    required: false
+            source_format:
+                label: Source Format
+                options:
+                    - GOOGLE_SHEETS
+                    - DATASTORE_BACKUP
+                    - ICEBERG
+                    - BIGTABLE
+                    - CSV
+                    - NEWLINE_DELIMITED_JSON
+                    - AVRO
+                    - ORC
+                    - PARQUET
+                type: string
+                ui_control: select
+                validation:
+                    dataType: string
+                    required: false
+            source_uris:
+                label: Source URIs
+                type: list(string)
+                validation:
+                    dataType: list(string)
+                    required: true
+        description: Describes the data format, and other properties of a table stored outside of BigQuery.
+    schema:
+        description: A JSON schema for the table
+        type: string
+        ui_control: json

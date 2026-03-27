@@ -1,0 +1,67 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Service Bus Subscription
+    node:
+        label:
+            static: Service Bus Subscription
+            template: ${name}
+        display_type: default
+variables:
+    client_scoped_subscription_enabled:
+        description: Whether the subscription is scoped to a client id. Defaults to false
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    dead_lettering_on_filter_evaluation_error:
+        description: Boolean flag which controls whether the Subscription has dead letter support on filter evaluation exceptions. Defaults to true.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    dead_lettering_on_message_expiration:
+        description: Boolean flag which controls whether the Subscription has dead letter support when a message expires.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enable_batched_operations:
+        description: Boolean flag which controls whether the Subscription supports batched operations.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    is_client_scoped_subscription_durable:
+        description: Whether the client scoped subscription is durable. This property can only be controlled from the application side. Only used if client_scoped_subscription_enabled is set to true.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    is_client_scoped_subscription_shareable:
+        description: Whether the client scoped subscription is shareable. Defaults to true Changing this forces a new resource to be created. Only used if client_scoped_subscription_enabled is set to true.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    requires_session:
+        description: Boolean flag which controls whether this Subscription supports the concept of a session. Changing this forces a new resource to be created.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    status:
+        description: The status of the Subscription. Possible values are Active, ReceiveDisabled, or Disabled. Defaults to Active
+        options:
+            - Active
+            - ReceiveDisabled
+            - Disabled
+        type: string
+        ui_control: select

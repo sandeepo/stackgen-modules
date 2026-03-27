@@ -1,0 +1,293 @@
+{
+  "variable": {
+    "admin_password": [
+      {
+        "description": "The password for the administrator account of the virtual machine.",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "admin_username": [
+      {
+        "description": "The username for the administrator account of the virtual machine.",
+        "nullable": false,
+        "type": "string"
+      }
+    ],
+    "admin_ssh_key": [
+      {
+        "description": "The Public Key which should be used for authentication, which needs to be in ssh-rsa format with at least 2048-bit or in ssh-ed25519 format. One of either admin_password or admin_ssh_key must be specified. Eg: '~/.ssh/azure_vm_key.pub'",
+        "nullable": true,
+        "type": "string",
+        "default": ""
+      }
+    ],
+    "allow_extension_operations": [
+      {
+        "description": "Whether extension operations should be allowed on the virtual machine.",
+        "nullable": true,
+        "type": "bool"
+      }
+    ],
+    "availability_set_id": [
+      {
+        "description": "The ID of the availability set for the virtual machine.",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "bypass_platform_safety_checks_on_user_schedule_enabled": [
+      {
+        "description": "Whether to bypass platform safety checks when scheduling the virtual machine.",
+        "nullable": true,
+        "type": "bool"
+      }
+    ],
+    "caching": [
+      {
+        "description": "The caching type for the OS disk.",
+        "nullable": false,
+        "type": "string"
+      }
+    ],
+    "capacity_reservation_group_id": [
+      {
+        "description": "The ID of the capacity reservation group for the virtual machine.capacity_reservation_group_id cannot be used with availability_set_id or proximity_placement_group_id",
+        "nullable": true,
+        "type": "string",
+        "default": ""
+      }
+    ],
+    "custom_data": [
+      {
+        "description": "Custom data to be passed to the virtual machine.",
+        "nullable": true,
+        "type": "string",
+        "default": ""
+      }
+    ],
+    "disable_password_authentication": [
+      {
+        "description": "Whether password authentication is disabled for the virtual machine.",
+        "nullable": true,
+        "type": "bool"
+      }
+    ],
+    "encryption_at_host_enabled": [
+      {
+        "description": "Whether encryption at host is enabled for the virtual machine.",
+        "nullable": true,
+        "type": "bool"
+      }
+    ],
+    "eviction_policy": [
+      {
+        "description": "The eviction policy for the virtual machine.",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "identity_ids": [
+      {
+        "description": "A list of User Assigned Managed Identity IDs to be assigned to the webapp.",
+        "nullable": true,
+        "type": "list(string)"
+      }
+    ],
+    "max_bid_price": [
+      {
+        "description": "The maximum bid price for the virtual machine.",
+        "nullable": true,
+        "type": "number"
+      }
+    ],
+    "name": [
+      {
+        "description": "The name of the virtual machine.",
+        "nullable": false,
+        "type": "string"
+      }
+    ],
+    "network_interface_ids": [
+      {
+        "description": "The IDs of the network interfaces attached to the virtual machine.",
+        "nullable": false,
+        "type": "list(string)",
+        "default": []
+      }
+    ],
+    "offer": [
+      {
+        "description": "Offer of the image used to create the virtual machines.",
+        "nullable": true,
+        "type": "string",
+        "default": "UbuntuServer"
+      }
+    ],
+    "os_version": [
+      {
+        "description": "Version of the image used to create the virtual machines.",
+        "nullable": true,
+        "type": "string",
+        "default": "latest"
+      }
+    ],
+    "patch_assessment_mode": [
+      {
+        "description": "The patch assessment mode for the virtual machine.",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "patch_mode": [
+      {
+        "description": "The patch mode for the virtual machine.",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "priority": [
+      {
+        "description": "The priority of the virtual machine.",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "private_ip_address": [
+      {
+        "description": "The private IP address for the virtual machine. To be used when allocation method is Static.",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "private_ip_address_allocation": [
+      {
+        "description": "The allocation method for the private IP address.",
+        "nullable": true,
+        "type": "string",
+        "default": "Dynamic"
+      }
+    ],
+    "provision_vm_agent": [
+      {
+        "description": "Whether the VM agent should be provisioned on the virtual machine.",
+        "nullable": true,
+        "type": "bool"
+      }
+    ],
+    "proximity_placement_group_id": [
+      {
+        "description": "The ID of the proximity placement group to associate with the virtual machine.",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "publisher": [
+      {
+        "description": "Publisher of the image used to create the virtual machines.",
+        "nullable": true,
+        "type": "string",
+        "default": "Canonical"
+      }
+    ],
+    "reboot_setting": [
+      {
+        "description": "The reboot setting for the virtual machine.",
+        "nullable": true,
+        "type": "string",
+        "default": "IfRequired"
+      }
+    ],
+    "secure_boot_enabled": [
+      {
+        "description": "Whether secure boot is enabled for the virtual machine.",
+        "nullable": true,
+        "type": "bool"
+      }
+    ],
+    "size": [
+      {
+        "description": "The size of the virtual machine.",
+        "nullable": false,
+        "type": "string"
+      }
+    ],
+    "sku": [
+      {
+        "description": "SKU of the image used to create the virtual machines.",
+        "nullable": true,
+        "type": "string",
+        "default": "18.04-LTS"
+      }
+    ],
+    "source_image_id": [
+      {
+        "description": "The ID of an Image to be used for the Virtual Machine. Either source_image_id or source_image_reference must be specified.",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "storage_account_type": [
+      {
+        "description": "The storage account type for the OS disk.",
+        "nullable": false,
+        "type": "string"
+      }
+    ],
+    "subnet_id": [
+      {
+        "description": "ID of the subnet where VM will be present.",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "tags": [
+      {
+        "description": "A map of tags to assign to the virtual machine.",
+        "nullable": true,
+        "type": "map(string)"
+      }
+    ],
+    "user_data": [
+      {
+        "description": "User data to be passed to the virtual machine.",
+        "nullable": true,
+        "type": "string",
+        "default": null
+      }
+    ],
+    "vm_agent_platform_updates_enabled": [
+      {
+        "description": "Whether platform updates are enabled for the VM agent.",
+        "nullable": true,
+        "type": "bool"
+      }
+    ],
+    "vtpm_enabled": [
+      {
+        "description": "Whether vTPM is enabled for the virtual machine.",
+        "nullable": true,
+        "type": "bool"
+      }
+    ],
+    "zone": [
+      {
+        "description": "The zone in which the virtual machine is located.",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "resource_group_name": [
+      {
+        "type": "string",
+        "description": "Name of the resource group that this resource will be created in."
+      }
+    ],
+    "location": [
+      {
+        "type": "string",
+        "description": "Location that this resource will be created in. (e.g. eastus2, southeastasia)"
+      }
+    ]
+  }
+}

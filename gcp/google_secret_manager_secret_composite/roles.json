@@ -1,0 +1,22 @@
+[
+    {
+        "value": "roles/secretmanager.viewer",
+        "label": "Secret Manager Viewer"
+    },
+    {
+        "value": "roles/secretmanager.admin",
+        "label": "Secret Manager Admin"
+    },
+    {
+        "value": "roles/secretmanager.secretAccessor",
+        "label": "Secret Manager Secret Accessor"
+    },
+    {
+        "value": "roles/secretmanager.secretVersionAdder",
+        "label": "Secret Manager Secret Version Adder"
+    },
+    {
+        "value": "roles/secretmanager.secretVersionManager",
+        "label": "Secret Manager Secret Version Manager"
+    }
+]

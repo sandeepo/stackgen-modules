@@ -1,0 +1,32 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: GKE Feature/Membership
+    node:
+        label:
+            static: GKE Feature/Membership
+        display_type: default
+variables:
+    automatic_service_mesh_management:
+        description: Whether to automatically manage Service Mesh.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    policy_controller_install_spec:
+        description: Configures the mode of the Policy Controller installation.
+        options:
+            - INSTALL_SPEC_NOT_INSTALL
+            - INSTALL_SPEC_ENABLED
+            - INSTALL_SPEC_SUSPENDED
+            - INSTALL_SPEC_DETACHED
+        type: string
+        ui_control: select
+    use_config_sync_auto_upgrades:
+        description: With Config Sync auto-upgrades, Google assumes responsibility for automatically upgrading Config Sync versions and overseeing the lifecycle of its components. Cannot use with `Git Sync`
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select

@@ -1,0 +1,17 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: NAT Gateway
+    node:
+        label:
+            static: NAT Gateway
+            template: ${nat_gateway_name}
+        display_type: default
+variables:
+    create_eip:
+        description: Whether to create a new EIP for the NAT Gateway
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select

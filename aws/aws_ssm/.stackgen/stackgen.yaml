@@ -1,0 +1,34 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: SSM
+    node:
+        label:
+            static: SSM
+            template: ${parameter_name}
+        display_type: default
+variables:
+    parameter_data_type:
+        description: Data type of the parameter.
+        options:
+            - text
+            - aws:ssm:integration
+            - aws:ec2:image
+        type: string
+        ui_control: select
+    parameter_tier:
+        description: Parameter tier to assign to the parameter. If not specified, will use the default parameter tier for the region.
+        options:
+            - Standard
+            - Advanced
+            - Intelligent-Tiering
+        type: string
+        ui_control: select
+    parameter_type:
+        description: The type of the parameter. Valid types are String, StringList and SecureString.
+        options:
+            - String
+            - StringList
+            - SecureString
+        type: string
+        ui_control: select

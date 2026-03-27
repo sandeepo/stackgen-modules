@@ -1,0 +1,9 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Scope
+    node:
+        label:
+            static: Scope
+            template: ${scope_id}
+        display_type: default

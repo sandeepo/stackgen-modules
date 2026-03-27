@@ -1,0 +1,30 @@
+[
+    {
+        "value": "roles/gkehub.viewer",
+        "label": "GKE Hub Viewer"
+    },
+    {
+        "value": "roles/gkehub.admin",
+        "label": "GKE Hub Admin"
+    },
+    {
+        "value": "roles/gkehub.editor",
+        "label": "GKE Hub Editor"
+    },
+    {
+        "value": "roles/container.clusterViewer",
+        "label": "Container Cluster Viewer"
+    },
+    {
+        "value": "roles/container.clusterAdmin",
+        "label": "Container Cluster Admin"
+    },
+    {
+        "value": "roles/container.developer",
+        "label": "Container Developer"
+    },
+    {
+        "value": "roles/container.viewer",
+        "label": "Container Viewer"
+    }
+]

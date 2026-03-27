@@ -1,0 +1,67 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: CosmosDB for MongoDB
+    node:
+        label:
+            static: CosmosDB for MongoDB
+            template: ${database_name}
+        display_type: default
+variables:
+    consistency_level:
+        description: The consistency level for the Cosmos DB account
+        options:
+            - BoundedStaleness
+            - Eventual
+            - Session
+            - Strong
+            - ConsistentPrefix
+        type: string
+        ui_control: select
+    enable_automatic_failover:
+        description: Whether or not automatic failover is enabled for the Cosmos DB account
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enable_mongo_role_based_access_control:
+        description: Enable RBAC for the MongoDB database
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    public_network_access_enabled:
+        description: Whether or not public network access is allowed for the Cosmos DB account
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+variable_groups:
+    - label: CosmosDB account details
+      variables:
+        - cosmos_db_account_name
+        - offer_type
+        - consistency_level
+        - max_interval_in_seconds
+        - max_staleness_prefix
+        - capabilities
+        - key_vault_key_id
+        - enable_automatic_failover
+        - geo_locations
+        - backup
+    - label: MongoDB details
+      variables:
+        - username
+        - password
+    - label: Network and Access Control
+      variables:
+        - public_network_access_enabled
+        - ip_range_filter
+        - enable_mongo_role_based_access_control
+        - role_name
+    - label: Logging and Monitoring
+      variables:
+        - log_analytics_workspace_id

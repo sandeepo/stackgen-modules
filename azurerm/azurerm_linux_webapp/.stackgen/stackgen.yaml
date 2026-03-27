@@ -1,0 +1,65 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Webapp Linux
+    node:
+        label:
+            static: Webapp Linux
+            template: ${name}
+        display_type: default
+variables:
+    always_on:
+        description: Should the webapp always be on? Must be explicitly set to false when using SKU is Free, F1, D1, or Shared Service Plans.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    application_type:
+        description: The type of application that will be hosted on this webapp.
+        options:
+            - Go
+            - .NET
+            - Java
+            - Node
+            - PHP
+            - Python
+            - Ruby
+        type: string
+        ui_control: select
+    client_affinity_enabled:
+        description: Should client affinity be enabled for this webapp?
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    client_certificate_enabled:
+        description: Should client certificates be enabled for this webapp?
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    client_certificate_mode:
+        description: The client certificate mode for this webapp.
+        options:
+            - Optional
+            - Required
+            - OptionalInteractiveUser
+        type: string
+        ui_control: select
+    https_only:
+        description: Should the webapp only be accessible over HTTPS?
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    public_network_access_enabled:
+        description: Should the webapp be accessible from the public internet?
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select

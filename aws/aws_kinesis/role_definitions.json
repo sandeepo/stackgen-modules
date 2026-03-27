@@ -1,0 +1,73 @@
+[
+    {
+        "name": "Reader",
+        "resource_type": "aws_kinesis",
+        "description": "Read streams and shards",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "kinesis:DescribeStream",
+                        "kinesis:DescribeStreamSummary",
+                        "kinesis:ListStreams",
+                        "kinesis:ListShards",
+                        "kinesis:GetShardIterator",
+                        "kinesis:GetRecords",
+                        "kinesis:DescribeStreamConsumer",
+                        "kinesis:ListStreamConsumers"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Writer",
+        "resource_type": "aws_kinesis",
+        "description": "Create/Delete/Update streams, records and shards",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "kinesis:CreateStream",
+                        "kinesis:DeleteStream",
+                        "kinesis:PutRecord",
+                        "kinesis:PutRecords",
+                        "kinesis:MergeShards",
+                        "kinesis:SplitShard",
+                        "kinesis:IncreaseStreamRetentionPeriod",
+                        "kinesis:DecreaseStreamRetentionPeriod"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Admin",
+        "resource_type": "aws_kinesis",
+        "description": "All actions allowed",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "kinesis:*"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    }
+]

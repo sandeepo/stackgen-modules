@@ -1,0 +1,26 @@
+[
+    {
+        "value": "roles/bigquery.connectionAdmin",
+        "label": "BigQuery Connection Admin"
+    },
+    {
+        "value": "roles/bigquery.dataOwner",
+        "label": "BigQuery Data Owner"
+    },
+    {
+        "value": "roles/bigquery.connectionUser",
+        "label": "BigQuery Connection User"
+    },
+    {
+        "value": "roles/bigquery.admin",
+        "label": "BigQuery Admin"
+    },
+    {
+        "value": "roles/bigquery.dataEditor",
+        "label": "BigQuery Data Editor"
+    },
+    {
+        "value": "roles/bigquery.dataViewer",
+        "label": "BigQuery Data Viewer"
+    }
+]

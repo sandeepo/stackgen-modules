@@ -1,0 +1,40 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Auto Scaling
+    node:
+        label:
+            static: Auto Scaling
+        display_type: default
+variables:
+    enable_public_ip:
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    tags:
+        attributes:
+            key:
+                label: Key
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+            propagate_at_launch:
+                label: Propagate at Launch
+                options:
+                    - true
+                    - false
+                type: bool
+                ui_control: select
+                validation:
+                    dataType: bool
+                    required: true
+            value:
+                label: Value
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+        description: Extra tags to attach to the autoscaling group.

@@ -1,0 +1,24 @@
+{
+    "output": {
+        "container_id": {
+            "description": "The value of the container_id output",
+            "value": "${azurerm_cosmosdb_sql_container.this.id}"
+        },
+        "cosmosdb_account_endpoint": {
+            "description": "The value of the cosmosdb_account_endpoint output",
+            "value": "${azurerm_cosmosdb_account.this.endpoint}"
+        },
+        "cosmosdb_account_id": {
+            "description": "The value of the cosmosdb_account_id output",
+            "value": "${azurerm_cosmosdb_account.this.id}"
+        },
+        "cosmosdb_system_assigned_identity": {
+            "description": "The value of the cosmosdb_system_assigned_identity output",
+            "value": "${azurerm_cosmosdb_account.this.identity[0].principal_id}"
+        },
+        "nosql_db_id": {
+            "description": "The value of the nosql_db_id output",
+            "value": "${azurerm_cosmosdb_sql_database.this.id}"
+        }
+    }
+}

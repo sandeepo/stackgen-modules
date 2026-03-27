@@ -1,0 +1,36 @@
+{
+  "variable": {
+    "profile_name": [
+      {
+        "description": "The name of the CDN profile",
+        "type": "string"
+      }
+    ],
+    "sku": [
+      {
+        "default": "Standard_Microsoft",
+        "description": "The pricing related information of current CDN profile. Accepted values are Standard_Akamai, Standard_ChinaCdn, Standard_Microsoft, Standard_Verizon or Premium_Verizon",
+        "type": "string"
+      }
+    ],
+    "endpoints": [
+      {
+        "default": [],
+        "description": "Map of CDN endpoints to create",
+        "type": "list(object({name: string, origin_host_header: string, querystring_caching_behaviour: string, origin_name: string, origin_host_name: string, is_compression_enabled: bool, is_http_allowed: bool, is_https_allowed: bool}))"
+      }
+    ],
+    "resource_group_name": [
+      {
+        "type": "string",
+        "description": "Name of the resource group that this resource will be created in."
+      }
+    ],
+    "location": [
+      {
+        "type": "string",
+        "description": "Location that this resource will be created in. (e.g. eastus2, southeastasia)"
+      }
+    ]
+  }
+}

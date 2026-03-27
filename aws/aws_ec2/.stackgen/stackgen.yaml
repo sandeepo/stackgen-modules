@@ -1,0 +1,15 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: EC2
+    node:
+        label:
+            static: EC2
+        display_type: default
+variables:
+    enable_public_ip:
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select

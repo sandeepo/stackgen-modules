@@ -1,0 +1,8 @@
+{
+    "output": {
+        "name": {
+            "description": "Name of this note",
+            "value": "${google_container_analysis_note.this.name}"
+        }
+    }
+}

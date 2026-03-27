@@ -1,0 +1,17 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Monitor Workspace
+    node:
+        label:
+            static: Monitor Workspace
+            template: ${name}
+        display_type: default
+variables:
+    public_network_access_enabled:
+        description: Is public network access enabled?
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select

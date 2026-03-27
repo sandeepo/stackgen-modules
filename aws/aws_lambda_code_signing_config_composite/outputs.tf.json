@@ -1,0 +1,8 @@
+{
+    "output": {
+        "arn": {
+            "description": "The Amazon Resource Name (ARN) of the Lambda code signing configuration.",
+            "value": "${aws_lambda_code_signing_config.this.arn}"
+        }
+    }
+}

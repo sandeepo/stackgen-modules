@@ -1,0 +1,39 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Secret Manager
+    node:
+        label:
+            static: Secret Manager
+        display_type: default
+variables:
+    iam_roles:
+        attributes:
+            member:
+                label: Member
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+            role:
+                label: Role
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+        description: Defines a binding to be included for this resource.
+    replicas:
+        attributes:
+            kms_key_name:
+                label: KMS Key Name
+                type: string
+                validation:
+                    dataType: string
+                    required: false
+            location:
+                label: Location
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+        description: The list of Replicas for this Secret. The Secret will be replicated to the regions specified by the user.

@@ -1,0 +1,348 @@
+{
+    "variable": {
+        "domain_name": [
+            {
+                "description": "Domain name for ACM certificate (Specify in case of using ACM cert) ",
+                "nullable": true,
+                "type": "string",
+                "default": ""
+            }
+        ],
+        "origin_access_control_origin_type": [
+            {
+                "description": "Origin access control origin type.",
+                "nullable": false,
+                "type": "string",
+                "default": "s3"
+            }
+        ],
+        "origin_type": [
+            {
+                "description": "Origin type (e.g., S3, ALB, HTTP).",
+                "nullable": false,
+                "type": "string",
+                "default": "S3"
+            }
+        ],
+        "origin_domain_name": [
+            {
+                "description": "Origin domain name.",
+                "nullable": false,
+                "type": "string",
+                "default": ""
+            }
+        ],
+        "origin_id": [
+            {
+                "description": "Origin ID.",
+                "nullable": false,
+                "type": "string",
+                "default": ""
+            }
+        ],
+        "origin_path": [
+            {
+                "description": "Origin path.",
+                "nullable": true,
+                "type": "string",
+                "default": ""
+            }
+        ],
+        "origin_protocol_policy": [
+            {
+                "description": "Origin protocol policy.",
+                "nullable": false,
+                "type": "string",
+                "default": ""
+            }
+        ],
+        "minimum_ssl_protocol": [
+            {
+                "description": "Minimum SSL protocol.",
+                "nullable": false,
+                "type": "string",
+                "default": ""
+            }
+        ],
+        "http_port": [
+            {
+                "description": "HTTP port.",
+                "nullable": false,
+                "type": "number",
+                "default": 80
+            }
+        ],
+        "https_port": [
+            {
+                "description": "HTTPS port.",
+                "nullable": false,
+                "type": "number",
+                "default": 443
+            }
+        ],
+        "enabled": [
+            {
+                "description": "Whether CloudFront distribution is enabled.",
+                "nullable": false,
+                "type": "bool",
+                "default": true
+            }
+        ],
+        "is_ipv6_enabled": [
+            {
+                "description": "Whether IPv6 is enabled.",
+                "nullable": false,
+                "type": "bool",
+                "default": true
+            }
+        ],
+        "default_root_object": [
+            {
+                "description": "Default root object.",
+                "nullable": true,
+                "type": "string",
+                "default": ""
+            }
+        ],
+        "allowed_methods": [
+            {
+                "description": "Allowed HTTP methods.",
+                "nullable": false,
+                "type": "list(string)",
+                "default": ["GET", "HEAD"]
+            }
+        ],
+        "cached_methods": [
+            {
+                "description": "Cached HTTP methods.",
+                "nullable": false,
+                "type": "list(string)",
+                "default": ["GET", "HEAD"]
+            }
+        ],
+        "query_string": [
+            {
+                "description": "Forward query strings.",
+                "nullable": false,
+                "type": "bool",
+                "default": false
+            }
+        ],
+        "cookies_forward": [
+            {
+                "description": "Forward cookies.",
+                "nullable": false,
+                "type": "string",
+                "default": "none"
+            }
+        ],
+        "compress": [
+            {
+                "description": "Compress responses.",
+                "nullable": false,
+                "type": "bool",
+                "default": true
+            }
+        ],
+        "viewer_protocol_policy": [
+            {
+                "description": "Viewer protocol policy.",
+                "nullable": false,
+                "type": "string",
+                "default": "redirect-to-https"
+            }
+        ],
+        "min_ttl": [
+            {
+                "description": "Minimum TTL.",
+                "nullable": false,
+                "type": "number",
+                "default": 0
+            }
+        ],
+        "default_ttl": [
+            {
+                "description": "Default TTL.",
+                "nullable": false,
+                "type": "number",
+                "default": 86400
+            }
+        ],
+        "max_ttl": [
+            {
+                "description": "Maximum TTL.",
+                "nullable": false,
+                "type": "number",
+                "default": 31536000
+            }
+        ],
+        "minimum_protocol_version": [
+            {
+                "description": "Minimum protocol version.",
+                "nullable": false,
+                "type": "string",
+                "default": "TLSv1.2_2021"
+            }
+        ],
+        "geo_restriction_type": [
+            {
+                "description": "Geo restriction type.",
+                "nullable": false,
+                "type": "string",
+                "default": "none"
+            }
+        ],
+        "aliases": [
+            {
+                "description": "Alternative domain names.",
+                "nullable": true,
+                "type": "list(string)",
+                "default": []
+            }
+        ],
+        "http_version": [
+            {
+                "description": "HTTP version.",
+                "nullable": false,
+                "type": "string",
+                "default": "http2"
+            }
+        ],
+        "ordered_cache_path_pattern": [
+        {
+            "description": "Path pattern for ordered cache behavior.",
+            "nullable": false,
+            "type": "string",
+            "default": ""
+        }
+        ],
+
+        "enable_ordered_cache": [
+        {
+            "description": "Enable ordered cache behavior.",
+            "nullable": false,
+            "type": "bool",
+            "default": false
+        }
+        ],
+
+        "ordered_cache_query_string": [
+        {
+            "description": "Forward query string for ordered cache behavior.",
+            "nullable": false,
+            "type": "bool",
+            "default": false
+        }
+        ],
+
+        "ordered_cache_headers": [
+        {
+            "description": "Headers for ordered cache behavior.",
+            "nullable": false,
+            "type": "list(string)",
+            "default": ["Origin"]
+        }
+        ],
+
+        "ordered_cache_cookies_forward": [
+        {
+            "description": "Cookies forward policy for ordered cache behavior.",
+            "nullable": false,
+            "type": "string",
+            "default": "none"
+        }
+        ],
+
+        "ordered_cache_min_ttl": [
+        {
+            "description": "Minimum TTL for ordered cache behavior.",
+            "nullable": false,
+            "type": "number",
+            "default": 0
+        }
+        ],
+
+        "ordered_cache_default_ttl": [
+        {
+            "description": "Default TTL for ordered cache behavior.",
+            "nullable": false,
+            "type": "number",
+            "default": 86400
+        }
+        ],
+
+        "ordered_cache_max_ttl": [
+        {
+            "description": "Maximum TTL for ordered cache behavior.",
+            "nullable": false,
+            "type": "number",
+            "default": 31536000
+        }
+        ],
+
+        "ordered_cache_compress": [
+        {
+            "description": "Compress objects for ordered cache behavior.",
+            "nullable": false,
+            "type": "bool",
+            "default": false
+        }
+        ],
+
+        "ordered_cache_viewer_protocol_policy": [
+        {
+            "description": "Viewer protocol policy for ordered cache behavior.",
+            "nullable": false,
+            "type": "string",
+            "default": "allow-all"
+        }
+        ],
+        "ordered_cache_allowed_methods": [
+        {
+            "description": "Allowed methods for ordered cache behavior.",
+            "nullable": false,
+            "type": "list(string)",
+            "default": ["GET", "HEAD", "OPTIONS"]
+        }
+        ],
+
+        "ordered_cache_cached_methods": [
+        {
+            "description": "Cached methods for ordered cache behavior.",
+            "nullable": false,
+            "type": "list(string)",
+            "default": ["GET", "HEAD", "OPTIONS"]
+        }
+        ],
+        "cache_policy_id":[
+        {
+            "type": "string",
+            "nullable": true,
+            "description": "The ID of the cache policy to use for the CloudFront distribution"
+        }
+        ],
+        "origin_access_control_name":[
+            {
+                
+               "type": "string",
+               "nullable": false,
+               "description": "The of name origin access control "
+                
+            }
+        ],
+        "use_default_cert":[
+            {
+                "type": "string",
+                "nullable": false,
+                "description": "Flag to use the default CloudFront certificate"
+            }
+        ],
+        "tags": [
+            {
+                "description": "A map of tags to add to all resources",
+                "type": "map(string)",
+                "nullable": true
+            }
+        ]
+    }
+}

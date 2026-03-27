@@ -1,0 +1,27 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Service Bus Topic
+    node:
+        label:
+            static: Service Bus Topic
+            template: ${name}
+        display_type: default
+variables:
+    servicebus_namespace_premium_messaging_partitions:
+        description: The number of messaging partitions for the Service Bus Topic. Only valid for Premium SKU, will be defaulted to 0. Standard namespace defaults to 0
+        options:
+            - 0
+            - 1
+            - 2
+            - 4
+        type: number
+        ui_control: select
+    servicebus_namespace_sku:
+        description: The SKU of the Service Bus Topic.
+        options:
+            - Standard
+            - Basic
+            - Premium
+        type: string
+        ui_control: select

@@ -1,0 +1,9 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Lambda Code Signing Config
+    node:
+        label:
+            static: Lambda Code Signing Config
+            template: ${description}
+        display_type: default

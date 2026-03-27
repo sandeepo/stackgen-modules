@@ -1,0 +1,9 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: DNS - TXT Record
+    node:
+        label:
+            static: DNS - TXT Record
+            template: ${name}
+        display_type: default

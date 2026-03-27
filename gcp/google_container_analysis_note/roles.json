@@ -1,0 +1,38 @@
+[
+    {
+        "value": "roles/containeranalysis.notes.viewer",
+        "label": "Container Analysis Notes Viewer"
+    },
+    {
+        "value": "roles/containeranalysis.notes.editor",
+        "label": "Container Analysis Notes Editor"
+    },
+    {
+        "value": "roles/containeranalysis.notes.admin",
+        "label": "Container Analysis Notes Admin"
+    },
+    {
+        "value": "roles/containeranalysis.vulnerabilityScanner",
+        "label": "Container Analysis Vulnerability Scanner"
+    },
+    {
+        "value": "roles/cloudbuild.builds.viewer",
+        "label": "CloudBuild Builds Viewer"
+    },
+    {
+        "value": "roles/cloudbuild.builds.editor",
+        "label": "CloudBuild Builds Editor"
+    },
+    {
+        "value": "roles/storage.objectViewer",
+        "label": "Storage Object Viewer"
+    },
+    {
+        "value": "roles/storage.objectViewer",
+        "label": "Storage Object Admin"
+    },
+    {
+        "value": "roles/storage.objectViewer",
+        "label": "Storage Object Viewer"
+    }
+]

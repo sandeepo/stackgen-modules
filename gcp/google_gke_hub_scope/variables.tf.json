@@ -1,0 +1,31 @@
+{
+    "variable": {
+        "scope_id": [
+            {
+                "type": "string",
+                "description": "The client-provided identifier of the scope."
+            }
+        ],
+        "namespace_labels": [
+            {
+                "type": "map(string)",
+                "description": " Scope-level cluster namespace labels. For the member clusters bound to the Scope, these labels are applied to each namespace under the Scope. Keys and values must be Kubernetes-conformant.",
+                "nullable": true
+            }
+        ],
+        "labels": [
+            {
+                "type": "map(string)",
+                "description": "Labels for this Scope.",
+                "nullable": true
+            }
+        ],
+        "iam_roles": [
+            {
+                "type": "list(object({role: string, member: string}))",
+                "description": "Defines a binding to be included for this resource.",
+                "nullable": true
+            }
+        ]
+    }
+}

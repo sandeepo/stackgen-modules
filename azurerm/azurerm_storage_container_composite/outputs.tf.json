@@ -1,0 +1,12 @@
+{
+    "output": {
+        "id": {
+            "description": "The value of the id output",
+            "value": "${azurerm_storage_container.this.resource_manager_id}"
+        },
+        "storage_container_id": {
+            "description": "The value of the storage_container_id output",
+            "value": "${azurerm_storage_container.this.id}"
+        }
+    }
+}

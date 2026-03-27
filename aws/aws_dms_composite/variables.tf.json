@@ -1,0 +1,264 @@
+{
+  "variable": {
+    "name": [
+      {
+        "description": "Name prefix for all resources",
+        "type": "string",
+        "nullable": false
+      }
+    ],
+    "subnet_ids": [
+      {
+        "description": "List of subnet IDs for the DMS replication subnet group",
+        "type": "list(string)",
+        "nullable": false
+      }
+    ],
+    "security_group_ids": [
+      {
+        "description": "List of security group IDs to use for the replication instance",
+        "type": "list(string)",
+        "nullable": false
+      }
+    ],
+    "replication_instance_class": [
+      {
+        "description": "The compute and memory capacity of the replication instance",
+        "type": "string",
+        "default": "dms.t3.micro",
+        "nullable": false
+      }
+    ],
+    "allocated_storage": [
+      {
+        "description": "The amount of storage (in gigabytes) to be allocated for the replication instance",
+        "type": "number",
+        "default": 50,
+        "nullable": true
+      }
+    ],
+    "availability_zone": [
+      {
+        "description": "The EC2 Availability Zone that the replication instance will be created in",
+        "type": "string",
+        "default": null,
+        "nullable": true
+      }
+    ],
+    "engine_version": [
+      {
+        "description": "The engine version number of the replication instance",
+        "type": "string",
+        "default": null,
+        "nullable": true
+      }
+    ],
+    "multi_az": [
+      {
+        "description": "Specifies if the replication instance is a multi-az deployment",
+        "type": "bool",
+        "default": false,
+        "nullable": true
+      }
+    ],
+    "publicly_accessible": [
+      {
+        "description": "Specifies the accessibility options for the replication instance",
+        "type": "bool",
+        "default": false,
+        "nullable": true
+      }
+    ],
+    "apply_immediately": [
+      {
+        "description": "Indicates whether the changes should be applied immediately",
+        "type": "bool",
+        "default": false,
+        "nullable": true
+      }
+    ],
+    "auto_minor_version_upgrade": [
+      {
+        "description": "Indicates that minor engine upgrades will be applied automatically",
+        "type": "bool",
+        "default": true,
+        "nullable": true
+      }
+    ],
+    "allow_major_version_upgrade": [
+      {
+        "description": "Allows major version upgrades",
+        "type": "bool",
+        "default": false,
+        "nullable": true
+      }
+    ],
+    "preferred_maintenance_window": [
+      {
+        "description": "The weekly time range during which system maintenance can occur",
+        "type": "string",
+        "default": null,
+        "nullable": true
+      }
+    ],
+    "source_engine_name": [
+      {
+        "description": "The type of database engine for the source endpoint (e.g., mysql, postgres, oracle)",
+        "type": "string",
+        "nullable": false
+      }
+    ],
+    "source_server_name": [
+      {
+        "description": "The host name or IP address of the source database server",
+        "type": "string",
+        "nullable": false
+      }
+    ],
+    "source_port": [
+      {
+        "description": "The port used by the source database engine",
+        "type": "number",
+        "nullable": false
+      }
+    ],
+    "source_database_name": [
+      {
+        "description": "The name of the source database",
+        "type": "string",
+        "nullable": false
+      }
+    ],
+    "source_username": [
+      {
+        "description": "The user name to be used to connect to the source database",
+        "type": "string",
+        "sensitive": true,
+        "nullable": false
+      }
+    ],
+    "source_password": [
+      {
+        "description": "The password to be used to connect to the source database",
+        "type": "string",
+        "sensitive": true,
+        "nullable": false
+      }
+    ],
+    "source_ssl_mode": [
+      {
+        "description": "The SSL mode to use for the source connection",
+        "type": "string",
+        "default": "none",
+        "nullable": true
+      }
+    ],
+    "source_extra_connection_attributes": [
+      {
+        "description": "Additional connection attributes to use for the source database",
+        "type": "string",
+        "default": "",
+        "nullable": true
+      }
+    ],
+    "target_engine_name": [
+      {
+        "description": "The type of database engine for the target endpoint (e.g., mysql, postgres, oracle)",
+        "type": "string",
+        "nullable": false
+      }
+    ],
+    "target_server_name": [
+      {
+        "description": "The host name or IP address of the target database server",
+        "type": "string",
+        "nullable": false
+      }
+    ],
+    "target_port": [
+      {
+        "description": "The port used by the target database engine",
+        "type": "number",
+        "nullable": false
+      }
+    ],
+    "target_database_name": [
+      {
+        "description": "The name of the target database",
+        "type": "string",
+        "nullable": false
+      }
+    ],
+    "target_username": [
+      {
+        "description": "The user name to be used to connect to the target database",
+        "type": "string",
+        "sensitive": true,
+        "nullable": false
+      }
+    ],
+    "target_password": [
+      {
+        "description": "The password to be used to connect to the target database",
+        "type": "string",
+        "sensitive": true,
+        "nullable": false
+      }
+    ],
+    "target_ssl_mode": [
+      {
+        "description": "The SSL mode to use for the target connection",
+        "type": "string",
+        "default": "none",
+        "nullable": true
+      }
+    ],
+    "target_extra_connection_attributes": [
+      {
+        "description": "Additional connection attributes to use for the target database",
+        "type": "string",
+        "default": "",
+        "nullable": true
+      }
+    ],
+    "migration_type": [
+      {
+        "description": "The migration type (full-load, cdc, full-load-and-cdc)",
+        "type": "string",
+        "default": "full-load-and-cdc",
+        "nullable": false
+      }
+    ],
+    "table_mappings": [
+      {
+        "description": "JSON document controlling the mapping of source to target tables",
+        "type": "string",
+        "nullable": false
+      }
+    ],
+    "replication_task_settings": [
+      {
+        "description": "JSON document with replication task settings",
+        "type": "string",
+        "default": null,
+        "nullable": true
+      }
+    ],
+    "start_replication_task": [
+      {
+        "description": "Start the replication task automatically",
+        "type": "bool",
+        "default": false,
+        "nullable": true
+      }
+    ],
+    "tags": [
+      {
+        "description": "A map of tags to assign to the resources",
+        "type": "map(string)",
+        "default": {},
+        "nullable": true
+      }
+    ]
+  }
+}

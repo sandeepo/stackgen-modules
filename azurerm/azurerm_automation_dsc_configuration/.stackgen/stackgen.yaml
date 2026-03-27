@@ -1,0 +1,17 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Automation DSC Configuration
+    node:
+        label:
+            static: Automation DSC Configuration
+            template: ${name}
+        display_type: default
+variables:
+    automation_account_sku:
+        description: The SKU of the automation account in which the automation config is created
+        options:
+            - Basic
+            - Free
+        type: string
+        ui_control: select

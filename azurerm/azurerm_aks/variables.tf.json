@@ -1,0 +1,235 @@
+{
+  "variable": {
+    "ad_role_based_access_managed": [
+      {
+        "default": true,
+        "description": "Should the Azure Active Directory Role Based Access Control be managed by the AKS service?",
+        "nullable": true,
+        "type": "bool"
+      }
+    ],
+    "admin_group_object_ids": [
+      {
+        "description": "The object IDs of the Azure AD groups which should be granted admin access to the Kubernetes Cluster",
+        "nullable": true,
+        "type": "list(string)"
+      }
+    ],
+    "azure_policy_enabled": [
+      {
+        "default": true,
+        "description": "Should Azure Policy be enabled for this Kubernetes Cluster?",
+        "nullable": true,
+        "type": "bool"
+      }
+    ],
+    "azure_rbac_enabled": [
+      {
+        "default": true,
+        "description": "Is Role Based Access Control based on Azure AD enabled?",
+        "nullable": true,
+        "type": "bool"
+      }
+    ],
+    "cluster_name": [
+      {
+        "description": "The name of the Kubernetes Cluster",
+        "nullable": false,
+        "type": "string"
+      }
+    ],
+    "dns_prefix": [
+      {
+        "description": "The DNS prefix specified when creating the managed cluster",
+        "nullable": false,
+        "type": "string"
+      }
+    ],
+    "enable_auto_scaling": [
+      {
+        "default": true,
+        "description": "Should the Kubernetes Node Pool have auto-scaling enabled?",
+        "nullable": true,
+        "type": "bool"
+      }
+    ],
+    "enable_disk_encryption": [
+      {
+        "default": true,
+        "description": "wether to enable disk encryption.",
+        "type": "bool"
+      }
+    ],
+    "http_application_routing_enabled": [
+      {
+        "default": false,
+        "description": "Should HTTP application routing be enabled for this Kubernetes Cluster?",
+        "nullable": true,
+        "type": "bool"
+      }
+    ],
+    "create_log_analytics_workspace_id": [
+      {
+        "description": "Wether to create the ID of the Log Analytics Workspace to use for the OMS Agent",
+        "nullable": true,
+        "type": "bool",
+        "default": true
+      }
+    ],
+    "max_count": [
+      {
+        "default": 3,
+        "description": "The maximum number of nodes which should exist in this Node Pool. If specified this must be between 1 and 1000.",
+        "nullable": true,
+        "type": "number"
+      }
+    ],
+    "min_count": [
+      {
+        "default": 1,
+        "description": "The minimum number of nodes which should exist in this Node Pool. If specified this must be between 1 and 1000.",
+        "nullable": true,
+        "type": "number"
+      }
+    ],
+    "network_mode": [
+      {
+        "description": "Network mode to be used with Azure CNI",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "network_plugin": [
+      {
+        "description": "The network plugin to use for networking",
+        "default": "azure",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "network_policy": [
+      {
+        "description": "Network policy to be used with Azure CNI",
+        "nullable": true,
+        "type": "string",
+        "default": "azure"
+      }
+    ],
+    "node_count": [
+      {
+        "default": 2,
+        "description": "The initial number of nodes which should exist in this Node Pool. If specified this must be between 1 and 1000 and between min_count and max_count.",
+        "type": "number"
+      }
+    ],
+    "node_labels": [
+      {
+        "description": "A mapping of Kubernetes Node Labels which should be applied to the default Node Pool",
+        "nullable": true,
+        "type": "map(string)"
+      }
+    ],
+    "node_pool_name": [
+      {
+        "description": "The name which should be used for the default Kubernetes Node Pool.",
+        "nullable": false,
+        "type": "string"
+      }
+    ],
+    "private_cluster_enabled": [
+      {
+        "default": true,
+        "description": "Should this Kubernetes Cluster have its API server only exposed on internal IP addresses?",
+        "nullable": true,
+        "type": "bool"
+      }
+    ],
+    "vm_size": [
+      {
+        "default": "Standard_DS2_v2",
+        "description": "The size of the Virtual Machine which should be used for the default Kubernetes Node Pool.",
+        "nullable": false,
+        "type": "string"
+      }
+    ],
+    "kubernetes_version": [
+      {
+        "default": "1.27",
+        "description": "Version of Kubernetes specified when creating the AKS managed cluster.AKS does not require an exact patch version to be specified, minor version aliases such as 1.22 are also supported.",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "enable_load_balancer": [
+      {
+        "default": false,
+        "description": "Should the Kubernetes Service be exposed using an Azure Load Balancer?",
+        "nullable": true,
+        "type": "bool"
+      }
+    ],
+    "load_balancer_sku": [
+      {
+        "default": "standard",
+        "description": "The SKU of the Load Balancer which should be used for this Kubernetes Cluster.",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "outbound_ports_allocated": [
+      {
+        "description": "Number of desired SNAT port for each VM in the clusters load balancer. Must be between 0 and 64000 inclusive. Defaults to 0",
+        "nullable": true,
+        "type": "number",
+        "default": 0
+      }
+    ],
+    "managed_outbound_ip_count": [
+      {
+        "description": "Count of desired managed outbound IPs for the cluster load balancer. Must be between 1 and 100 inclusive.",
+        "nullable": true,
+        "type": "number"
+      }
+    ],
+    "outbound_ip_address_ids": [
+      {
+        "description": "The ID of the Public IP Addresses which should be used for outbound communication for the cluster load balancer.",
+        "nullable": true,
+        "type": "list(string)"
+      }
+    ],
+    "outbound_ip_prefix_ids": [
+      {
+        "description": "The ID of the Public IP Prefixes which should be used for outbound communication for the cluster load balancer.",
+        "nullable": true,
+        "type": "list(string)"
+      }
+    ],
+    "proximity_placement_group_id": [
+      {
+        "description": "The ID of the Proximity Placement Group which should be used for this Kubernetes Cluster.",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "aks_subnet_id": [
+      {
+        "description": "The ID of the Subnet where the AKS managed cluster should be deployed",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "resource_group_name": [
+      {
+        "type": "string",
+        "description": "Name of the resource group that this resource will be created in."
+      }
+    ],
+    "location": [
+      {
+        "type": "string",
+        "description": "Location that this resource will be created in. (e.g. eastus2, southeastasia)"
+      }
+    ]
+  }
+}

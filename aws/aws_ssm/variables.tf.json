@@ -1,0 +1,67 @@
+{
+    "variable": {
+      "parameter_name": [
+        {
+          "description": "The name of the ssm  parameter",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "parameter_type": [
+        {
+          "description": "The type of the parameter. Valid types are String, StringList and SecureString.",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "parameter_value": [
+        {
+          "description": "The value of the parameter.",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "parameter_tier": [
+        {
+          "description": "Parameter tier to assign to the parameter. If not specified, will use the default parameter tier for the region.",
+          "default": "Standard",
+          "type": "string"
+        }
+      ],
+      "parameter_description": [
+        {
+          "description": "Description of the parameter.",
+          "nullable": true,
+          "type": "string"
+        }
+      ],
+      "parameter_data_type": [
+        {
+          "description": "Data type of the parameter.",
+          "nullable": true,
+          "type": "string"
+        }
+      ],
+      "parameter_pattern": [
+        {
+          "description": "Regular expression used to validate the parameter value.",
+          "nullable": true,
+          "type": "string"
+        }
+      ],
+      "parameter_key_id": [
+        {
+          "description": "KMS key ID or ARN for encrypting a SecureString.",
+          "nullable": true,
+          "type": "string"
+        }
+      ],
+      "tags": [
+        {
+          "type": "map(string)",
+          "description": "Map of tags to assign to the object.",
+          "nullable": true
+        }
+      ]
+    }
+}

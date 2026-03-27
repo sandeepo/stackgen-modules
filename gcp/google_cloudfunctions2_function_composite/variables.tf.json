@@ -1,0 +1,200 @@
+{
+    "variable": {
+        "name": [
+            {
+                "type": "string",
+                "description": "The name of the function",
+                "nullable": false
+            }
+        ],
+        "location": [
+            {
+                "type": "string",
+                "description": "The location of the function"
+            }
+        ],
+        "description": [
+            {
+                "type": "string",
+                "description": "The description of the function",
+                "nullable": true
+            }
+        ],
+        "runtime": [
+            {
+                "type": "string",
+                "description": "The runtime of the function",
+                "nullable": false
+            }
+        ],
+        "entry_point": [
+            {
+                "type": "string",
+                "description": "The entry point of the function",
+                "nullable": false
+            }
+        ],
+        "environment_variables": [
+            {
+                "type": "map(string)",
+                "description": "The environment variables of the function",
+                "nullable": true
+            }
+        ],
+        "source_type": [
+            {
+                "type": "string",
+                "description": "The source type of the function"
+            }
+        ],
+        "bucket": [
+            {
+                "type": "string",
+                "description": "The bucket name of the function. Required if Source Type is selected as `Storage Bucket`",
+                "nullable": true,
+                "default": ""
+            }
+        ],
+        "object": [
+            {
+                "type": "string",
+                "description": "The object name of the function",
+                "nullable": true,
+                "default": ""
+            }
+        ],
+        "repo_name": [
+            {
+                "type": "string",
+                "description": "The source code repo of the function code. Required if Source Type is selected as `Google Source Repository`",
+                "nullable": true,
+                "default": ""
+            }
+        ],
+        "dir": [
+            {
+                "type": "string",
+                "description": "Directory, relative to the source root, in which to run the build.",
+                "nullable": true
+            }
+        ],
+        "branch_name": [
+            {
+                "type": "string",
+                "description": "The source code repo branch of the function code",
+                "nullable": true,
+                "default": ""
+            }        
+        ],
+        "max_instance_count": [
+            {
+                "type": "number",
+                "description": "The limit on the maximum number of function instances that may coexist at a given time.",
+                "nullable": true
+            }
+        ],
+        "min_instance_count": [
+            {
+                "type": "number",
+                "description": " The limit on the minimum number of function instances that may coexist at a given time.",
+                "nullable": true
+            }
+        ],
+        "available_memory": [
+            {
+                "type": "string",
+                "description": "The amount of memory available for a function. Defaults to 256M. Supported units are k, M, G, Mi, Gi. If no unit is supplied the value is interpreted as bytes",
+                "nullable": true,
+                "default": "256M"
+            }
+        ],
+        "timeout_seconds": [
+            {
+                "type": "number",
+                "description": "The timeout of the function in seconds.",
+                "nullable": true,
+                "default": "60"
+            }
+        ],
+        "max_instance_request_concurrency": [
+            {
+                "type": "number",
+                "description": " Sets the maximum number of concurrent requests that each instance can receive",
+                "nullable": true,
+                "default": 1
+            }
+        ],
+        "available_cpu": [
+            {
+                "type": "string",
+                "description": "The number of CPUs used in a single container instance.",
+                "nullable": true
+            }
+        ],
+        "cloudfunction_env_vars": [
+            {
+                "type": "map(string)",
+                "description": "Environment variables that shall be available during function execution.",
+                "nullable": true
+            }
+        ],
+        "ingress_settings": [
+            {
+                "type": "string",
+                "description": "The ingress settings of the function",
+                "nullable": true,
+                "default": "ALLOW_INTERNAL_AND_GCLB"
+            }
+        ],
+        "service_account_email": [
+            {
+                "type": "string",
+                "description": "The service account email of the function. Will be used for both the configuration and event triggers.",
+                "nullable": true
+            }
+        ],
+        "trigger_region": [
+            {
+                "type": "string",
+                "description": "The region that the trigger will be in. The trigger will only receive events originating in this region. It can be the same region as the function, a different region or multi-region, or the global region. If not provided, defaults to the same region as the function.",
+                "nullable": true
+            }
+        ],
+        "event_type": [
+            {
+                "type": "string",
+                "description": "Required for trigger creation. The type of event to observe.",
+                "nullable": true
+            }
+        ],
+        "pubsub_topic": [
+            {
+                "type": "string",
+                "description": "The name of a Pub/Sub topic in the same project that will be used as the transport topic for the event delivery.",
+                "nullable": true
+            }
+        ],
+        "retry_policy": [
+            {
+                "type": "string",
+                "description": "Describes the retry policy in case of function's execution failure. Retried execution is charged as any other execution.",
+                "nullable": true
+            }
+        ],
+        "event_filters": [
+            {
+                "type": "list(object({attribute: string, value: string}))",
+                "description": "Criteria used to filter events.",
+                "default": [],
+                "nullable": true
+            }
+        ],
+        "iam_roles": [
+            {
+                "type": "list(object({role: string, member: string}))",
+                "description": "Defines a binding to be included for this resource.",
+                "nullable": true
+            }
+        ]
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "variable": {
+        "secret_id": [
+            {
+                "type": "string",
+                "description": "This must be unique within the project."
+            }
+        ],
+        "replicas": [
+            {
+                "type": "list(object({location: string, kms_key_name: optional(string)}))",
+                "description": "The list of Replicas for this Secret. The Secret will be replicated to the regions specified by the user."
+            }
+        ],
+        "iam_roles": [
+            {
+                "type": "list(object({role: string, member: string}))",
+                "description": "Defines a binding to be included for this resource.",
+                "nullable": true
+            }
+        ]
+    }
+}

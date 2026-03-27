@@ -1,0 +1,12 @@
+{
+    "output": {
+        "id": {
+            "description": "The value of the id output",
+            "value": "${azurerm_key_vault.this.id}"
+        },
+        "name": {
+            "description": "The value of the name output",
+            "value": "${azurerm_key_vault.this.name}"
+        }
+    }
+}

@@ -1,0 +1,9 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Event Grid Topic
+    node:
+        label:
+            static: Event Grid Topic
+            template: ${eventgrid_topic_name}
+        display_type: default

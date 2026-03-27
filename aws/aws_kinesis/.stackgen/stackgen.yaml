@@ -1,0 +1,58 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Kinesis
+    node:
+        label:
+            static: Kinesis
+            template: ${name}
+        display_type: default
+variables:
+    encryption_type:
+        description: The encryption type to use.
+        options:
+            - NONE
+            - KMS
+        type: string
+        ui_control: select
+    enforce_consumer_deletion:
+        description: A boolean that indicates all registered consumers should be deregistered from the stream so that the stream can be destroyed without error.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    shard_level_metrics:
+        description: A list of shard-level CloudWatch metrics which can be enabled for the stream.
+        options:
+            - IncomingBytes
+            - IncomingRecords
+            - IteratorAgeMilliseconds
+            - OutgoingBytes
+            - OutgoingRecords
+            - ReadProvisionedThroughputExceeded
+            - WriteProvisionedThroughputExceeded
+        type: list(string)
+        ui_control: select
+    stream_mode:
+        description: Specifies the capacity mode of the stream.
+        options:
+            - PROVISIONED
+            - ON_DEMAND
+        type: string
+        ui_control: select
+variable_groups:
+    - label: Stream configuration
+      variables:
+        - name
+        - stream_mode
+        - retention_period
+        - encryption_type
+    - label: Sharding configuration
+      variables:
+        - shard_count
+        - shard_level_metrics
+    - label: Stream Consumer configuration
+      variables:
+        - stream_consumer_name
+        - enforce_consumer_deletion

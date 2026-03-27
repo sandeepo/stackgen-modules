@@ -1,0 +1,26 @@
+[
+    {
+        "value": "roles/artifactregistry.reader",
+        "label": "Artifact Registry Reader"
+    },
+    {
+        "value": "roles/artifactregistry.writer",
+        "label": "Artifact Registry Writer"
+    },
+    {
+        "value": "roles/artifactregistry.admin",
+        "label": "Artifact Registry Admin"
+    },
+    {
+        "value": "roles/storage.objectViewer",
+        "label": "Storage Object Viewer"
+    },
+    {
+        "value": "roles/storage.objectCreator",
+        "label": "Storage Object Creator"
+    },
+    {
+        "value": "roles/storage.objectCreator",
+        "label": "Storage Object Admin"
+    }
+]

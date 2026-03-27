@@ -1,0 +1,9 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: DNS - MX Record
+    node:
+        label:
+            static: DNS - MX Record
+            template: ${name}
+        display_type: default

@@ -1,0 +1,12 @@
+{
+    "output": {
+        "cosmosdb_postgresql_cluster_id": {
+            "description": "The value of the cosmosdb_postgresql_cluster_id output",
+            "value": "${azurerm_cosmosdb_postgresql_cluster.this.id}"
+        },
+        "cosmosdb_postgresql_firewall_rule_id": {
+            "description": "The value of the cosmosdb_postgresql_firewall_rule_id output",
+            "value": "${azurerm_cosmosdb_postgresql_firewall_rule.this[*].id}"
+        }
+    }
+}

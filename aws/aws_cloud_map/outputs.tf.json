@@ -1,0 +1,24 @@
+{
+    "output": {
+        "arn": {
+            "description": "The ARN assigned by Amazon Route 53 to the private DNS namespace.",
+            "value": "${aws_service_discovery_private_dns_namespace.ecs_cloud_map_namespace.arn}"
+        },
+        "cloud_map_namespace_id": {
+            "description": "The ID of the created Cloud Map private DNS namespace.",
+            "value": "${aws_service_discovery_private_dns_namespace.ecs_cloud_map_namespace.id}"
+        },
+        "cloud_map_service_id": {
+            "description": "The ID of the created Cloud Map service.",
+            "value": "${aws_service_discovery_service.ecs_cloud_map_namespace.id}"
+        },
+        "cloud_map_service_name": {
+            "description": "The name of the created Cloud Map service.",
+            "value": "${aws_service_discovery_service.ecs_cloud_map_namespace.name}"
+        },
+        "vpc_id": {
+            "description": "vpc id for cloud map ",
+            "value": "${aws_service_discovery_private_dns_namespace.ecs_cloud_map_namespace.vpc}"
+        }
+    }
+}

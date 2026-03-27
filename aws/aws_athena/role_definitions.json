@@ -1,0 +1,79 @@
+[
+    {
+        "name": "Reader",
+        "resource_type": "aws_athena",
+        "description": "Get/List the catalogs, databases, tables, named queries, workgroups and query execution and results",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "athena:GetQueryExecution",
+                        "athena:GetQueryResults",
+                        "athena:GetQueryResultsStream",
+                        "athena:ListQueryExecutions",
+                        "athena:BatchGetQueryExecution",
+                        "athena:GetWorkGroup",
+                        "athena:ListWorkGroups",
+                        "athena:GetNamedQuery",
+                        "athena:ListNamedQueries",
+                        "athena:BatchGetNamedQuery",
+                        "athena:GetCatalogs",
+                        "athena:GetDatabase",
+                        "athena:ListDatabases",
+                        "athena:GetTable",
+                        "athena:ListTableMetadata"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Writer",
+        "resource_type": "aws_athena",
+        "description": "Start/Stop Query Execution and create/delete Workgroups and Named Queries",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "athena:StartQueryExecution",
+                        "athena:StopQueryExecution",
+                        "athena:CreateWorkGroup",
+                        "athena:DeleteWorkGroup",
+                        "athena:UpdateWorkGroup",
+                        "athena:CreateNamedQuery",
+                        "athena:DeleteNamedQuery"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Admin",
+        "resource_type": "aws_athena",
+        "description": "Grants all permissions",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "athena:*"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    }
+]

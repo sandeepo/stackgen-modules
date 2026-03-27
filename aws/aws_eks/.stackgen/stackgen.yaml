@@ -1,0 +1,142 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: EKS Cluster
+    node:
+        label:
+            static: EKS Cluster
+            template: ${name}
+        display_type: default
+variables:
+    access_config:
+        attributes:
+            authentication_mode:
+                label: Authentication Mode
+                options:
+                    - CONFIG_MAP
+                    - API
+                    - API_AND_CONFIG_MAP
+                type: string
+                ui_control: select
+                validation:
+                    dataType: string
+                    required: false
+            bootstrap_cluster_creator_admin_permissions:
+                label: Bootstrap Cluster Creator Admin Permissions
+                options:
+                    - true
+                    - false
+                type: bool
+                ui_control: select
+                validation:
+                    dataType: bool
+                    required: false
+        description: Configuration block for the access config associated with your cluster.
+    endpoint_private_access:
+        description: Whether the Amazon EKS private API server endpoint is enabled.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    endpoint_public_access:
+        description: Whether the Amazon EKS private API server endpoint is enabled.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    kubernetes_network_config:
+        attributes:
+            ip_family:
+                label: IP Family
+                options:
+                    - ipv4
+                    - ipv6
+                type: string
+                ui_control: select
+                validation:
+                    dataType: string
+                    required: false
+            service_ipv4_cidr:
+                label: Service IPv4 CIDR
+                type: string
+                validation:
+                    dataType: string
+                    required: false
+        description: Configuration block with kubernetes network configuration for the cluster. If removed, Terraform will only perform drift detection if a configuration value is provided.
+    outpost_config:
+        attributes:
+            control_plane_instance_type:
+                label: Control Place Instance Type
+                options:
+                    - m5.large
+                    - m5.xlarge
+                    - m5.2xlarge
+                    - m5d.large
+                    - m5d.xlarge
+                    - m5d.2xlarge
+                    - c5.large
+                    - c5.xlarge
+                    - c5.2xlarge
+                    - c5d.large
+                    - c5d.xlarge
+                    - c5d.2xlarge
+                    - r5.large
+                    - r5.xlarge
+                    - r5.2xlarge
+                    - r5d.large
+                    - r5d.xlarge
+                    - r5d.2xlarge
+                    - g4dn.large
+                    - g4dn.xlarge
+                    - g4dn.2xlarge
+                    - i3en.large
+                    - i3en.xlarge
+                    - i3en.2xlarge
+                type: string
+                ui_control: select
+                validation:
+                    dataType: string
+                    required: true
+            group_name:
+                label: Group Name
+                type: string
+                validation:
+                    dataType: string
+                    required: false
+            outpost_arn:
+                label: Outpost ARN
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+        description: Configuration block representing the configuration of your local Amazon EKS cluster on an AWS Outpost. This block isn't available for creating Amazon EKS clusters on the AWS cloud.
+variable_groups:
+    - label: Required
+      variables:
+        - name
+        - role_arn
+        - subnet_ids
+    - label: Optional
+      variables:
+        - tags
+        - eks_version
+        - enabled_cluster_log_types
+        - endpoint_private_access
+        - endpoint_public_access
+        - public_access_cidrs
+        - security_group_ids
+    - label: Access Config
+      variables:
+        - access_config
+    - label: Encryption Config
+      variables:
+        - encryption_provider_key_arn
+    - label: Outpost Config
+      variables:
+        - outpost_config
+    - label: Kubernetes Network Config
+      variables:
+        - kubernetes_network_config
+        - region

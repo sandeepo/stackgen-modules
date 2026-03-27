@@ -1,0 +1,12 @@
+{
+    "output": {
+        "id": {
+            "description": "The value of the id output",
+            "value": "${aws_apigatewayv2_integration.this.id}"
+        },
+        "route_id": {
+            "description": "The value of the route_id output",
+            "value": "${aws_apigatewayv2_route.api_gw.id}"
+        }
+    }
+}

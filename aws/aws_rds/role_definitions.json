@@ -1,0 +1,84 @@
+[
+    {
+        "name": "Reader",
+        "resource_type": "aws_rds",
+        "description": "Read various database elements and events",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "rds:DescribeDBInstances",
+                        "rds:DescribeDBSnapshots",
+                        "rds:DescribeDBClusters",
+                        "rds:DescribeDBSubnetGroups",
+                        "rds:DescribeDBClusterSnapshots",
+                        "rds:DescribeDBParameterGroups",
+                        "rds:DescribeDBParameters",
+                        "rds:DescribeDBEngineVersions",
+                        "rds:DescribeEvents",
+                        "rds:DescribeEventSubscriptions"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Writer",
+        "resource_type": "aws_rds",
+        "description": "Create/Delete/Update various database elements, restore instances and clusters from snapshots",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "rds:CreateDBInstance",
+                        "rds:DeleteDBInstance",
+                        "rds:ModifyDBInstance",
+                        "rds:RebootDBInstance",
+                        "rds:CreateDBSnapshot",
+                        "rds:DeleteDBSnapshot",
+                        "rds:RestoreDBInstanceFromDBSnapshot",
+                        "rds:CreateDBCluster",
+                        "rds:DeleteDBCluster",
+                        "rds:ModifyDBCluster",
+                        "rds:StartDBCluster",
+                        "rds:StopDBCluster",
+                        "rds:CreateDBClusterSnapshot",
+                        "rds:DeleteDBClusterSnapshot",
+                        "rds:RestoreDBClusterFromSnapshot",
+                        "rds:CreateDBSubnetGroup",
+                        "rds:DeleteDBSubnetGroup"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Admin",
+        "resource_type": "aws_rds",
+        "description": "Allows all actions",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "rds:*"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    }
+]

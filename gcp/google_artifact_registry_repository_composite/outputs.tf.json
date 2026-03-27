@@ -1,0 +1,28 @@
+{
+    "output": {
+        "create_time": {
+            "description": "The time when the repository was created.",
+            "value": "${google_artifact_registry_repository.this.create_time}"
+        },
+        "effective_labels": {
+            "description": "All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Terraform, other clients and services.",
+            "value": "${google_artifact_registry_repository.this.effective_labels}"
+        },
+        "id": {
+            "description": "an identifier for the resource with format projects/{{project}}/locations/{{location}}/repositories/{{repository_id}}",
+            "value": "${google_artifact_registry_repository.this.id}"
+        },
+        "name": {
+            "description": "The name of the repository, for example: \"repo1\"",
+            "value": "${google_artifact_registry_repository.this.name}"
+        },
+        "terraform_labels": {
+            "description": "The combination of labels configured directly on the resource and default labels configured on the provider.",
+            "value": "${google_artifact_registry_repository.this.terraform_labels}"
+        },
+        "update_time": {
+            "description": "The time when the repository was last updated.",
+            "value": "${google_artifact_registry_repository.this.update_time}"
+        }
+    }
+}

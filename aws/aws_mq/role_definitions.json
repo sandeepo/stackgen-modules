@@ -1,0 +1,75 @@
+[
+    {
+        "name": "Reader",
+        "resource_type": "aws_mq",
+        "description": "Read brokers, configurations and users",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "mq:DescribeBroker",
+                        "mq:ListBrokers",
+                        "mq:DescribeConfiguration",
+                        "mq:DescribeConfigurationRevision",
+                        "mq:DescribeUser",
+                        "mq:ListUsers",
+                        "mq:ListConfigurations",
+                        "mq:ListConfigurationRevisions"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Writer",
+        "resource_type": "aws_mq",
+        "description": "Create/Delete/Update brokers, configurations and users",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "mq:CreateBroker",
+                        "mq:UpdateBroker",
+                        "mq:RebootBroker",
+                        "mq:DeleteBroker",
+                        "mq:CreateConfiguration",
+                        "mq:UpdateConfiguration",
+                        "mq:DeleteConfiguration",
+                        "mq:CreateUser",
+                        "mq:UpdateUser",
+                        "mq:DeleteUser"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Admin",
+        "resource_type": "aws_mq",
+        "description": "Allows all actions",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "mq:*"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    }
+]

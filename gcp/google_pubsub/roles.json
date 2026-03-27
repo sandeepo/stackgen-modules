@@ -1,0 +1,30 @@
+[
+    {
+        "value": "roles/pubsub.viewer",
+        "label": "PubSub Viewer"
+    },
+    {
+        "value": "roles/pubsub.subscriber",
+        "label": "PubSub Subscriber"
+    },
+    {
+        "value": "roles/pubsub.editor",
+        "label": "PubSub Editor"
+    },
+    {
+        "value": "roles/pubsub.publisher",
+        "label": "PubSub Publisher"
+    },
+    {
+        "value": "roles/pubsub.admin",
+        "label": "PubSub Admin"
+    },
+    {
+        "value": "roles/pubsub.messagePuller",
+        "label": "PubSub Message Puller"
+    },
+    {
+        "value": "roles/Viewer",
+        "label": "General Viewer"
+    }
+]

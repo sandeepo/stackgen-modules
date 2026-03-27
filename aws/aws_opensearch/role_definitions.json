@@ -1,0 +1,66 @@
+[
+    {
+        "name": "Reader",
+        "resource_type": "aws_opensearch",
+        "description": "Read domain",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "es:DescribeDomain",
+                        "es:DescribeDomains",
+                        "es:DescribeDomainConfig",
+                        "es:ListDomainNames",
+                        "es:ListDomainNamesByRegion"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Writer",
+        "resource_type": "aws_opensearch",
+        "description": "Create/Delete/Update domain",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "es:CreateDomain",
+                        "es:DeleteDomain",
+                        "es:UpdateDomainConfig",
+                        "es:UpgradeDomain"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Admin",
+        "resource_type": "aws_opensearch",
+        "description": "Allows all actions",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "es:*"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    }
+]

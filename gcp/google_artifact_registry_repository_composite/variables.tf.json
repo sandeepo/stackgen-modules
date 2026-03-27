@@ -1,0 +1,37 @@
+{
+    "variable": {
+        "repository_id": [
+            {
+                "type": "string",
+                "description": "The last part of the repository name, for example: \"repo1\""
+            }
+        ],
+        "format": [
+            {
+                "type": "string",
+                "description": "The format of packages that are stored in the repository."
+            }
+        ],
+        "location": [
+            {
+                "type": "string",
+                "description": "The name of the location this repository is located in.",
+                "nullable": true
+            }
+        ],
+        "description": [
+            {
+                "type": "string",
+                "description": "The user-provided description of the repository.",
+                "nullable": true
+            }
+        ],
+        "iam_roles": [
+            {
+                "type": "list(object({role: string, member: string}))",
+                "description": "Defines a binding to be included for this resource.",
+                "nullable": true
+            }
+        ]
+    }
+}

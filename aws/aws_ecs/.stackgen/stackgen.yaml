@@ -1,0 +1,85 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: ECS Service
+    node:
+        label:
+            static: ECS Service
+            template: ${ecs_service_name}
+        display_type: default
+variables:
+    cpu_architecture:
+        description: CPU architecture of the ECS task
+        options:
+            - X86_64
+            - ARM64
+        type: string
+        ui_control: select
+    create_ingress_alb:
+        description: Whether to create an ALB with ingress to the ECS service
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    internal_alb:
+        description: Whether the ALB should be internal
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    network_mode:
+        description: Docker networking mode to use for the containers in the task.
+        options:
+            - awsvpc
+            - bridge
+            - host
+            - none
+        type: string
+        ui_control: select
+    operating_system:
+        description: Operating System to be used. If windows os is used then set network mode as awsvpc and cpu architecture as X86_64
+        options:
+            - LINUX
+            - WINDOWS_SERVER_2019_CORE
+            - WINDOWS_SERVER_2019_FULL
+            - WINDOWS_SERVER_2022_CORE
+            - WINDOWS_SERVER_2022_FULL
+        type: string
+        ui_control: select
+    protocol:
+        description: Protocol to use for the ALB listener
+        options:
+            - HTTP
+            - HTTPS
+        type: string
+        ui_control: select
+variable_groups:
+    - label: Cluster configuration
+      variables:
+        - ecs_cluster_name
+    - label: Service configuration
+      variables:
+        - ecs_service_name
+        - ecs_service_desired_count
+        - create_ingress_alb
+    - label: Task definition
+      variables:
+        - ecs_task_container_cpu
+        - ecs_task_container_memory
+        - ecs_task_container_name
+        - ecs_task_container_port
+        - environment_variables
+        - ecs_task_image_url
+        - task_role_arn
+        - internal_alb
+        - cpu_architecture
+        - operating_system
+        - health_check_path
+    - label: Networking
+      variables:
+        - network_mode
+        - private_subnet_ids
+        - public_subnet_ids
+        - protocol

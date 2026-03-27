@@ -1,0 +1,96 @@
+{
+  "variable": {
+    "namespace_name": [
+      {
+        "description": "Name of the EventHub Namespace.",
+        "type": "string"
+      }
+    ],
+    "eventhubs": [
+      {
+        "type": "list(object({name: string, partition_count: number, message_retention: number, capture_descriptions: list(object({encoding: string, interval_in_seconds: number, size_limit_in_bytes: number, skip_empty_archives: bool, destinations: list(object({name: string, archive_name_format: string, blob_container_name: string, storage_account_id: string}))}))}))",
+        "description": "Create one or more eventhubs"
+      }
+    ],
+    "sku": [
+      {
+        "default": "Standard",
+        "description": "Defines tier to use.",
+        "type": "string"
+      }
+    ],
+    "auto_inflate_enabled": [
+      {
+        "nullable": true,
+        "description": "Should auto inflate be enabled.",
+        "type": "bool"
+      }
+    ],
+    "capacity": [
+      {
+        "type": "number",
+        "default": 1,
+        "description": "Specifies the Capacity / Throughput Units for a Standard SKU namespace.",
+        "nullable": true
+      }
+    ],
+    "maximum_throughput_units": [
+      {
+        "type": "number",
+        "description": "Specifies the maximum number of throughput units when Auto Inflate is Enabled. Valid values range from 1 - 20.",
+        "nullable": true
+      }
+    ],
+    "tags": [
+      {
+        "type": "map(string)",
+        "description": "A mapping of tags to assign to the resource.",
+        "nullable": true
+      }
+    ],
+    "network_rulesets": [
+      {
+        "type": "list(object({default_action: string, ip_rules: list(object({ip_mask: string})), virtual_network_rules: list(object({subnet_id: string}))}))",
+        "description": "Defines network rulesets for the Event Hub Namespace",
+        "nullable": true,
+        "default": []
+      }
+    ],
+    "namespace_authorization_rules": [
+      {
+        "type": "list(object({name: string, listen: bool, send: bool, manage: bool}))",
+        "description": "Defines Namespace Authorization Rules for this EventHub's Namespace",
+        "nullable": true,
+        "default": []
+      }
+    ],
+    "eventhub_authorization_rules": [
+      {
+        "type": "list(object({name: string, listen: bool, send: bool, manage: bool, eventhub_name: string}))",
+        "description": "Defines Namespace Authorization Rules for this EventHub",
+        "nullable": true,
+        "default": []
+      }
+    ],
+    "consumer_groups": [
+      {
+        "type": "list(object({name: string, user_metadata: string, eventhub_name: string}))",
+        "description": "List of consumer groups to be created.",
+        "nullable": true,
+        "default": []
+      }
+    ],
+    "resource_group_name": [
+      {
+        "type": "string",
+        "description": "Name of the resource group that this resource will be created in."
+      }
+    ],
+    "location": [
+      {
+        "type": "string",
+        "description": "Location that this resource will be created in. (e.g. eastus2, southeastasia)"
+      }
+    ]
+  }
+}

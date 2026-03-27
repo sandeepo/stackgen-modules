@@ -1,0 +1,156 @@
+{
+    "variable": {
+        "enable_deletion_protection": [
+            {
+                "default": false,
+                "description": "If true, deletion of the load balancer will be disabled",
+                "type": "bool",
+                "nullable": true
+            }
+        ],
+        "internal": [
+            {
+                "default": false,
+                "description": "Whether the ALB should be internal",
+                "type": "bool",
+                "nullable": true
+            }
+        ],
+        "load_balancer_type": [
+            {
+                "default": "application",
+                "description": "The type of load balancer to create. Possible values are application or network",
+                "type": "string",
+                "nullable": true
+            }
+        ],
+        "name": [
+            {
+                "description": "Name of the load balancer",
+                "type": "string",
+                "nullable": true
+            }
+        ],
+        "security_groups": [
+            {
+                "description": "List of security group IDs to assign to the load balancer",
+                "type": "list(string)",
+                "nullable": true
+            }
+        ],
+        "subnets": [
+            {
+                "description": "List of subnet IDs where the load balancer will be deployed",
+                "type": "list(string)",
+                "nullable": true
+            }
+        ],
+        "tags": [
+            {
+                "default": {},
+                "description": "A map of tags to add to all resources",
+                "type": "map(string)",
+                "nullable": true
+            }
+        ],
+        "enable_http2":[
+            {
+                "default": true,
+                "description": "If true, the LB will support HTTP/2",
+                "type": "bool",
+                "nullable": true
+            }
+        ],
+        "access_logs": [
+            {
+                "description": "Configuration block for access logs",
+                "type": "list(object({bucket: string, prefix: string, enabled: bool}))",
+                "nullable": true
+            }
+        ],
+        "connection_logs": [
+            {
+                "description": "Configuration block for connection logs",
+                "type": "list(object({bucket: string, prefix: string, enabled: bool}))",
+                "nullable": true
+            }
+        ],
+        "enable_cross_zone_load_balancing": [
+            {
+                "description": "If true, cross-zone load balancing will be enabled",
+                "type": "bool",
+                "nullable": true
+            }
+        ],
+        "listener_port": [
+            {
+                "description": "Port on which the load balancer is listening. Not valid for Gateway Load Balancers.",
+                "type": "number",
+                "nullable": true
+            }
+        ],
+        "listener_protocol": [
+            {
+                "description": "Protocol for connections from clients to the load balancer. For Application Load Balancers, valid values are HTTP and HTTPS, with a default of HTTP. For Network Load Balancers, valid values are TCP, TLS, UDP, and TCP_UDP. Not valid to use UDP or TCP_UDP if dual-stack mode is enabled.",
+                "type": "string",
+                "nullable": true
+            }
+        ],
+        "target_group_name": [
+            {
+                "description": " Name of the target group. If omitted, Terraform will assign a random, unique name",
+                "type": "string",
+                "nullable": true
+            }
+        ],
+        "target_group_port": [
+            {
+                "description": "T Port on which targets receive traffic, unless overridden when registering a specific target. Required when target_type is instance, ip or alb. Does not apply when target_type is lambda",
+                "type": "number",
+                "nullable": true
+            }
+        ],
+        "target_group_protocol": [
+            {
+                "description": "Protocol to use for routing traffic to the targets. Should be one of GENEVE, HTTP, HTTPS, TCP, TCP_UDP, TLS, or UDP. Required when target_type is instance, ip, or alb. Does not apply when target_type is lambda.",
+                "type": "string",
+                "nullable": true
+            }
+        ],
+        "target_group_protocol_version": [
+            {
+                "description": "Only applicable when protocol is HTTP or HTTPS. The protocol version. Specify GRPC to send requests to targets using gRPC. Specify HTTP2 to send requests to targets using HTTP/2. The default is HTTP1",
+                "type": "string",
+                "nullable": true
+            }
+        ],
+        "target_type": [
+            {
+                "description": "The type of target to listen on for the target group. Possible values are instance, ip, alb, or lambda.",
+                "type": "string",
+                "nullable": true
+            }
+        ],
+        "vpc_id": [
+            {
+                "description": "Identifier of the VPC in which to create the target group. Required when target_type is instance, ip or alb. Does not apply when target_type is lambda.",
+                "type": "string",
+                "nullable": true
+            }
+        ],
+        "target_id": [
+            {
+                "description": "The ID of the target. This is the Instance ID for an instance, or the container ID for an ECS container. If the target type is ip, specify an IP address. If the target type is lambda, specify the Lambda function ARN. If the target type is alb, specify the ALB ARN.",
+                "type": "string",
+                "nullable": true
+            }
+        ],
+        "availability_zone": [
+            {
+                "description": "The Availability Zone where the IP address of the target is to be registered. If the private IP address is outside of the VPC scope, this value must be set to `all`.",
+                "type": "string",
+                "nullable": true
+            }
+        ]
+    }
+}

@@ -1,0 +1,75 @@
+[
+    {
+        "name": "Reader",
+        "resource_type": "aws_msk",
+        "description": "Read cluster information",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "kafka:DescribeCluster",
+                        "kafka:GetBootstrapBrokers",
+                        "kafka:ListClusters",
+                        "kafka:DescribeConfiguration",
+                        "kafka:DescribeClusterOperation",
+                        "kafka:ListClusterOperations",
+                        "kafka:ListConfigurations",
+                        "kafka:ListNodes"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Writer",
+        "resource_type": "aws_msk",
+        "description": "Create/Delete/Update clusters and configurations",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "kafka:CreateCluster",
+                        "kafka:UpdateClusterConfiguration",
+                        "kafka:UpdateClusterKafkaVersion",
+                        "kafka:UpdateMonitoring",
+                        "kafka:RebootBroker",
+                        "kafka:UpdateBrokerCount",
+                        "kafka:UpdateBrokerType",
+                        "kafka:CreateConfiguration",
+                        "kafka:DeleteCluster",
+                        "kafka:DeleteConfiguration"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Admin",
+        "resource_type": "aws_msk",
+        "description": "Allows all actions",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "kafka:*"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    }
+]

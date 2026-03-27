@@ -1,0 +1,14 @@
+[
+    {
+        "value": "roles/cloudkms.viewer",
+        "label": "Cloud KMS Viewer"
+    },
+    {
+        "value": "roles/cloudkms.admin",
+        "label": "Cloud KMS Admin"
+    },
+    {
+        "value": "roles/cloudkms.importer",
+        "label": "Cloud KMS Importer"
+    }
+]

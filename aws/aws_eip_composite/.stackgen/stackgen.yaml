@@ -1,0 +1,9 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Elastic IP
+    node:
+        label:
+            static: Elastic IP
+            template: ${name}
+        display_type: default

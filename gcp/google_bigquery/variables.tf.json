@@ -1,0 +1,81 @@
+{
+    "variable": {
+        "dataset_id": [
+            {
+                "description": "The dataset ID to create the table in. Changing this forces a new resource to be created.",
+                "type": "string",
+                "nullable": false
+            }
+        ],
+        "friendly_name": [
+            {
+                "description": "A descriptive name for the table.",
+                "type": "string",
+                "nullable": true
+            }
+        ],
+        "description": [
+            {
+                "description": "Description of the table.",
+                "type": "string",
+                "nullable": true
+            }
+        ],
+        "default_table_expiration_ms": [
+            {
+                "description": "The default lifetime of all tables in the dataset, in milliseconds. The minimum value is 3600000 milliseconds (one hour)",
+                "type": "number",
+                "nullable": true
+            }
+        ],
+        "labels": [
+            {
+                "description": "A map of labels to assign to the table.",
+                "type": "map(string)",
+                "nullable": true
+            }
+        ],
+        "table_id":  [
+            {
+                "description": "A unique ID for the resource. Changing this forces a new resource to be created.",
+                "type": "string",
+                "nullable": false
+            }
+        ],
+        "external_data_configuration": [
+            {
+                "description": "Describes the data format, and other properties of a table stored outside of BigQuery.",
+                "type": "list(object({autodetect: bool, compression: optional(string), connection_id: optional(string), ignore_unknown_values: optional(bool), max_bad_records: optional(number), source_format: string, source_uris: list(string), schema: optional(string)}))",
+                "nullable": true
+            }
+        ],
+        "schema": [
+            {
+                "description": "A JSON schema for the table",
+                "type": "string",
+                "nullable": true
+            }
+        ],
+        "deletion_protection": [
+            {
+                "description": "Whether Terraform will be prevented from destroying the table",
+                "type": "bool",
+                "nullable": true
+            }
+        ],
+        "access": [
+            {
+                "description": "An array of objects that define dataset access for one or more entities.",
+                "type": "list(object({role: optional(string), user_by_email: optional(string)}))",
+                "nullable": true
+            }
+        ],
+        "iam_roles": [
+            {
+                "type": "list(object({role: string, member: string}))",
+                "description": "Defines a binding to be included for this resource.",
+                "nullable": true
+            }
+        ]
+    }
+}

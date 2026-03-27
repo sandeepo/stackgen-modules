@@ -1,0 +1,8 @@
+{
+    "output": {
+        "synapse_workspace_id": {
+            "description": "The value of the synapse_workspace_id output",
+            "value": "${azurerm_synapse_workspace.this.id}"
+        }
+    }
+}

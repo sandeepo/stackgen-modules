@@ -1,0 +1,80 @@
+[
+    {
+        "name": "Reader",
+        "resource_type": "aws_elasticache",
+        "description": "Get various values",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "elasticache:Describe*"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Writer",
+        "resource_type": "aws_elasticache",
+        "description": "Create/Delete/Update clusters and node groups",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "elasticache:AddTagsToResource",
+                        "elasticache:AuthorizeCacheSecurityGroupIngress",
+                        "elasticache:CreateCacheCluster",
+                        "elasticache:CreateCacheParameterGroup",
+                        "elasticache:CreateCacheSecurityGroup",
+                        "elasticache:CreateCacheSubnetGroup",
+                        "elasticache:CreateReplicationGroup",
+                        "elasticache:CreateSnapshot",
+                        "elasticache:DeleteCacheCluster",
+                        "elasticache:DeleteCacheParameterGroup",
+                        "elasticache:DeleteCacheSecurityGroup",
+                        "elasticache:DeleteCacheSubnetGroup",
+                        "elasticache:DeleteReplicationGroup",
+                        "elasticache:DeleteSnapshot",
+                        "elasticache:ModifyCacheCluster",
+                        "elasticache:ModifyCacheParameterGroup",
+                        "elasticache:ModifyCacheSubnetGroup",
+                        "elasticache:ModifyReplicationGroup",
+                        "elasticache:PurchaseReservedCacheNodesOffering",
+                        "elasticache:RebootCacheCluster",
+                        "elasticache:ResetCacheParameterGroup",
+                        "elasticache:RevokeCacheSecurityGroupIngress"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Admin",
+        "resource_type": "aws_elasticache",
+        "description": "All actions allowed",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Action": [
+                        "elasticache:*"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}"
+                    ]
+                }
+            ]
+        }
+    }
+]

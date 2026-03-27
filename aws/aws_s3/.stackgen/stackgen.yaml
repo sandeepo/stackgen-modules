@@ -1,0 +1,55 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: S3
+    node:
+        label:
+            static: S3
+            template: ${bucket_name}
+        display_type: default
+variables:
+    block_public_access:
+        description: A state of block public access. If false, block public access is not enabled.
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    bucket_policy:
+        description: The IAM policy of the bucket (can be used to allow access to other roles or accounts)
+        type: string
+        ui_control: json
+    enable_versioning:
+        description: Enable versioning for the bucket
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    enable_website_configuration:
+        description: Enable website configuration for the bucket
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    sse_algorithm:
+        description: The server-side encryption algorithm to use. Valid values are AES256 and aws:kms. If you specify aws:kms, a new KMS key will be provisioned and used. If empty, no encryption is performed.
+        options:
+            - AES256
+            - aws:kms
+            - ""
+        type: string
+        ui_control: select
+variable_groups:
+    - label: Bucket Configuration
+      variables:
+        - block_public_access
+        - enable_versioning
+        - sse_algorithm
+        - bucket_policy
+    - label: Static Website Configuration
+      variables:
+        - enable_website_configuration
+        - website_error_document
+        - website_index_document

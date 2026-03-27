@@ -1,0 +1,34 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Secrets Manager - Secret
+    node:
+        label:
+            static: Secrets Manager - Secret
+            template: ${secretsmanager_secret_name}
+        display_type: default
+variables:
+    secret_encryption_use_custom_kms_key:
+        description: Whether to use a custom KMS key for encryption of secret
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+variable_groups:
+    - label: Required
+      variables:
+        - secretsmanager_secret_name
+        - secretsmanager_secret_string
+        - secret_encryption_use_custom_kms_key
+        - secretsmanager_recovery_window_in_days
+        - policy_actions
+        - secretsmanager_version_stages
+        - policy_principal_types
+    - label: Optional
+      variables:
+        - secretsmanager_description
+        - secretsmanager_rotation_lambda_arn
+        - secretsmanager_automatically_after_days
+        - region
+        - tags

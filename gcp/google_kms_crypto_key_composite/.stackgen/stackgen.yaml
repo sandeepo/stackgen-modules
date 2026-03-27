@@ -1,0 +1,25 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Crypto Key
+    node:
+        label:
+            static: Crypto Key
+            template: ${name}
+        display_type: default
+variables:
+    iam_roles:
+        attributes:
+            member:
+                label: Member
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+            role:
+                label: Role
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+        description: Defines a binding to be included for this resource.

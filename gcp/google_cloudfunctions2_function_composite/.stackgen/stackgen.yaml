@@ -1,0 +1,82 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Cloud Function 2nd Gen
+    node:
+        label:
+            static: Cloud Function 2nd Gen
+            template: ${name}
+        display_type: default
+variables:
+    event_filters:
+        attributes:
+            attribute:
+                label: Attribute
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+            value:
+                label: Value
+                type: string
+                validation:
+                    dataType: string
+                    required: true
+        description: Criteria used to filter events.
+    ingress_settings:
+        description: The ingress settings of the function
+        options:
+            - ALLOW_ALL
+            - ALLOW_INTERNAL_ONLY
+            - ALLOW_INTERNAL_AND_GCLB
+        type: string
+        ui_control: select
+    retry_policy:
+        description: Describes the retry policy in case of function's execution failure. Retried execution is charged as any other execution.
+        options:
+            - RETRY_POLICY_UNSPECIFIED
+            - RETRY_POLICY_DO_NOT_RETRY
+            - RETRY_POLICY_RETRY
+        type: string
+        ui_control: select
+    source_type:
+        description: The source type of the function
+        options:
+            - Storage Bucket
+            - Google Source Repository
+        type: string
+        ui_control: select
+variable_groups:
+    - label: Required
+      variables:
+        - name
+        - location
+    - label: Build Config
+      variables:
+        - runtime
+        - entry_point
+        - environment_variables
+        - source_type
+        - bucket
+        - object
+        - repo_name
+        - branch_name
+        - dir
+    - label: Service Config
+      variables:
+        - max_instance_count
+        - min_instance_count
+        - available_memory
+        - timeout_seconds
+        - max_instance_request_concurrency
+        - available_cpu
+        - environment_variables
+        - ingress_settings
+        - cloudfunction_env_vars
+    - label: Event Trigger
+      variables:
+        - event_type
+        - trigger_region
+        - pubsub_topic
+        - retry_policy
+        - event_filters

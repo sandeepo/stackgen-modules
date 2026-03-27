@@ -1,0 +1,156 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: MSSQL Server
+    node:
+        label:
+            static: MSSQL Server
+            template: ${mssql_database_name}
+        display_type: default
+variables:
+    connection_policy:
+        description: The connection policy for the SQL server
+        options:
+            - Default
+            - Proxy
+            - Redirect
+        type: string
+        ui_control: select
+    geo_backup_enabled:
+        description: Whether or not geo backup is enabled for the SQL database
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    immutable_backups_enabled:
+        description: Whether or not immutable backups are enabled
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    license_type:
+        description: The license type for the SQL server
+        options:
+            - LicenseIncluded
+            - BasePrice
+        type: string
+        ui_control: select
+    minimum_tls_version:
+        description: The minimum TLS version for the SQL server
+        options:
+            - "1.0"
+            - "1.1"
+            - "1.2"
+            - Disabled
+        type: string
+        ui_control: select
+    mssql_version:
+        description: The version of the SQL server
+        options:
+            - "2.0"
+            - "12.0"
+        type: string
+        ui_control: select
+    outbound_network_restriction_enabled:
+        description: Whether or not outbound network restriction is enabled for the SQL server
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    public_network_access_enabled:
+        description: Whether or not public network access is enabled for the SQL server
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    read_scale:
+        description: Whether or not read scale is enabled for the SQL database
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    threat_detection_policy_email_account_admins:
+        description: Whether or not to email the account admins
+        options:
+            - Enabled
+            - Disabled
+        type: string
+        ui_control: select
+    threat_detection_policy_state:
+        description: The state of the threat detection policy for the SQL database
+        options:
+            - Enabled
+            - Disabled
+        type: string
+        ui_control: select
+    transparent_data_encryption_enabled:
+        description: Whether or not transparent data encryption is enabled for the SQL database
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    transparent_data_encryption_key_automatic_rotation_enabled:
+        description: Whether or not transparent data encryption key automatic rotation is enabled for the SQL database
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    zone_redundant:
+        description: Whether or not the SQL server is zone redundant
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+variable_groups:
+    - label: Database configuration
+      variables:
+        - collation
+        - license_type
+        - mssql_version
+        - max_size_gb
+        - minimum_tls_version
+        - sku_name
+    - label: Admin Credentials
+      variables:
+        - administrator_login_username
+        - administrator_login_password
+    - label: Backup and Data Retention Policy
+      variables:
+        - zone_redundant
+        - geo_backup_enabled
+        - immutable_backups_enabled
+        - retention_monthly
+        - retention_week_of_year
+        - retention_weekly
+        - retention_yearly
+        - short_term_retention_policy_backup_interval_in_hours
+        - short_term_retention_policy_retention_days
+    - label: Transparent Data Encryption
+      variables:
+        - transparent_data_encryption_enabled
+        - transparent_data_encryption_key_automatic_rotation_enabled
+        - transparent_data_encryption_key_vault_key_id
+        - user_identity_for_encryption
+    - label: Network and Access
+      variables:
+        - user_managed_identities
+        - outbound_network_restriction_enabled
+        - public_network_access_enabled
+        - connection_policy
+        - read_scale
+    - label: Threat Detection Policy
+      variables:
+        - threat_detection_policy_email_account_admins
+        - threat_detection_policy_email_addresses
+        - threat_detection_policy_retention_days
+        - threat_detection_policy_state
+        - threat_detection_policy_storage_account_access_key
+        - threat_detection_policy_storage_endpoint
