@@ -1,0 +1,88 @@
+version: 1.0
+
+representation:
+  side_panel:
+    label: "AWS WAFv2 Web ACL"
+    icon: "aws-waf"
+
+  node:
+    label:
+      static: "WAF Web ACL"
+      template: "WAF - ${identifier}"
+    display_type: "default"
+
+variables:
+  name:
+    label: "Name"
+    description: "A friendly name of the Web ACL."
+    ui_control: "text"
+
+  description:
+    label: "Description"
+    description: "A friendly description of the Web ACL."
+    ui_control: "text"
+
+  scope:
+    label: "Scope"
+    description: "Whether this is for CloudFront or a regional application."
+    ui_control: "select"
+    options: ["REGIONAL", "CLOUDFRONT"]
+
+  default_action:
+    label: "Default Action"
+    description: "Action to perform if no rules match."
+    ui_control: "select"
+    options: ["allow", "block"]
+
+  visibility_config:
+    label: "Visibility Config"
+    description: "CloudWatch metrics and web request sample collection configuration."
+    ui_control: "json"
+
+  managed_rule_groups:
+    label: "Managed Rule Groups"
+    description: "List of AWS Managed Rule Groups to attach to the Web ACL."
+    ui_control: "object_list"
+
+  custom_rules:
+    label: "Custom Rules"
+    description: "List of custom rule configurations to attach to the Web ACL."
+    ui_control: "object_list"
+
+  association_resource_arns:
+    label: "Association Resource ARNs"
+    description: "List of ARNs of resources to associate with the Web ACL."
+    ui_control: "text_list"
+
+  logging_configuration:
+    label: "Logging Configuration"
+    description: "Logging configuration including log destination and field redaction."
+    ui_control: "json"
+
+  token_domains:
+    label: "Token Domains"
+    description: "Domains that AWS WAF should accept in a web request token."
+    ui_control: "text_list"
+
+  tags:
+    label: "Tags"
+    description: "Additional tags to apply to the Web ACL."
+    ui_control: "dictionary"
+
+variable_groups:
+  - label: "Web ACL Settings"
+    description: "Core Web ACL configuration"
+    variables: ["name", "description", "scope", "default_action", "visibility_config", "token_domains", "tags"]
+  - label: "Managed Rules"
+    description: "AWS Managed Rule Group configurations"
+    variables: ["managed_rule_groups"]
+  - label: "Custom Rules"
+    description: "Custom rule configurations"
+    variables: ["custom_rules"]
+  - label: "Associations & Logging"
+    description: "Resource associations and logging configuration"
+    variables: ["association_resource_arns", "logging_configuration"]
+
+discovery:
+  type: "aws_wafv2_web_acl"
+  dnd_supported: false

@@ -1,0 +1,77 @@
+version: 1.0
+
+representation:
+  side_panel:
+    label: "AWS Security Hub"
+    icon: "aws-security-hub"
+
+  node:
+    label:
+      static: "Security Hub"
+      template: "Security Hub - ${identifier}"
+    display_type: "default"
+
+variables:
+  enable_default_standards:
+    label: "Enable Default Standards"
+    description: "Whether to enable the security standards that Security Hub has designated as automatically enabled."
+    ui_control: "select"
+    options: [true, false]
+
+  auto_enable_controls:
+    label: "Auto Enable Controls"
+    description: "Whether to automatically enable new controls when they are added to enabled standards."
+    ui_control: "select"
+    options: [true, false]
+
+  control_finding_generator:
+    label: "Control Finding Generator"
+    description: "Whether to use consolidated or standard-specific control findings."
+    ui_control: "select"
+    options: ["STANDARD_CONTROL", "SECURITY_CONTROL"]
+
+  linking_mode:
+    label: "Finding Aggregation Mode"
+    description: "Whether to aggregate findings from all Regions or a specified list."
+    ui_control: "select"
+    options: ["ALL_REGIONS", "ALL_REGIONS_EXCEPT_SPECIFIED", "SPECIFIED_REGIONS"]
+
+  specified_regions:
+    label: "Specified Regions"
+    description: "List of regions to include or exclude based on the linking mode."
+    ui_control: "text_list"
+
+  standards_config:
+    label: "Standards Configuration"
+    description: "Map of security standard configurations to enable or disable."
+    ui_control: "json"
+
+  product_config:
+    label: "Product Subscriptions"
+    description: "List of Security Hub product subscription configurations."
+    ui_control: "object_list"
+
+  action_target:
+    label: "Custom Action Targets"
+    description: "List of Security Hub custom action targets."
+    ui_control: "object_list"
+
+  tags:
+    label: "Tags"
+    description: "Additional tags to apply to resources."
+    ui_control: "dictionary"
+
+variable_groups:
+  - label: "General Settings"
+    description: "Core Security Hub configuration"
+    variables: ["enable_default_standards", "auto_enable_controls", "control_finding_generator", "tags"]
+  - label: "Standards & Products"
+    description: "Security standards and product subscription configuration"
+    variables: ["standards_config", "product_config", "action_target"]
+  - label: "Finding Aggregation"
+    description: "Cross-region finding aggregation settings"
+    variables: ["linking_mode", "specified_regions"]
+
+discovery:
+  type: "aws_securityhub_account"
+  dnd_supported: false

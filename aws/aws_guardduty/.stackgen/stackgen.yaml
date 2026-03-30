@@ -1,0 +1,120 @@
+version: 1.0
+
+representation:
+  side_panel:
+    label: "AWS GuardDuty"
+    icon: "aws-guardduty"
+
+  node:
+    label:
+      static: "GuardDuty"
+      template: "GuardDuty - ${identifier}"
+    display_type: "default"
+
+variables:
+  enable_guardduty:
+    label: "Enable GuardDuty"
+    description: "Enable monitoring and feedback reporting. Setting to false suspends GuardDuty."
+    ui_control: "select"
+    options: [true, false]
+
+  enable_s3_protection:
+    label: "S3 Protection"
+    description: "Configure and enable S3 protection."
+    ui_control: "select"
+    options: [true, false]
+
+  enable_rds_protection:
+    label: "RDS Protection"
+    description: "Configure and enable RDS protection."
+    ui_control: "select"
+    options: [true, false]
+
+  enable_lambda_protection:
+    label: "Lambda Protection"
+    description: "Configure and enable Lambda protection."
+    ui_control: "select"
+    options: [true, false]
+
+  enable_malware_protection:
+    label: "Malware Protection"
+    description: "Configure and enable Malware Protection for EC2 instances."
+    ui_control: "select"
+    options: [true, false]
+
+  enable_kubernetes_protection:
+    label: "Kubernetes Protection"
+    description: "Configure and enable Kubernetes audit logs as a data source."
+    ui_control: "select"
+    options: [true, false]
+
+  enable_eks_runtime_monitoring:
+    label: "EKS Runtime Monitoring"
+    description: "Enable Amazon EKS Runtime monitoring for all clusters."
+    ui_control: "select"
+    options: [true, false]
+
+  enable_ecs_runtime_monitoring:
+    label: "ECS Runtime Monitoring"
+    description: "Enable Amazon ECS Fargate Runtime monitoring for all clusters."
+    ui_control: "select"
+    options: [true, false]
+
+  enable_ec2_runtime_monitoring:
+    label: "EC2 Runtime Monitoring"
+    description: "Enable Amazon EC2 Agent Management and Runtime monitoring."
+    ui_control: "select"
+    options: [true, false]
+
+  manage_eks_addon:
+    label: "Manage EKS Addon"
+    description: "Enable the management of GuardDuty Agent EKS Addon."
+    ui_control: "select"
+    options: [true, false]
+
+  manage_ecs_agent:
+    label: "Manage ECS Agent"
+    description: "Enable the management of GuardDuty Agent for ECS."
+    ui_control: "select"
+    options: [true, false]
+
+  manage_ec2_agent:
+    label: "Manage EC2 Agent"
+    description: "Enable the management of GuardDuty Agent for EC2."
+    ui_control: "select"
+    options: [true, false]
+
+  enable_snapshot_retention:
+    label: "Snapshot Retention"
+    description: "Enable EBS Snapshot retention for 30 days if any findings exist."
+    ui_control: "select"
+    options: [true, false]
+
+  finding_publishing_frequency:
+    label: "Finding Publishing Frequency"
+    description: "Frequency of notifications for subsequent finding occurrences."
+    ui_control: "select"
+    options: ["FIFTEEN_MINUTES", "ONE_HOUR", "SIX_HOURS"]
+
+  tags:
+    label: "Tags"
+    description: "Additional tags to apply to resources."
+    ui_control: "dictionary"
+
+variable_groups:
+  - label: "Detector Settings"
+    description: "Core GuardDuty detector configuration"
+    variables: ["enable_guardduty", "finding_publishing_frequency", "enable_snapshot_retention", "tags"]
+  - label: "Protection Features"
+    description: "Enable or disable GuardDuty protection features"
+    variables: ["enable_s3_protection", "enable_rds_protection", "enable_lambda_protection", "enable_malware_protection", "enable_kubernetes_protection"]
+  - label: "Runtime Monitoring"
+    description: "Runtime monitoring configuration for compute services"
+    variables: ["enable_eks_runtime_monitoring", "enable_ecs_runtime_monitoring", "enable_ec2_runtime_monitoring"]
+  - label: "Agent Management"
+    description: "GuardDuty agent management for compute services"
+    variables: ["manage_eks_addon", "manage_ecs_agent", "manage_ec2_agent"]
+
+discovery:
+  type: "aws_guardduty_detector"
+  dnd_supported: false
