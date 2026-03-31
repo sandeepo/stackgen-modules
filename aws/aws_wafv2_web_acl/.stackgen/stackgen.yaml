@@ -82,7 +82,3 @@ variable_groups:
   - label: "Associations & Logging"
     description: "Resource associations and logging configuration"
     variables: ["association_resource_arns", "logging_configuration"]
-
-discovery:
-  type: "aws_wafv2_web_acl"
-  dnd_supported: false

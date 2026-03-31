@@ -114,7 +114,3 @@ variable_groups:
   - label: "Agent Management"
     description: "GuardDuty agent management for compute services"
     variables: ["manage_eks_addon", "manage_ecs_agent", "manage_ec2_agent"]
-
-discovery:
-  type: "aws_guardduty_detector"
-  dnd_supported: false
