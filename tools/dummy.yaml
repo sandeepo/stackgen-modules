@@ -106,44 +106,5 @@ connections:
 
 
 
-# discovery configuration to map existing resources to this module
-# define this section if you wish to support discovery for this module, meaning mapping terraform resource to this module
-discovery:
-  type: "aws_s3_bucket" # resource type to which this module maps to if not specified we will map the module name in place of resource type
-  dnd_supported: false # whether this module supports drag and drop discovery
-  data_source: "data_aws_s3_bucket" # data source module to use in discovery flow
-  # if they wish to provide mapping between module configuration and terraform resource attributes
-  # for example if they are using my_bucket_name as variable in module configuration for bucket
-  references:
-  # Simple attribute reference
-    bucket_name:
-      from: aws_athena
-      output: bucket
-
-    # Nested attribute reference
-    versioning_configuration:
-      status:
-        from: aws_athena
-        output: status
-
-    # Array of references (for repeated/nested attributes)
-    index_document:
-      - suffix:
-          from: aws_rds_cluster
-          output: suffix
-
-    # Multiple possible sources for a single attribute
-    logging_configuration:
-      - from: aws_cloudwatch_log
-        output: log_group
-
-
-    # If you want to support expressions or transformations:
-    website_url:
-      from: aws_s3_bucket
-      output: bucket
-      transform: "https://${output}.s3.amazonaws.com"
-
-
 
 
