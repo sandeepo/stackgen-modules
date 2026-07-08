@@ -39,7 +39,7 @@ Utilities for **uploading** modules to StackGen via the **CLI** (`stackgen uploa
 
 ### `upload_stackgen_modules.sh`
 
-Batch upload using the **StackGen CLI** with minimal required input (`--token`), optional `--url` / `--project` / `--templates`, and Git `--repo-url` / `--branch` (or `--tag`). Supports `SCM_TYPE` / `SCM_TOKEN` for GitHub-backed flows.
+Batch upload using the **StackGen CLI** with minimal required input (`--token`), optional `--url` / `--templates`, and Git `--repo-url` / `--branch` (or `--tag`). Supports `SCM_TYPE` / `SCM_TOKEN` for GitHub-backed flows.
 
 #### Basic upload
 
@@ -69,7 +69,6 @@ stackgen upload custom-modules ./azurerm/azurerm_linux_webapp \
 
 - `--token` (required): StackGen authentication token
 - `--url`: Custom StackGen URL (defaults to configured URL)
-- `--project`: Project ID to upload modules to
 - `--templates`: Comma-separated list of template names to upload (e.g. `aws_ec2,aws_s3`)
 - `--repo-url`: Repository URL for source tracking
 - `--branch` or `--tag`: Branch or tag name (use only one)
