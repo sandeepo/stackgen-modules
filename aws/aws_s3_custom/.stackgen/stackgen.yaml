@@ -1,0 +1,39 @@
+version: "1.0"
+representation:
+    side_panel:
+        label: Custom S3
+    node:
+        label:
+            static: Custom S3
+            template: ${bucket_name}
+        display_type: default
+variables:
+    enable_versioning:
+        description: Enable versioning on the bucket
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    block_public_access:
+        description: Block all public access to the bucket
+        options:
+            - true
+            - false
+        type: bool
+        ui_control: select
+    sse_algorithm:
+        description: Server-side encryption algorithm
+        options:
+            - AES256
+            - aws:kms
+        type: string
+        ui_control: select
+variable_groups:
+    - label: Bucket Configuration
+      variables:
+        - bucket_name
+        - enable_versioning
+        - block_public_access
+        - sse_algorithm
+        - tags

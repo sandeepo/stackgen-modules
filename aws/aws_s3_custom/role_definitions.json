@@ -1,0 +1,69 @@
+[
+    {
+        "name": "Reader",
+        "resource_type": "aws_s3_custom",
+        "description": "Read-only access to the custom S3 bucket",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Sid": "Default",
+                    "Effect": "Allow",
+                    "Action": [
+                        "s3:Get*",
+                        "s3:List*"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}",
+                        "${module.module_name.arn}/*"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Writer",
+        "resource_type": "aws_s3_custom",
+        "description": "Read and write access to the custom S3 bucket",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Sid": "Default",
+                    "Effect": "Allow",
+                    "Action": [
+                        "s3:Get*",
+                        "s3:List*",
+                        "s3:Put*",
+                        "s3:Delete*"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}",
+                        "${module.module_name.arn}/*"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "name": "Admin",
+        "resource_type": "aws_s3_custom",
+        "description": "Full access to the custom S3 bucket",
+        "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Sid": "Default",
+                    "Effect": "Allow",
+                    "Action": [
+                        "s3:*"
+                    ],
+                    "Resource": [
+                        "${module.module_name.arn}",
+                        "${module.module_name.arn}/*"
+                    ]
+                }
+            ]
+        }
+    }
+]

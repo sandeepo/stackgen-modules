@@ -1,0 +1,64 @@
+name: Upload StackGen module
+
+on:
+  workflow_dispatch:
+    inputs:
+      module:
+        description: "Module name to upload (e.g. aws_s3, azurerm_linux_webapp)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    environment: main
+    env:
+      STACKGEN_TOKEN: ${{ secrets.STACKGEN_TOKEN }}
+      STACKGEN_PROJECT: ${{ vars.STACKGEN_PROJECT }}
+      STACKGEN_URL: ${{ vars.STACKGEN_URL }}
+      SCM_TYPE: github
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install StackGen CLI
+        run: |
+          curl -fsSL -o download-stackgen.sh \
+            https://raw.githubusercontent.com/stackgenhq/stackgen-cli/main/scripts/download-stackgen.sh
+          chmod +x download-stackgen.sh
+          ./download-stackgen.sh "${STACKGEN_CLI_VERSION}" amd64 --os linux --dir "${HOME}/.local/bin"
+          echo "${HOME}/.local/bin" >> "${GITHUB_PATH}"
+          stackgen version
+        env:
+          STACKGEN_CLI_VERSION: "0.79.2"
+
+      - name: Upload module
+        run: |
+          name="${{ inputs.module }}"
+          module=""
+          for provider_dir in aws azurerm gcp; do
+            if [[ -d "${provider_dir}/${name}" ]]; then
+              module="${provider_dir}/${name}"
+              break
+            fi
+          done
+          if [[ -z "${module}" ]]; then
+            echo "Module not found: ${name}" >&2
+            exit 1
+          fi
+
+          provider_folder="$(dirname "${module}")"
+          provider="${provider_folder}"
+          if [[ "${provider}" == "azurerm" ]]; then
+            provider="azure"
+          fi
+
+          stackgen upload custom-modules "${module}" \
+            --provider "${provider}" \
+            --name "${name}" \
+            --subdir "${module}" \
+            --repo-url "${{ github.server_url }}/${{ github.repository }}" \
+            --branch "${{ github.ref_name }}"
